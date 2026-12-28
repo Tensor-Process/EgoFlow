@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "CaptionGeneration": {
+      "additionalProperties": false,
+      "properties": {
+        "max_new_tokens": {
+          "default": 2048,
+          "maximum": 16384,
+          "minimum": 1,
+          "title": "Max New Tokens",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "title": "CaptionGeneration",
+      "type": "object"
+    },
+    "CaptionSampling": {
+      "additionalProperties": false,
+      "properties": {
+        "max_frames": {
+          "default": 32,
+          "maximum": 256,
+          "minimum": 4,
+          "title": "Max Frames",
+          "type": "integer"
+        },
+        "target_fps": {
+          "default": 4.0,
+          "exclusiveMinimum": 0,
+          "maximum": 30,
+          "title": "Target Fps",
+          "type": "number"
+        }
+      },
+      "title": "CaptionSampling",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:CaptionRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "generation": {
+      "$ref": "#/$defs/CaptionGeneration",
+      "default": {
+        "max_new_tokens": 2048,
+        "seed": 42,
+        "temperature": 0.0
+      }
+    },
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "zh-CN"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "range_end_us": {
+      "exclusiveMinimum": 0,
+      "title": "Range End Us",
+      "type": "integer"
+    },
+    "range_start_us": {
+      "minimum": 0,
+      "title": "Range Start Us",
+      "type": "integer"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "sampling": {
+      "$ref": "#/$defs/CaptionSampling",
+      "default": {
+        "max_frames": 32,
+        "target_fps": 4.0
+      }
+    },
+    "schema_version": {
+      "const": "egocaptioner.input/1",
+      "default": "egocaptioner.input/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task": {
+      "default": "full",
+      "enum": [
+        "full",
+        "overview",
+        "segments"
+      ],
+      "title": "Task",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "video_path": {
+      "format": "path",
+      "title": "Video Path",
+      "type": "string"
+    },
+    "video_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Video Sha256",
+      "type": "string"
+    },
+    "video_size_bytes": {
+      "exclusiveMinimum": 0,
+      "title": "Video Size Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task_id",
+    "run_id",
+    "video_path",
+    "video_sha256",
+    "video_size_bytes",
+    "range_start_us",
+    "range_end_us"
+  ],
+  "title": "CaptionRequest",
+  "type": "object"
+}

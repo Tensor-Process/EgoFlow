@@ -1,0 +1,43 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:QualityConfig",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "灰度采用 RGB BT.601 加权，全分辨率 Laplacian 方差，阈值需按样本校准。",
+  "properties": {
+    "black_pixel_threshold": {
+      "default": 0.1,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Black Pixel Threshold",
+      "type": "number"
+    },
+    "black_ratio_threshold": {
+      "default": 0.98,
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Black Ratio Threshold",
+      "type": "number"
+    },
+    "pts_gap_us": {
+      "default": 500000,
+      "exclusiveMinimum": 0,
+      "title": "Pts Gap Us",
+      "type": "integer"
+    },
+    "sharpness_threshold": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sharpness Threshold"
+    }
+  },
+  "title": "QualityConfig",
+  "type": "object"
+}

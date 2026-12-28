@@ -1,0 +1,44 @@
+{
+  "name": "egocaptioner",
+  "version": "2.0.0",
+  "description": "具身智能与机器人操作学习的第一人称视频标注",
+  "common": {
+    "en": "en/common.md",
+    "zh-CN": "zh-CN/common.md"
+  },
+  "tasks": {
+    "full": {
+      "name": "Episode 任务指令 + Segment 拆解与标注",
+      "version": "2.0.0",
+      "variables": [
+        "duration"
+      ],
+      "templates": {
+        "en": "en/full.md",
+        "zh-CN": "zh-CN/full.md"
+      }
+    },
+    "overview": {
+      "name": "仅 Episode 任务指令",
+      "version": "2.0.0",
+      "variables": [
+        "duration"
+      ],
+      "templates": {
+        "en": "en/overview.md",
+        "zh-CN": "zh-CN/overview.md"
+      }
+    },
+    "segments": {
+      "name": "仅 Segment 拆解与标注",
+      "version": "2.0.0",
+      "variables": [
+        "duration"
+      ],
+      "templates": {
+        "en": "en/segments.md",
+        "zh-CN": "zh-CN/segments.md"
+      }
+    }
+  }
+}

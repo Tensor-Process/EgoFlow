@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egoflow-egohand-worker"
+version = "0.1.0"
+description = "Standalone, task-lifetime EgoHand gRPC inference worker"
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+license = "Apache-2.0 AND LicenseRef-OpenMDW-1.1"
+license-files = [
+  "LICENSE",
+  "src/egoflow_egohand_worker/upstream/LICENSE.txt",
+  "src/egoflow_egohand_worker/upstream/THIRD_PARTY_LICENSES.md",
+]
+dependencies = ["grpcio==1.86.0", "protobuf>=7.35.0,<8"]
+
+[project.optional-dependencies]
+inference = [
+  "torch==2.15.0", "torchvision==0.29.2", "numpy==2.4.4", "scipy==1.15.3",
+  "opencv-python==4.11.0.86", "hydra-core==1.3.8", "hydra-colorlog==1.2.0",
+  "rich==14.3.3", "pillow==13.0.0", "pyyaml==6.0.3", "einops==0.8.2",
+  "imageio==2.34.1", "safetensors==0.7.0", "trimesh==4.11.3", "warp-lang==1.11.1",
+  "rtree==1.4.1", "py-soma-x==0.3.0", "huggingface-hub==2.6.0",
+  "timm==1.0.31", "onnxruntime-gpu==1.28.0", "nvidia-cudnn-cu13==9.26.0.51",
+]
+test = ["pytest>=8.3,<9", "build>=1.2,<2"]
+tools = ["grpcio-tools==1.86.0"]
+
+[project.scripts]
+egohand-worker = "egoflow_egohand_worker.__main__:main"
+egohand-worker-client = "egoflow_egohand_worker.client:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["egoflow_egohand_worker*", "egohand*", "inference*"]
+exclude = ["inference.tests*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+egoflow_egohand_worker = ["upstream/*", "protocol/*.proto"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["src/egohand", "src/inference", "*_pb2.py", "*_pb2_grpc.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["egoflow_egohand_worker", "egohand", "inference"]

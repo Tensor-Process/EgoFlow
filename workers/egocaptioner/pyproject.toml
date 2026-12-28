@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egoflow-egocaptioner-worker"
+version = "0.1.0"
+description = "PTS-aware EgoCaptioner engine and EgoFlow managed model adapter"
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "src/egoflow_egocaptioner_worker/upstream/LICENSE"]
+dependencies = ["egoflow[models]>=0.1.0a0"]
+
+[project.scripts]
+egocaptioner-worker = "egoflow_egocaptioner_worker.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+egoflow_egocaptioner_worker = ["upstream/*", "prompts/manifest.json", "prompts/*/*.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

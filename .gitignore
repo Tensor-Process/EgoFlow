@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# EgoFlow
+.import_linter_cache/
+.egoflow/
+node_modules/
+/models/

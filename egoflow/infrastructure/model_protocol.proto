@@ -1,0 +1,24 @@
+syntax = "proto3";
+package egoflow.model.v1;
+
+service ModelWorker {
+  rpc Health(HealthRequest) returns (HealthReply);
+  rpc Infer(InferRequest) returns (InferReply);
+}
+message HealthRequest {}
+message HealthReply {
+  string model_id = 1;
+  string model_revision = 2;
+  string model_instance_id = 3;
+  string server_instance_id = 4;
+  int64 pid = 5;
+}
+message InferRequest {
+  string request_id = 1;
+  string model_instance_id = 2;
+  string input_json = 3;
+}
+message InferReply {
+  string request_id = 1;
+  string result_manifest_path = 2;
+}

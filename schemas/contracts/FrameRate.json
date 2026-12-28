@@ -1,0 +1,24 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:FrameRate",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "声明的每秒帧数，和表示每 tick 秒数的 TimeBase 区分。",
+  "properties": {
+    "denominator": {
+      "exclusiveMinimum": 0,
+      "title": "Denominator",
+      "type": "integer"
+    },
+    "numerator": {
+      "exclusiveMinimum": 0,
+      "title": "Numerator",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "numerator",
+    "denominator"
+  ],
+  "title": "FrameRate",
+  "type": "object"
+}

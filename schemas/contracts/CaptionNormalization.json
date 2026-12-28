@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "CaptionSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "local_end_us": {
+          "exclusiveMinimum": 0,
+          "title": "Local End Us",
+          "type": "integer"
+        },
+        "local_start_us": {
+          "minimum": 0,
+          "title": "Local Start Us",
+          "type": "integer"
+        },
+        "position": {
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "raw_end": {
+          "exclusiveMinimum": 0,
+          "title": "Raw End",
+          "type": "integer"
+        },
+        "raw_start": {
+          "minimum": 0,
+          "title": "Raw Start",
+          "type": "integer"
+        },
+        "source_end_us": {
+          "exclusiveMinimum": 0,
+          "title": "Source End Us",
+          "type": "integer"
+        },
+        "source_start_us": {
+          "minimum": 0,
+          "title": "Source Start Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "position",
+        "source_start_us",
+        "source_end_us",
+        "local_start_us",
+        "local_end_us",
+        "description",
+        "raw_start",
+        "raw_end"
+      ],
+      "title": "CaptionSegment",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:CaptionNormalization",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "issues": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "zh-CN"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "normalization_key": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Normalization Key",
+      "type": "string"
+    },
+    "overview": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Overview"
+    },
+    "parser_version": {
+      "default": "egocaptioner.parser/1",
+      "title": "Parser Version",
+      "type": "string"
+    },
+    "raw_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Raw Sha256",
+      "type": "string"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/CaptionSegment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "time_axis": {
+      "const": "video_first_valid_pts",
+      "default": "video_first_valid_pts",
+      "title": "Time Axis",
+      "type": "string"
+    }
+  },
+  "required": [
+    "overview",
+    "segments",
+    "raw_sha256",
+    "normalization_key"
+  ],
+  "title": "CaptionNormalization",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+# Upstream: cactusqq/EgoCaptioner@0c6bce1f069c8ab0fcdbbcc2cae5264d2cd61aaf
+# PyAV 18.1.0 was yanked for memory corruption; use the 18.1.1 bugfix release.
+# https://github.com/PyAV-Org/PyAV/releases/tag/v18.1.1
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.5.3
+accelerate==1.14.0
+qwen-vl-utils==0.0.14
+av==18.1.1
+torchcodec==0.10.0
+triton==3.6.0
+fla-core==0.6.0
+tilelang==0.1.15

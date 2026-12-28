@@ -1,0 +1,53 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:CleaningTaskProgress",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_count": {
+      "minimum": 0,
+      "title": "Accepted Count",
+      "type": "integer"
+    },
+    "error_count": {
+      "minimum": 0,
+      "title": "Error Count",
+      "type": "integer"
+    },
+    "pending_count": {
+      "minimum": 0,
+      "title": "Pending Count",
+      "type": "integer"
+    },
+    "progress_completed_count": {
+      "minimum": 0,
+      "title": "Progress Completed Count",
+      "type": "integer"
+    },
+    "rejected_count": {
+      "minimum": 0,
+      "title": "Rejected Count",
+      "type": "integer"
+    },
+    "running_count": {
+      "minimum": 0,
+      "title": "Running Count",
+      "type": "integer"
+    },
+    "submitted_count": {
+      "exclusiveMinimum": 0,
+      "title": "Submitted Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "submitted_count",
+    "accepted_count",
+    "rejected_count",
+    "error_count",
+    "pending_count",
+    "running_count",
+    "progress_completed_count"
+  ],
+  "title": "CleaningTaskProgress",
+  "type": "object"
+}

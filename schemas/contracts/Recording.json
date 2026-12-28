@@ -1,0 +1,328 @@
+{
+  "$defs": {
+    "DerivedTimeline": {
+      "additionalProperties": false,
+      "description": "按声明帧率推导的时间轴，必须保留假设和局限，不冒充实测 PTS。",
+      "properties": {
+        "assumption": {
+          "minLength": 1,
+          "title": "Assumption",
+          "type": "string"
+        },
+        "basis": {
+          "const": "derived",
+          "default": "derived",
+          "title": "Basis",
+          "type": "string"
+        },
+        "declared_fps": {
+          "$ref": "#/$defs/FrameRate"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "declared_fps",
+        "assumption",
+        "evidence"
+      ],
+      "title": "DerivedTimeline",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "保留一个声明的依据，不将声明本身等同于经过验证的事实。",
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "file",
+            "user",
+            "adapter",
+            "calculated"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "reference",
+        "description"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "description": "有命名空间的来源扩展；标准字段不能藏在这里规避类型校验。",
+      "properties": {
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "namespace": {
+          "minLength": 1,
+          "title": "Namespace",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/JsonValue"
+        }
+      },
+      "required": [
+        "namespace",
+        "key",
+        "value"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "FrameRate": {
+      "additionalProperties": false,
+      "description": "声明的每秒帧数，和表示每 tick 秒数的 TimeBase 区分。",
+      "properties": {
+        "denominator": {
+          "exclusiveMinimum": 0,
+          "title": "Denominator",
+          "type": "integer"
+        },
+        "numerator": {
+          "exclusiveMinimum": 0,
+          "title": "Numerator",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "title": "FrameRate",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "PtsTimeline": {
+      "additionalProperties": false,
+      "description": "有来源证据的 PTS 时间轴；不保证帧率恒定或时间戳单调。",
+      "properties": {
+        "basis": {
+          "const": "pts",
+          "default": "pts",
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "index_asset_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index Asset Id"
+        },
+        "origin_pts": {
+          "title": "Origin Pts",
+          "type": "integer"
+        },
+        "time_base": {
+          "$ref": "#/$defs/TimeBase"
+        }
+      },
+      "required": [
+        "origin_pts",
+        "time_base",
+        "evidence"
+      ],
+      "title": "PtsTimeline",
+      "type": "object"
+    },
+    "TimeBase": {
+      "additionalProperties": false,
+      "description": "每个原生 tick 对应 numerator/denominator 秒，避免浮点帧率误差。",
+      "properties": {
+        "denominator": {
+          "exclusiveMinimum": 0,
+          "title": "Denominator",
+          "type": "integer"
+        },
+        "numerator": {
+          "exclusiveMinimum": 0,
+          "title": "Numerator",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "title": "TimeBase",
+      "type": "object"
+    },
+    "UnknownTimeline": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "const": "unknown",
+          "default": "unknown",
+          "title": "Basis",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "UnknownTimeline",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:Recording",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "一条录制时间轴；长视频可无 Episode，时长未知不能用 0 占位。",
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "duration_us": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Us"
+    },
+    "extensions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Extension"
+      },
+      "title": "Extensions",
+      "type": "array"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "native_id": {
+      "minLength": 1,
+      "title": "Native Id",
+      "type": "string"
+    },
+    "original_split": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Split"
+    },
+    "primary_video_asset_id": {
+      "format": "uuid",
+      "title": "Primary Video Asset Id",
+      "type": "string"
+    },
+    "source_revision_id": {
+      "format": "uuid",
+      "title": "Source Revision Id",
+      "type": "string"
+    },
+    "timeline": {
+      "discriminator": {
+        "mapping": {
+          "derived": "#/$defs/DerivedTimeline",
+          "pts": "#/$defs/PtsTimeline",
+          "unknown": "#/$defs/UnknownTimeline"
+        },
+        "propertyName": "basis"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PtsTimeline"
+        },
+        {
+          "$ref": "#/$defs/DerivedTimeline"
+        },
+        {
+          "$ref": "#/$defs/UnknownTimeline"
+        }
+      ],
+      "title": "Timeline"
+    }
+  },
+  "required": [
+    "id",
+    "created_at",
+    "source_revision_id",
+    "native_id",
+    "name",
+    "primary_video_asset_id",
+    "timeline"
+  ],
+  "title": "Recording",
+  "type": "object"
+}

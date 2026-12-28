@@ -1,0 +1,26 @@
+{
+  "python": ".venv/bin/python",
+  "peak_memory_bytes": 22548578304,
+  "startup_timeout_seconds": 180,
+  "worker": {
+    "checkpoint": "checkpoint",
+    "asset_manifest": "../../deploy/egocaptioner/models.lock.json",
+    "asset_manifest_sha256": "bebe6ebec65af69050bdf7775ec7d902bc22d327f745f307a927815e2fb2193b",
+    "worker_source_sha256": "0c46a7b780c8eab1bffe8f5564c55e3aa0c338ccee0e91b744d321bb65b7088c",
+    "cache_directory": "cache",
+    "model_revision": "cc0a58c49a32ac8fc7a5838428579ffc84306618",
+    "upstream_revision": "0c6bce1f069c8ab0fcdbbcc2cae5264d2cd61aaf",
+    "adapter_version": "egocaptioner/1",
+    "limits": {
+      "max_frames": 32,
+      "max_fps": 4.0,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 8192,
+      "max_pixels": 150528,
+      "max_decode_pixels": 16777216,
+      "max_source_frames": 100000,
+      "max_video_bytes": 34359738368,
+      "max_result_bytes": 2097152
+    }
+  }
+}

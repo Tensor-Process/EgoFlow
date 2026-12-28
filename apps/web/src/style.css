@@ -1,0 +1,167 @@
+:root {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #1b302b;
+  background: #f6f7f5;
+  font-size: 14px;
+  line-height: 1.6;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1380px;
+  padding: 0 40px;
+  margin: auto;
+}
+.muted {
+  color: #718079;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+  margin: 0;
+}
+p {
+  margin: 8px 0;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #d7dfd6;
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #f0f4ef;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #8fbb97;
+  outline-offset: 2px;
+}
+.primary:hover {
+  background: #183f30;
+}
+select {
+  max-width: 70vw;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 12px 0;
+  accent-color: #52774e;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: #dce3d8;
+}
+progress::-webkit-progress-value {
+  background: #52774e;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+h2 span {
+  font-size: 11px;
+  font-weight: 400;
+  margin-left: 8px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  text-align: left;
+}
+th {
+  background: #f8faf7;
+  color: #879187;
+  font-weight: 500;
+  font-size: 11px;
+}
+th,
+td {
+  padding: 13px 22px;
+  border-bottom: 1px solid #eef1eb;
+}
+th:first-child {
+  width: 44%;
+}
+dialog {
+  width: min(800px, 94vw);
+  max-height: 85vh;
+  border: 1px solid #d8e0d6;
+  border-radius: 12px;
+  padding: 26px;
+  color: #1b302b;
+}
+dialog::backdrop {
+  background: #16302366;
+}
+h3 {
+  font-size: 13px;
+  border-top: 1px solid #e7ebe5;
+  padding-top: 18px;
+  margin-top: 24px;
+}
+h3 small {
+  font-size: 10px;
+  font-weight: 400;
+  color: #889386;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+dt {
+  color: #7a867b;
+}
+dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 800px) {
+  main {
+    padding: 0 18px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  th,
+  td {
+    padding: 12px;
+  }
+}
+
+dialog dd {
+  overflow-wrap: anywhere;
+}
+dialog dl {
+  grid-template-columns: minmax(110px, 1fr) minmax(0, 3fr);
+}

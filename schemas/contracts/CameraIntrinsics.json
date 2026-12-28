@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "CameraMatrix": {
+      "additionalProperties": false,
+      "properties": {
+        "matrix_3x3": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Matrix 3X3",
+          "type": "array"
+        }
+      },
+      "required": [
+        "matrix_3x3"
+      ],
+      "title": "CameraMatrix",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:CameraIntrinsics",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "camera_matrix": {
+      "$ref": "#/$defs/CameraMatrix"
+    },
+    "distortion_coefficients": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Distortion Coefficients",
+      "type": "array"
+    },
+    "image_height": {
+      "exclusiveMinimum": 0,
+      "title": "Image Height",
+      "type": "integer"
+    },
+    "image_width": {
+      "exclusiveMinimum": 0,
+      "title": "Image Width",
+      "type": "integer"
+    },
+    "model": {
+      "enum": [
+        "PINHOLE",
+        "KB4",
+        "FISHEYE624",
+        "RATIONAL_POLYNOMIAL"
+      ],
+      "title": "Model",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model",
+    "image_width",
+    "image_height",
+    "camera_matrix",
+    "distortion_coefficients"
+  ],
+  "title": "CameraIntrinsics",
+  "type": "object"
+}

@@ -1,0 +1,95 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:ThumbnailRenderRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_thumbnail_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Base Thumbnail Id"
+    },
+    "calibration_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Id"
+    },
+    "frame_index": {
+      "const": 0,
+      "default": 0,
+      "title": "Frame Index",
+      "type": "integer"
+    },
+    "hand_normalization_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hand Normalization Id"
+    },
+    "kind": {
+      "enum": [
+        "original",
+        "hand"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "max_height": {
+      "const": 360,
+      "default": 360,
+      "title": "Max Height",
+      "type": "integer"
+    },
+    "max_width": {
+      "const": 640,
+      "default": 640,
+      "title": "Max Width",
+      "type": "integer"
+    },
+    "renderer_version": {
+      "const": "first-frame/1",
+      "default": "first-frame/1",
+      "title": "Renderer Version",
+      "type": "string"
+    },
+    "source_video_asset_id": {
+      "format": "uuid",
+      "title": "Source Video Asset Id",
+      "type": "string"
+    },
+    "video_stream_id": {
+      "format": "uuid",
+      "title": "Video Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_video_asset_id",
+    "video_stream_id",
+    "kind"
+  ],
+  "title": "ThumbnailRenderRequest",
+  "type": "object"
+}

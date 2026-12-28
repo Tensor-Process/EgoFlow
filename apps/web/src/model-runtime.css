@@ -1,0 +1,637 @@
+#egoflow-app #modelRuntimeWorkspace {
+  container: models / inline-size;
+  font-variant-numeric: tabular-nums;
+  & .ef-heading {
+    align-items: flex-end;
+  }
+  & .ef-mono {
+    font-family: inherit;
+  }
+}
+#egoflow-app .mr-live {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--ef-muted);
+  & time {
+    border-left: 1px solid var(--ef-border);
+    padding-left: 18px;
+  }
+}
+#egoflow-app .mr-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ef-border);
+}
+#egoflow-app #mr-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  & > span + span::before {
+    content: '·';
+    color: var(--ef-muted);
+    margin-right: 10px;
+  }
+  & strong {
+    color: var(--ef-strong);
+  }
+}
+#egoflow-app .mr-controls {
+  display: flex;
+  gap: 10px;
+  max-width: 100%;
+  & select {
+    width: 140px;
+    min-width: 0;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    &:focus-visible {
+      outline: 2px solid var(--ef-bluetext);
+      outline-offset: 3px;
+    }
+  }
+  & .ef-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+#egoflow-app :is(.ef-model-runtime, :where(#model-runtime-dialog)) :is(.ef-button, select) {
+  font: inherit;
+  color: #f0f3f6;
+  background: var(--ef-field);
+  border: 1px solid #484f58;
+  border-radius: var(--ef-radius);
+  min-height: 32px;
+  padding: 4px 14px;
+  &:hover:enabled {
+    background: #2b323b;
+    border-color: #656c76;
+  }
+  &:active:enabled {
+    background: #151b22;
+  }
+}
+#egoflow-app .mr-gpu {
+  display: grid;
+  grid-template-columns: clamp(254px, 26.5%, 400px) minmax(0, 1fr);
+  gap: clamp(20px, 2.3cqi, 34px);
+  padding: 22px 0;
+  & + .mr-gpu {
+    border-top: 1px solid var(--ef-border);
+  }
+}
+#egoflow-app .mr-device {
+  min-width: 0;
+  border-right: 1px solid var(--ef-border);
+  padding-right: clamp(16px, 2cqi, 28px);
+}
+#egoflow-app .mr-device-name {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  & svg {
+    width: 30px;
+    height: 30px;
+    flex: none;
+  }
+  & h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  & p {
+    color: var(--ef-muted);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+#egoflow-app .mr-util-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  & .mr-util {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    color: var(--ef-strong);
+  }
+}
+#egoflow-app .mr-chart {
+  position: relative;
+  height: 148px;
+  margin-top: 10px;
+  & canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  & .mr-chart-note {
+    position: absolute;
+    top: 38%;
+    left: 40px;
+    right: 18px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ef-muted);
+    background: var(--ef-bg);
+    padding: 3px 0;
+  }
+}
+#egoflow-app .mr-allocation {
+  container: allocation / inline-size;
+  min-width: 0;
+}
+#egoflow-app .mr-allocation-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  & h3 {
+    font-size: 16px;
+    font-weight: 600;
+    border: 0;
+    padding: 0;
+  }
+  & .mr-memory-value {
+    color: var(--ef-muted);
+    & strong {
+      color: var(--ef-strong);
+      font-weight: 600;
+      margin-inline: 3px;
+    }
+  }
+}
+#egoflow-app .mr-memorybar {
+  height: 24px;
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--ef-radius);
+  & .mr-segment {
+    flex: none;
+  }
+}
+#egoflow-app .mr-model-0 {
+  background: #098cf1;
+}
+#egoflow-app .mr-model-1 {
+  background: #58b4ff;
+}
+#egoflow-app .mr-model-2 {
+  background: #89d4ff;
+}
+#egoflow-app .mr-model-3 {
+  background: #3368c6;
+}
+#egoflow-app .mr-other {
+  background: #8b949e;
+}
+#egoflow-app .mr-free {
+  background: #212830;
+  border: 1px solid #545d68;
+  border-radius: 0 var(--ef-radius) var(--ef-radius) 0;
+  &:only-child {
+    border-radius: var(--ef-radius);
+  }
+}
+#egoflow-app .mr-legend {
+  display: flex;
+  gap: 8px clamp(16px, 20cqi - 145px, 60px);
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 12px 0 18px;
+  padding: 0;
+  font-size: 13px;
+  & li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & i {
+    width: 16px;
+    height: 14px;
+    flex: none;
+    border-radius: 3px;
+  }
+  & .ef-mono {
+    white-space: nowrap;
+  }
+}
+#egoflow-app .mr-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: inherit;
+  & :is(th, td) {
+    height: 48px;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--ef-border);
+    overflow-wrap: anywhere;
+  }
+  & th {
+    height: 40px;
+    font: inherit;
+    color: #f0f3f6;
+    font-weight: 600;
+    background: #151b22;
+    border-top: 1px solid var(--ef-border);
+    &:first-child {
+      width: 19%;
+    }
+    &:nth-child(3) {
+      width: 12%;
+    }
+    &:last-child {
+      width: 128px;
+    }
+  }
+  & strong {
+    color: var(--ef-bluetext);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  & tr:is(:hover, :focus-within) td {
+    background: #131a23;
+  }
+  & .mr-detail {
+    min-width: 100px;
+  }
+}
+#egoflow-app .mr-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  & i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #49cc91;
+    flex: none;
+  }
+  &:is(.mr-state-loading, .mr-stale) i {
+    background: #ffbd46;
+  }
+  &.mr-state-failed i {
+    background: var(--ef-red);
+  }
+  &.mr-state-unloaded i {
+    background: var(--ef-muted);
+  }
+}
+#egoflow-app .mr-footnote {
+  font-size: 13px;
+  color: var(--ef-muted);
+  margin-top: 4px;
+}
+#egoflow-app .mr-notice {
+  background: #292112;
+  border: 1px solid #66532f;
+  border-radius: var(--ef-radius);
+  color: #e5cb97;
+  padding: 11px 14px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+#egoflow-app .mr-empty {
+  text-align: center;
+  padding: 64px 12px;
+  & h2 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+#egoflow-app :is(.mr-empty, .mr-no-models) p {
+  color: var(--ef-muted);
+  margin-top: 6px;
+}
+#egoflow-app .mr-no-models {
+  border-top: 1px solid var(--ef-border);
+  padding: 26px 0;
+  & strong {
+    color: var(--ef-strong);
+    font-weight: 600;
+  }
+}
+#egoflow-app .mr-inline-empty {
+  padding: 20px 0;
+  color: var(--ef-muted);
+}
+#egoflow-app .mr-registered {
+  border-block: 1px solid var(--ef-border);
+  margin-bottom: 18px;
+  & summary {
+    padding: 14px 0;
+    cursor: pointer;
+    font-weight: 600;
+    &:focus-visible {
+      outline: 2px solid var(--ef-bluetext);
+    }
+    & span {
+      background: var(--ef-field);
+      font-size: 12px;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 12px;
+    }
+  }
+  & .mr-inactive-list > div {
+    display: flex;
+    gap: 6px 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    border-top: 1px solid var(--ef-border);
+    overflow-wrap: anywhere;
+    & .ef-mono {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ef-muted);
+      font-size: 13px;
+    }
+  }
+}
+#egoflow-app .mr-error-text {
+  color: var(--ef-red);
+}
+#egoflow-app .mr-orphan {
+  container: allocation / inline-size;
+  margin: 20px 0;
+  & h2 {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+#egoflow-app #model-runtime-dialog {
+  width: 620px;
+  max-width: calc(100vw - 32px);
+  background: var(--ef-bg);
+  border-color: var(--ef-border);
+  & .mr-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ef-border);
+    & h2 {
+      font-size: 20px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    & p {
+      font-size: 13px;
+      color: var(--ef-muted);
+      margin-top: 4px;
+    }
+  }
+  & .mr-detail-grid {
+    grid-template-columns: 6em minmax(0, 1fr);
+    gap: 12px 16px;
+    font: inherit;
+    margin: 20px 0;
+    & dt {
+      color: var(--ef-muted);
+    }
+    & dd {
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+  }
+  & .mr-owners {
+    border-top: 1px solid var(--ef-border);
+    padding-top: 16px;
+    margin: 16px 0;
+    & h3 {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0;
+      border: 0;
+    }
+    & p {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      margin-top: 8px;
+    }
+    & a {
+      color: var(--ef-bluetext);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  & .mr-footnote {
+    margin: 0;
+    color: var(--ef-muted);
+    font-size: 13px;
+  }
+}
+
+/* Adapt to the space left by the navigation rail and the device column. */
+@container models (width >= 540px) {
+  #egoflow-app #mr-gpu-filter:has(option:checked:not([value=''])) {
+    width: auto;
+    max-width: 300px;
+  }
+}
+@container models (width < 960px) {
+  #egoflow-app .mr-gpu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #egoflow-app .mr-device {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-content: center;
+    column-gap: 16px;
+    border: 0;
+    padding: 0;
+    & .mr-device-name {
+      align-self: end;
+    }
+    & .mr-util-label {
+      align-self: start;
+    }
+    & .mr-chart {
+      grid-area: 1 / 2 / 3;
+      margin: 0;
+      height: 124px;
+    }
+  }
+}
+@container models (width < 760px) {
+  #egoflow-app .mr-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@container models (width < 580px) {
+  #egoflow-app #modelRuntimeWorkspace .ef-heading {
+    gap: 8px;
+    & .mr-live {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      gap: 8px;
+      & time {
+        padding-left: 8px;
+      }
+    }
+  }
+}
+@container models (width < 490px) {
+  #egoflow-app .mr-device {
+    display: block;
+    & .mr-chart {
+      margin-top: 10px;
+    }
+  }
+}
+@container models (width < 390px) {
+  #egoflow-app #mr-summary {
+    & > span:nth-child(3)::before {
+      content: none;
+    }
+    & > span:nth-child(3) {
+      width: 100%;
+    }
+  }
+  #egoflow-app .mr-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    gap: 8px;
+    & select {
+      width: 100%;
+      padding-inline: 6px;
+    }
+    & #mr-refresh {
+      padding-inline: 10px;
+    }
+    & #mr-gpu-filter {
+      grid-column: 1 / -1;
+    }
+  }
+}
+@container allocation (495px <= width < 800px) {
+  #egoflow-app .mr-legend:has(li:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container allocation (width < 930px) {
+  #egoflow-app .mr-table {
+    & :is(th, td) {
+      padding-inline: 8px;
+    }
+    & th:first-child {
+      width: 132px;
+    }
+    & th:last-child {
+      width: 106px;
+    }
+    & strong {
+      font-size: inherit;
+    }
+    & .mr-detail {
+      min-width: 90px;
+    }
+  }
+}
+@container allocation (width < 680px) {
+  #egoflow-app .mr-table {
+    & thead {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    & tbody {
+      display: block;
+    }
+    & tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-block: 14px;
+      border-top: 1px solid var(--ef-border);
+    }
+    & td {
+      height: auto;
+      border: 0;
+      padding: 0;
+      &:first-child,
+      &:last-child {
+        grid-column: 1 / -1;
+      }
+      &:nth-child(2) {
+        grid-area: 1 / 2;
+        text-align: right;
+      }
+      &:first-child {
+        padding-right: 80px;
+        grid-row: 1;
+        font-size: 16px;
+      }
+      &[data-label]::before {
+        display: block;
+        content: attr(data-label);
+        font-size: 12px;
+        color: var(--ef-muted);
+      }
+    }
+    & tr:is(:hover, :focus-within) td {
+      background: transparent;
+    }
+  }
+}
+@container allocation (470px <= width < 680px) {
+  #egoflow-app .mr-table {
+    & tr {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+    }
+    & td:first-child {
+      grid-column: 1 / 3;
+      padding-right: 0;
+    }
+    & td:nth-child(2) {
+      grid-area: 1 / 3;
+      text-align: left;
+    }
+    & td:last-child {
+      grid-area: 1 / 4;
+      text-align: right;
+    }
+  }
+}
+@container allocation (width < 495px) {
+  #egoflow-app .mr-legend {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    & .ef-mono {
+      margin-left: auto;
+    }
+  }
+  #egoflow-app .mr-memorybar {
+    height: 16px;
+  }
+}
+@media (pointer: coarse) {
+  #egoflow-app :is(.ef-model-runtime, :where(#model-runtime-dialog)) :is(.ef-button, select) {
+    min-height: 44px;
+  }
+}

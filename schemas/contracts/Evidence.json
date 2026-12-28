@@ -1,0 +1,49 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:Evidence",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "保留一个声明的依据，不将声明本身等同于经过验证的事实。",
+  "properties": {
+    "asset_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "source",
+        "file",
+        "user",
+        "adapter",
+        "calculated"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "reference": {
+      "minLength": 1,
+      "title": "Reference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "reference",
+    "description"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

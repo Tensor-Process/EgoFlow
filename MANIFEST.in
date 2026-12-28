@@ -1,0 +1,25 @@
+include Makefile requirements.txt start.sh stop.sh
+include .python-version uv.lock
+recursive-include scripts *.py
+include README.zh-CN.md
+recursive-include assets/readme *.jpg *.png *.webp *.mp4 *.srt *.svg
+include examples/demo/transfer/0.mp4 examples/demo/transfer/0.hdf5
+include workers/egocaptioner/README.md
+include workers/egohand/README.md workers/egohand/LICENSE
+include workers/egohand/src/egoflow_egohand_worker/upstream/LICENSE.txt
+include workers/egohand/src/egoflow_egohand_worker/upstream/THIRD_PARTY_LICENSES.md
+include workers/egocaptioner/src/egoflow_egocaptioner_worker/upstream/manifest.json
+prune docs
+exclude design-qa.md
+include apps/main.py
+include apps/web/package.json apps/web/package-lock.json apps/web/tsconfig.json
+include apps/web/build-assets.mjs apps/web/clean.mjs
+recursive-include apps/web/src *.ts *.html *.css
+include apps/web/src/assets/egoflow-logo-blue.svg
+recursive-include deploy *.json
+recursive-include deploy/egohand *.py *.md
+recursive-include deploy/egocaptioner *.py *.sh *.txt *.md
+recursive-include schemas *.json
+recursive-include egoflow/infrastructure *.proto *.pyi
+include examples/egodex/m0_manifest.json
+recursive-include examples/quality *.json

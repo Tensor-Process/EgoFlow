@@ -1,0 +1,27 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:DatasetCreate",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format_type": {
+      "default": "egodex",
+      "enum": [
+        "egodex",
+        "raw_video"
+      ],
+      "title": "Format Type",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "DatasetCreate",
+  "type": "object"
+}

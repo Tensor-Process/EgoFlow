@@ -1,0 +1,55 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:MotionEligibilityPolicy",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "hands": {
+      "default": "both",
+      "enum": [
+        "left",
+        "right",
+        "either",
+        "both"
+      ],
+      "title": "Hands",
+      "type": "string"
+    },
+    "max_frame_gap_us": {
+      "default": 100000,
+      "minimum": 1,
+      "title": "Max Frame Gap Us",
+      "type": "integer"
+    },
+    "max_hand_radius_m": {
+      "default": 0.5,
+      "exclusiveMinimum": 0,
+      "title": "Max Hand Radius M",
+      "type": "number"
+    },
+    "max_joint_speed_mps": {
+      "default": 5,
+      "exclusiveMinimum": 0,
+      "title": "Max Joint Speed Mps",
+      "type": "number"
+    },
+    "min_window_us": {
+      "default": 500000,
+      "minimum": 1,
+      "title": "Min Window Us",
+      "type": "integer"
+    },
+    "require_verified_calibration": {
+      "default": true,
+      "title": "Require Verified Calibration",
+      "type": "boolean"
+    },
+    "version": {
+      "const": "motion-eligibility/1",
+      "default": "motion-eligibility/1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "title": "MotionEligibilityPolicy",
+  "type": "object"
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="119" height="26" viewBox="0 0 119 26">
+  <rect width="119" height="26" rx="6" fill="#202c40"/>
+  <path d="M12 9 8 13l4 4m9-8 4 4-4 4M18 6l-3 14" fill="none" stroke="#ffd36b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="17.5" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" fill="#fff">Python 3.12</text>
+</svg>

@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "CaptionArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "CaptionArtifact",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:CaptionManifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CaptionArtifact"
+      },
+      "title": "Artifacts",
+      "type": "object"
+    },
+    "finish_reason": {
+      "enum": [
+        "eos",
+        "length",
+        "empty"
+      ],
+      "title": "Finish Reason",
+      "type": "string"
+    },
+    "generation_key": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Generation Key",
+      "type": "string"
+    },
+    "generation_status": {
+      "enum": [
+        "complete",
+        "truncated",
+        "empty"
+      ],
+      "title": "Generation Status",
+      "type": "string"
+    },
+    "model_revision": {
+      "minLength": 1,
+      "title": "Model Revision",
+      "type": "string"
+    },
+    "profile_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile Sha256",
+      "type": "string"
+    },
+    "range_end_us": {
+      "exclusiveMinimum": 0,
+      "title": "Range End Us",
+      "type": "integer"
+    },
+    "range_start_us": {
+      "minimum": 0,
+      "title": "Range Start Us",
+      "type": "integer"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Sha256",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "egocaptioner.result/1",
+      "default": "egocaptioner.result/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task": {
+      "enum": [
+        "full",
+        "overview",
+        "segments"
+      ],
+      "title": "Task",
+      "type": "string"
+    },
+    "video_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Video Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "request_sha256",
+    "generation_key",
+    "model_revision",
+    "profile_sha256",
+    "video_sha256",
+    "range_start_us",
+    "range_end_us",
+    "task",
+    "generation_status",
+    "finish_reason",
+    "artifacts"
+  ],
+  "title": "CaptionManifest",
+  "type": "object"
+}

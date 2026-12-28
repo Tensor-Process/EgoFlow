@@ -1,0 +1,671 @@
+/* Sample gallery and annotation panel shared by dataset and hand previews. */
+#egoflow-app .sct-previewlayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  min-height: 420px;
+  border-top: 1px solid var(--ef-border);
+  padding-top: 20px;
+}
+#egoflow-app .sct-previewlayout > section {
+  min-width: 0;
+}
+#egoflow-app .sct-sectionline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+#egoflow-app .sct-annotation {
+  border-left: 1px solid var(--ef-border);
+  padding-left: 22px;
+  min-width: 0;
+}
+#egoflow-app .sct-clipname {
+  color: var(--ef-strong);
+  overflow-wrap: anywhere;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+#egoflow-app .sct-description {
+  font-size: 13px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#egoflow-app .sct-dialoghead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+#egoflow-app .sct-dialogfooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+#egoflow-app #semantic-caption-dialog {
+  width: 580px;
+  max-width: calc(100vw - 32px);
+}
+/* Keep both annotation dialogs' actions visible when the details scroll. */
+#egoflow-app :is(#semantic-caption-dialog, #hand-task-dialog)[open]:has(> .ct-detail) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  & > .ct-detail {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+#egoflow-app .ct-detail .sct-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 24px var(--inset);
+  row-gap: 20px;
+  & dl {
+    margin: 0;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 16px;
+  }
+  & .sct-facts {
+    padding-right: 24px;
+    & > div {
+      position: relative;
+      padding-left: 42px;
+    }
+    & svg {
+      position: absolute;
+      top: 12px;
+      left: 0;
+    }
+    & dd {
+      font-weight: 600;
+    }
+    & time {
+      font-weight: 400;
+    }
+    & :is(.sct-before, .sct-after) dd {
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 600;
+      color: var(--ef-bluetext);
+    }
+    & .sct-before::after,
+    & .hat-timed::after {
+      content: '';
+      position: absolute;
+      inset: 37px auto -10px 10px;
+      border-left: 1px solid #8b949e;
+    }
+    & .sct-after svg {
+      transform: rotate(180deg) scale(1.2);
+    }
+  }
+  & .sct-totals {
+    border-left: 1px solid var(--ef-border);
+    padding-left: var(--inset);
+    & .sct-completion {
+      border-bottom: 1px solid var(--ef-border);
+      padding: 4px 0 24px;
+      margin-bottom: 6px;
+      & dd {
+        font-size: 22px;
+        font-weight: 600;
+        margin-top: 6px;
+      }
+      & .ct-completed {
+        color: #56d489;
+      }
+    }
+    & > div:not(.sct-completion) {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      & dd {
+        margin-left: auto;
+        font-weight: 600;
+        text-align: right;
+      }
+    }
+    & .sct-review {
+      color: #ffbd46;
+    }
+  }
+  & .sct-error-code {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--ef-border);
+    margin: 0;
+    padding-top: 16px;
+    color: #ff8985;
+  }
+  @container task-detail (width < 560px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 20px;
+    & dl {
+      gap: 12px;
+    }
+    @media (max-height: 680px) {
+      padding-block: 16px;
+      row-gap: 12px;
+      & dl {
+        gap: 10px;
+      }
+    }
+    & .sct-facts {
+      padding-right: 0;
+      & > div {
+        padding-left: 32px;
+      }
+      & :is(.sct-before, .sct-after) dd {
+        font-size: 14px;
+      }
+    }
+    & .sct-totals {
+      padding: 16px 0 0;
+      border-left: none;
+      border-top: 1px solid var(--ef-border);
+      & .sct-completion {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        border: 0;
+        margin: 0;
+        padding: 0;
+        & dd {
+          font-size: 18px;
+          margin: 0 0 0 auto;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 1350px) {
+  #egoflow-app .sct-previewlayout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+}
+@media (max-width: 900px) {
+  #egoflow-app .sct-previewlayout {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 16px;
+  }
+  #egoflow-app .sct-annotation {
+    padding-left: 14px;
+  }
+}
+@media (max-width: 540px) {
+  #egoflow-app .sct-previewlayout {
+    grid-template-columns: minmax(0, 1fr) minmax(125px, 0.85fr);
+    gap: 12px;
+  }
+  #egoflow-app .sct-annotation {
+    padding-left: 10px;
+  }
+  #egoflow-app .sct-description {
+    font-size: 12px;
+  }
+}
+
+/* Both annotation forms share the rail and section headings with semantic history. */
+#egoflow-app :is(#semanticCaptionWorkspace, #handAnnotationWorkspace) {
+  & .sct-rail {
+    --indent: 26px;
+    position: relative;
+    margin: -4px 0 8px 11px;
+    padding: 0 0 12px var(--indent);
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 12px auto 0 0;
+      border-left: 1px solid #8b949e;
+    }
+  }
+  & .sct-day + .sct-day {
+    margin-top: 16px;
+  }
+  & .sct-rail > section > h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    & svg {
+      position: absolute;
+      left: calc(-6px - var(--indent));
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      background: var(--ef-bg);
+      color: var(--ef-text);
+    }
+  }
+  @container (width < 610px) {
+    & .sct-rail {
+      --indent: 17px;
+      margin-left: 6px;
+    }
+  }
+}
+
+#egoflow-app :is(#sct-form, #hat-form) {
+  --column-gap: 40px;
+  --label-gap: 24px;
+  --label-width: 196px;
+  & .sct-rail {
+    margin-block: 28px 0;
+    padding-bottom: 6px;
+    & > section + section {
+      margin-top: 20px;
+    }
+    & > section > h2 {
+      font-size: 18px;
+      line-height: 28px;
+      margin-bottom: 16px;
+    }
+  }
+  & .sct-settings {
+    padding-inline: 16px;
+    border: 1px solid var(--ef-border);
+    border-radius: var(--ef-radius);
+    color: #f0f3f6;
+    & p {
+      font-size: 13px;
+      line-height: 22px;
+      color: var(--ef-muted);
+      text-wrap: balance;
+    }
+  }
+  & .sct-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    padding-block: 14px;
+    & + .sct-pair {
+      border-top: 1px solid var(--ef-border);
+      padding-block: 20px;
+    }
+    & > :first-child {
+      padding-inline: 10px var(--column-gap);
+    }
+    & > :nth-child(2) {
+      padding-inline: var(--column-gap) 14px;
+      border-left: 1px solid var(--ef-border);
+    }
+    & select {
+      text-overflow: ellipsis;
+    }
+  }
+  & .sct-label {
+    display: flex;
+    align-items: center;
+    gap: var(--label-gap);
+    font-weight: 600;
+    line-height: 22px;
+    & svg {
+      flex: none;
+      color: var(--ef-text);
+    }
+  }
+  & .sct-data {
+    padding-block: 16px;
+    /* Let the visible value wrap while the native menu retains the full option labels. */
+    & #sct-source {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      opacity: 0;
+    }
+    & .sct-label {
+      margin: 2px 0 12px;
+    }
+    & .ct-selectbox,
+    & [data-fork] {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    & :is(.ct-selectbox, [data-fork]),
+    & > * > p {
+      margin-left: calc(20px + var(--label-gap));
+    }
+    & [data-branch-picker] .sct-label svg {
+      transform: rotate(180deg) scale(1.2);
+    }
+    &:has([data-branch-picker]) .sct-branch-hint {
+      display: none;
+    }
+  }
+  & .sct-field {
+    display: grid;
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+  & .sct-mode-row {
+    & .sct-label {
+      align-self: start;
+      margin-top: 4px;
+    }
+    & .sct-choices {
+      display: grid;
+      gap: 4px;
+      & label {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 31px;
+        cursor: pointer;
+      }
+      & input {
+        flex: none;
+        margin: 0;
+        width: 18px;
+        height: 18px;
+        color-scheme: dark;
+        accent-color: var(--ef-bluetext);
+        cursor: inherit;
+      }
+    }
+    & .sct-help {
+      display: flex;
+      gap: 16px;
+      padding-top: 10px;
+      color: var(--ef-muted);
+      & svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+      }
+      & p {
+        white-space: pre-line;
+        line-height: 26px;
+      }
+    }
+  }
+  @container task-form (width >= 1100px) {
+    & .sct-pair > :nth-child(2).sct-field {
+      --label-width: 180px;
+    }
+  }
+  @container task-form (width < 1100px) {
+    & .sct-settings {
+      --column-gap: 20px;
+      --label-gap: 12px;
+      --label-width: 120px;
+    }
+  }
+  @container task-form (width < 860px) {
+    & .sct-pair {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 16px;
+      & > :first-child,
+      & > :nth-child(2) {
+        padding-inline: 0;
+        border-left: none;
+      }
+      & .sct-help {
+        padding-top: 0;
+      }
+    }
+    & .sct-data > [data-branch-picker] {
+      padding-top: 14px;
+      border-top: 1px solid var(--ef-border);
+    }
+  }
+  @container task-form (width < 480px) {
+    & .sct-rail {
+      margin-top: 16px;
+      & > section > h2 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+    }
+    & .sct-settings {
+      padding-inline: 12px;
+    }
+    & .sct-data :is(.ct-selectbox, [data-fork], p) {
+      margin-left: 0;
+    }
+    & .sct-field {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    & .sct-mode-row :is(.sct-choices label, .sct-help) {
+      gap: 10px;
+    }
+    & .sct-help p {
+      line-height: 22px;
+    }
+  }
+  @media (pointer: coarse) {
+    & .sct-choices label,
+    & button {
+      min-height: 44px;
+    }
+  }
+}
+
+#egoflow-app .ef-task-create :is(#semanticCaptionWorkspace, #handAnnotationWorkspace) {
+  @container task-form (width < 880px) {
+    & .ef-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      & > div {
+        display: contents;
+      }
+      & p {
+        grid-area: 2 / 1 / auto / -1;
+        margin-top: 0;
+      }
+    }
+  }
+  @container task-form (width < 280px) {
+    & .ef-heading {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+  }
+}
+
+#egoflow-app .ef-task-list #semanticCaptionWorkspace {
+  & .sct-day ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  & .sct-task {
+    display: grid;
+    grid-template-columns: 12.3% 25.8% minmax(0, 1fr) 11.6% 112px;
+    align-items: center;
+    padding: 10px 26px;
+    min-height: 68px;
+    overflow-wrap: anywhere;
+    & + .sct-task {
+      border-top: 1px solid var(--ef-border);
+    }
+    &:is(:hover, :focus-within) {
+      background: #131a23;
+    }
+    & a {
+      color: var(--ef-bluetext);
+      text-decoration: none;
+      font-weight: 600;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    & h3 {
+      border: 0;
+      padding: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.9em;
+      font-size: 16px;
+      font-weight: 600;
+      color: #f0f3f6;
+      & span {
+        white-space: nowrap;
+      }
+    }
+    & .ct-rowactions {
+      grid-column: -2;
+      justify-content: flex-end;
+    }
+    &:not(:has(.sct-history)) .ct-rowactions {
+      grid-column: -3 / -1;
+    }
+    & [data-caption='details'] {
+      min-width: 112px;
+    }
+  }
+  & .sct-state,
+  & .sct-kind,
+  & .sct-path {
+    padding-right: 16px;
+  }
+  & .sct-kind small,
+  & .sct-state time {
+    display: block;
+    color: var(--ef-muted);
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  & .sct-state .ct-status:not(.ct-running) {
+    gap: 16px;
+    font-weight: 600;
+    & + time {
+      padding-left: 34px;
+    }
+  }
+  & .sct-path {
+    display: grid;
+    grid-template-columns: max(124px, 23%) 20px minmax(0, 1fr);
+    align-items: center;
+    gap: 6%;
+    & svg {
+      flex: none;
+      color: var(--ef-muted);
+    }
+    & > div {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+    & .sct-output {
+      & svg {
+        transform: rotate(180deg) scale(1.3);
+      }
+      & a {
+        font-size: 16px;
+      }
+    }
+  }
+  & .sct-pager .ct-pagination {
+    padding-block: 10px;
+  }
+
+  @container tasks (width < 1200px) {
+    & .sct-task {
+      grid-template-columns: 13% 26% minmax(0, 1fr) 10% 92px;
+      padding-inline: 16px;
+      & h3,
+      & .sct-output a {
+        font-size: 14px;
+      }
+      & [data-caption='details'] {
+        min-width: 90px;
+      }
+    }
+    & .sct-state .ct-status:not(.ct-running) {
+      gap: 9px;
+      & + time {
+        padding-left: 27px;
+      }
+    }
+    & .sct-path {
+      grid-template-columns: 114px 18px minmax(0, 1fr);
+      gap: 12px;
+      & > div {
+        gap: 8px;
+      }
+      & svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+  @container tasks (width < 980px) {
+    & .sct-task {
+      grid-template-columns: 120px minmax(0, 1fr) 90px 100px;
+      row-gap: 8px;
+      padding-block: 14px;
+      & .sct-state {
+        grid-row: 1 / 3;
+      }
+      & .sct-path {
+        grid-row: 2;
+        grid-column: 2 / -1;
+      }
+    }
+  }
+  @container tasks (width < 610px) {
+    & .sct-task {
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      padding: 14px;
+      & .sct-state,
+      & .sct-kind,
+      & .sct-path {
+        grid-area: auto / 1 / auto / -1;
+        padding-right: 0;
+      }
+      & .sct-state {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        & time {
+          margin-top: 0;
+        }
+        & .ct-status + time {
+          padding-left: 0;
+        }
+        & .ct-progress {
+          flex: 1 1 140px;
+        }
+      }
+      & .ct-rowactions:has(:nth-child(2)) {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+    }
+  }
+  @container tasks (width < 480px) {
+    & .sct-task {
+      padding: 12px;
+    }
+    & .sct-path {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      & > svg {
+        display: none;
+      }
+    }
+  }
+}

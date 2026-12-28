@@ -1,0 +1,5 @@
+# Compatibility entry point for the former M0 development environment.
+# Run from the repository root: python -m pip install -r requirements.txt
+# Dependency ranges are maintained only in pyproject.toml; this is not a lock file.
+# Reproducible local setup: uv sync --locked --extra dev --extra m0
+-e .[m0,dev]

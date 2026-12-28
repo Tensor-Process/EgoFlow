@@ -1,0 +1,680 @@
+@container tasks (width < 260px) {
+  #egoflow-app #handAnnotationWorkspace .ct-capacity > span:first-child {
+    text-wrap: balance;
+  }
+}
+#egoflow-app .ef-task-list .hat-table {
+  & th {
+    &:first-child {
+      width: 26%;
+    }
+    &:nth-child(2) {
+      width: 18%;
+    }
+    &:nth-child(3) {
+      width: 11%;
+    }
+    &:nth-child(5) {
+      width: 9.5%;
+    }
+    &:last-child {
+      width: 13.5%;
+    }
+  }
+  & .hat-dataset {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    & > svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      color: var(--ef-muted);
+    }
+    & a {
+      min-width: 0;
+    }
+  }
+  & .hat-info,
+  & .hat-errorstatus {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+  & .hat-info {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--ef-radius);
+    color: var(--ef-muted);
+    & svg {
+      width: 17px;
+      height: 17px;
+    }
+    &:hover {
+      background: var(--ef-field);
+      color: var(--ef-bluetext);
+    }
+  }
+  & .hat-result {
+    display: inline-flex;
+    align-items: center;
+    margin: 3px 0 0 28px;
+    gap: 8px;
+    font-weight: 500;
+    & svg {
+      width: 16px;
+      height: 16px;
+      color: var(--ef-muted);
+    }
+    &:not(.hat-partial) svg {
+      transform: rotate(180deg) scale(1.2);
+    }
+  }
+  & .ct-status {
+    color: var(--ef-text);
+    white-space: normal;
+    & svg {
+      flex: none;
+      color: #56d489;
+    }
+    &.ct-paused svg {
+      color: #ffbd46;
+    }
+    &.ct-terminated svg {
+      color: #ff8985;
+    }
+  }
+  & .hat-errorstatus:hover {
+    text-decoration: underline;
+  }
+  @container tasks (width >= 980px) {
+    & td:first-child {
+      padding-left: 20px;
+    }
+    & .ct-progress {
+      margin-right: 16px;
+    }
+    & [data-hand='details'] {
+      min-width: 100px;
+    }
+  }
+  @container tasks (width >= 1120px) {
+    & .hat-dataset a {
+      font-size: 16px;
+    }
+  }
+  @container tasks (width < 980px) {
+    & th {
+      &:first-child {
+        width: 31%;
+      }
+      &:nth-child(2) {
+        width: 104px;
+      }
+      &:nth-child(3) {
+        width: 100px;
+      }
+      &:nth-child(5) {
+        width: 74px;
+      }
+      &:last-child {
+        width: 102px;
+      }
+    }
+    & .hat-dataset {
+      gap: 6px;
+    }
+    & .hat-result {
+      margin-left: 24px;
+    }
+  }
+  @container tasks (width < 716px) {
+    & tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    & td {
+      grid-column: 1 / -1;
+      &:nth-child(3) {
+        grid-column: 1;
+      }
+      &:nth-child(5) {
+        grid-area: 3 / 2;
+      }
+    }
+  }
+}
+#egoflow-app :is(.hat-table, .hat-detail-body, .hat-summary) .ct-progress {
+  --progress-color: var(--ef-bluetext);
+  &.ct-completed {
+    --progress-color: #45c878;
+  }
+  &.ct-paused {
+    --progress-color: #ffbd46;
+  }
+  &.ct-terminated {
+    --progress-color: var(--ef-muted);
+  }
+  & > div {
+    font-size: inherit;
+  }
+  & progress {
+    height: 6px;
+    margin: 8px 0 0;
+    background: #30363d;
+    &::-webkit-progress-bar {
+      background: #30363d;
+    }
+    &::-webkit-progress-value {
+      background: var(--progress-color);
+    }
+    &::-moz-progress-bar {
+      background: var(--progress-color);
+    }
+  }
+}
+#egoflow-app #hat-form {
+  & .sct-data select:disabled {
+    color: var(--ef-muted);
+    cursor: default;
+  }
+  & .sct-settings :is(.hat-camera, .hat-runtime) {
+    & .sct-field {
+      min-height: 48px;
+    }
+    @container task-form (width >= 1100px) {
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      & > :nth-child(2) {
+        padding-left: 46px;
+      }
+    }
+  }
+  & .hat-help,
+  & #hat-calibration {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--ef-muted);
+    & svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+  }
+  & #hat-calibration {
+    & svg {
+      display: none;
+    }
+    &.hat-complete {
+      color: #f0f3f6;
+      & svg {
+        display: block;
+        color: #3fb950;
+      }
+    }
+    &.hat-incomplete {
+      color: var(--ef-red);
+    }
+  }
+  & .sct-settings .sct-pair.hat-runtime {
+    padding-block: 14px;
+    & .sct-field {
+      min-height: 60px;
+    }
+    & textarea {
+      display: block;
+      width: 100%;
+      field-sizing: content;
+      resize: none;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      &:focus-visible {
+        outline: 2px solid var(--ef-bluetext);
+        outline-offset: 2px;
+      }
+      &::placeholder {
+        color: var(--ef-muted);
+      }
+    }
+    & #hat-revision {
+      word-break: break-all;
+    }
+    & p {
+      margin-top: 8px;
+    }
+  }
+  @container task-form (width < 480px) {
+    & .hat-help {
+      align-items: start;
+      gap: 10px;
+    }
+    & .ct-select-value,
+    & .sct-data select {
+      padding-inline: 8px 28px;
+    }
+    & .ct-selectbox svg {
+      right: 8px;
+    }
+  }
+}
+#egoflow-app .ct-detail .sct-detail-body.hat-detail-body {
+  & .hat-snapshot {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px 20px;
+    border-bottom: 1px solid var(--ef-border);
+    padding-bottom: 16px;
+    & dt {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: none;
+    }
+    & dd {
+      color: var(--ef-bluetext);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 21px;
+    }
+  }
+  & .sct-totals {
+    gap: 12px;
+    & .ct-progress {
+      position: relative;
+      padding-bottom: 18px;
+      margin-bottom: 4px;
+      & dd {
+        font-size: 22px;
+        line-height: 28px;
+        color: var(--progress-color);
+      }
+      &.ct-completed dd {
+        color: #56d489;
+      }
+      & progress {
+        position: absolute;
+        inset: auto 0 0;
+        margin: 0;
+      }
+    }
+  }
+  & p.ct-note {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  @container task-detail (width >= 560px) {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    padding-block: 16px 20px;
+    & .sct-facts {
+      gap: 24px;
+      & .hat-timed::after {
+        bottom: -24px;
+      }
+    }
+  }
+  @container task-detail (width < 560px) {
+    & .hat-snapshot {
+      flex-direction: column;
+      align-items: start;
+      gap: 4px;
+      padding-bottom: 12px;
+      & dt {
+        gap: 12px;
+      }
+      & dd {
+        padding-left: 32px;
+        font-size: 14px;
+      }
+    }
+    & .sct-totals .ct-progress dd {
+      font-size: 18px;
+    }
+  }
+}
+/* Task samples use the gallery's preview and selection controls. */
+#egoflow-app .ef-hand-samples {
+  --ef-panel: #11161d;
+  --ef-blue: var(--ef-bluetext);
+  --ef-selected: #10223a;
+  --ef-strong: #f0f3f6;
+  & .hat-summary {
+    margin-bottom: 28px;
+    font-variant-numeric: tabular-nums;
+    & .ef-heading {
+      display: flex;
+      padding: 0;
+      border: 0;
+      & button {
+        padding-inline: 18px;
+        font-weight: 600;
+        gap: 10px;
+      }
+    }
+    & .ef-detailtitle {
+      display: flex;
+      gap: 8px 20px;
+      flex-wrap: wrap;
+      & .ct-status {
+        font-weight: 600;
+        white-space: normal;
+      }
+    }
+    & .ef-detailsummary {
+      margin: 16px 0 24px;
+      gap: 8px 12px;
+      font-size: 14px;
+      & strong {
+        color: var(--ef-bluetext);
+        font-size: 16px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+    }
+    & .ct-note {
+      font-size: inherit;
+      margin-block: 12px;
+      overflow-wrap: anywhere;
+    }
+  }
+  & .hat-summaryline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 0;
+    margin-top: 12px;
+    word-spacing: 0.15em;
+    & > span {
+      padding-right: 20px;
+      white-space: nowrap;
+    }
+    & > :where(span + span) {
+      border-left: 1px solid var(--ef-border);
+      padding-left: 20px;
+    }
+    & .ct-progress {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      & progress {
+        width: clamp(120px, 15vw, 250px);
+        margin: 0;
+      }
+    }
+  }
+  & .ef-button {
+    color: var(--ef-strong);
+    background: var(--ef-field);
+    text-decoration: none;
+    &:hover:not(:disabled) {
+      background: #292f36;
+    }
+  }
+  & .ef-format {
+    font-size: 12px;
+    background: var(--ef-field);
+    border-color: var(--ef-border);
+    border-radius: 4px;
+    &.ef-task-egohand {
+      background: #10251c;
+      border-color: #28543e;
+    }
+  }
+  & .ef-sampletabs {
+    margin-bottom: 28px;
+    gap: 0 32px;
+  }
+  & .ef-sampletab {
+    min-height: 48px;
+    padding: 0 8px;
+    gap: 9px;
+    border-bottom-width: 3px;
+    &:hover {
+      color: white;
+      background: #161b22;
+    }
+    & .ef-count {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 1px 6px;
+    }
+    &[aria-selected='true'] {
+      font-weight: 600;
+      & .ef-count {
+        color: white;
+        background: #115a9c;
+      }
+    }
+  }
+  & .ef-native-layout {
+    border: 0;
+    padding: 0;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) clamp(255px, 18.5vw, 340px);
+  }
+  & h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  & .ef-galleryheading {
+    margin-bottom: 20px;
+    & > span {
+      font-size: 13px;
+    }
+  }
+  & .ef-handlegend {
+    gap: 16px;
+    font-size: 14px;
+    & span {
+      gap: 7px;
+    }
+    & .ef-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--ef-hand-result);
+      &.ef-rightdot {
+        background: var(--ef-bluetext);
+      }
+    }
+  }
+  & .ef-gallery {
+    gap: 16px;
+    /* Fit one to four cards in the space left by the optional inspector. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(200px, 25% - 12px)), 1fr));
+  }
+  & .ef-sample {
+    container: hand-card / inline-size;
+    &:hover {
+      border-color: var(--ef-muted);
+    }
+    &:has([aria-pressed='true']) {
+      background: var(--ef-selected);
+      border-color: var(--ef-blue);
+      box-shadow: 0 0 0 2px var(--ef-blue);
+    }
+  }
+  & .ef-framebadge {
+    font-size: 12px;
+    border-radius: 4px;
+  }
+  & .ef-samplecaption {
+    padding: 12px 14px;
+  }
+  & :is(.ef-samplename, .sct-clipname) {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  @container hand-card (width < 236px) {
+    & .ef-samplecaption {
+      padding-inline: 10px;
+    }
+    & .ef-samplename {
+      font-size: 14px;
+    }
+  }
+  & .ef-samplestate {
+    font-size: 14px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+    & .hat-hand {
+      flex: none;
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+    }
+  }
+  & .ef-galleryfooter {
+    align-items: center;
+    font-size: inherit;
+    & button {
+      font-size: inherit;
+    }
+  }
+  & #ef-native-panel {
+    padding-left: 24px;
+    & .sct-clipname {
+      margin: 16px 0 6px;
+    }
+    & .ct-muted {
+      color: var(--ef-muted);
+    }
+    & .ct-formdivider {
+      border-color: var(--ef-border);
+      margin: 24px 0;
+    }
+    & :is(.sct-description, .ef-nativefields, details) {
+      font: inherit;
+    }
+    & .ef-nativefields {
+      gap: 8px 12px;
+      margin: 16px 0;
+      & dd {
+        text-align: right;
+      }
+    }
+    & details {
+      margin-top: 8px;
+      & summary:focus-visible {
+        outline: 2px solid var(--ef-bluetext);
+        outline-offset: -2px;
+      }
+    }
+  }
+}
+#egoflow-app #hand-task-dialog {
+  width: 640px;
+  max-width: calc(100vw - 40px);
+}
+#egoflow-app #hand-task-dialog .ef-dialoghead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+#egoflow-app #hand-task-dialog .ef-dialogactions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+@media (max-width: 1200px) {
+  #egoflow-app .ef-hand-samples .hat-summaryline {
+    gap: 8px 20px;
+    & > span {
+      padding: 0;
+      border: 0;
+    }
+  }
+}
+@media (max-width: 700px) {
+  #egoflow-app .ef-hand-samples {
+    & .ef-native-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & #ef-native-panel {
+      max-height: min(30dvh, 250px);
+      scrollbar-width: thin;
+      padding: 0 8px 16px 0;
+      border-bottom: 1px solid var(--ef-border);
+    }
+    & .hat-summary {
+      & .ef-detailsummary {
+        gap: 6px 10px;
+        margin: 12px 0 16px;
+      }
+      & .ef-heading button {
+        padding-inline: 8px;
+        gap: 6px;
+      }
+    }
+    & .hat-summary,
+    & .ef-sampletabs {
+      margin-bottom: 16px;
+    }
+    & .ef-sampletabs {
+      column-gap: 12px;
+    }
+    & .ef-sampletab {
+      gap: 4px;
+      font-size: 13px;
+      padding: 0;
+    }
+    & .hat-summaryline {
+      font-size: 13px;
+      word-spacing: normal;
+      gap: 6px 12px;
+      & > span {
+        white-space: normal;
+      }
+      & > span:has(time) {
+        flex-basis: 100%;
+      }
+    }
+    & .hat-summaryline .ct-progress {
+      flex: 1;
+      gap: 8px;
+      white-space: nowrap;
+      & progress {
+        min-width: 40px;
+        width: auto;
+        flex: 1;
+      }
+    }
+  }
+}
+@media (max-width: 399px) {
+  #egoflow-app .ef-hand-samples {
+    & #ef-native-panel .sct-clipname {
+      font-size: 14px;
+    }
+    & .hat-summaryline:last-child {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    & .ef-sampletabs {
+      justify-content: space-between;
+      gap: 4px;
+      & .ef-sampletab {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  }
+}

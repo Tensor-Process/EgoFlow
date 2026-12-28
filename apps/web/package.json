@@ -1,0 +1,17 @@
+{
+  "name": "egoflow-cleaning-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node clean.mjs && tsc && node build-assets.mjs",
+    "check": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "bootstrap-icons": "1.13.1",
+    "prettier": "3.7.4",
+    "typescript": "6.0.2"
+  }
+}

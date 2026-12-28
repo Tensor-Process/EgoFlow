@@ -1,0 +1,38 @@
+import type { TaskCapacity, TaskHistory } from '../../shared/tasks.js';
+import type { TaskAction, TaskControl, TaskStatus } from '../../shared/tasks.js';
+export type Capacity = TaskCapacity;
+export type Task = {
+  history?: TaskHistory | null;
+  id: string;
+  task_no: number;
+  status: TaskStatus;
+  phase: string;
+  dataset_id: string;
+  input_version_no: number;
+  output_version_no: number;
+  input_label_snapshot: string;
+  output_label_snapshot: string;
+  started_at: string | null;
+  created_at: string;
+  finished_at: string | null;
+  submitted_count: number;
+  accepted_count: number;
+  rejected_count: number;
+  error_count: number;
+  pending_count: number;
+  running_count: number;
+  progress_completed_count: number;
+  available_actions: TaskAction[];
+  requested_action: TaskControl | null;
+  pause_reason: string | null;
+  termination_reason: string | null;
+  last_error_code: string | null;
+};
+export type TaskPage = {
+  tasks: Task[];
+  total: number;
+  page: number;
+  page_size: number;
+  capacity: Capacity;
+};
+export type { VersionOption } from '../../shared/tasks.js';

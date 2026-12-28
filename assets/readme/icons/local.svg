@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="105" height="26" viewBox="0 0 105 26">
+  <rect width="105" height="26" rx="6" fill="#202c40"/>
+  <g fill="none" stroke="#5ee0b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 15 11 7h10l3 8"/>
+    <rect x="8" y="14" width="16" height="6" rx="2"/>
+    <path d="M12 17h.1m3 0h.1"/>
+  </g>
+  <text x="32" y="17.5" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" fill="#fff">Local-first</text>
+</svg>

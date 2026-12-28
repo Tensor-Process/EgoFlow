@@ -1,0 +1,814 @@
+/* The modal sits above the workspace so gallery refreshes cannot reset playback. */
+html:has(.ef-preview[open]) {
+  overflow: hidden;
+}
+#egoflow-app .ef-preview[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 24.7vw, 440px);
+  grid-template-rows: clamp(52px, 6.7dvh, 68px) minmax(0, 1fr) auto;
+  grid-template-areas: 'header header' 'stage panel' 'rail rail';
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ef-strong);
+  background: var(--ef-side);
+  font-size: clamp(14px, 1vw, 17px);
+  color-scheme: dark;
+}
+#egoflow-app .ef-preview button,
+#egoflow-app .ef-preview select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  min-height: 38px;
+  min-width: 38px;
+  border-radius: var(--ef-radius);
+  cursor: pointer;
+}
+#egoflow-app .ef-preview button:hover:not(:disabled),
+#egoflow-app .ef-preview select:hover {
+  background: #ffffff19;
+}
+#egoflow-app .ef-preview button:disabled {
+  cursor: default;
+  opacity: 0.32;
+}
+.ep-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  grid-area: header;
+  gap: 1.5em;
+  padding: 0 1.6em;
+  border-bottom: 1px solid var(--ef-border);
+}
+.ep-header .ep-version {
+  padding-left: 1.6em;
+  border-left: 1px solid #555;
+  color: var(--ef-text);
+}
+.ep-title {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  max-width: 40vw;
+  min-width: 0;
+}
+.ep-title span {
+  font-size: 1.18em;
+}
+.ep-title small {
+  font-size: 0.94em;
+  white-space: nowrap;
+  color: var(--ef-text);
+  font-variant-numeric: tabular-nums;
+}
+.ep-version,
+.ep-title span,
+.ef-preview nav .ef-mono {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* A shared contain box keeps the transparent canvas aligned with letterboxed video. */
+.ep-stage {
+  grid-area: stage;
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(42px, 4vw, 82px) minmax(0, 1fr) clamp(42px, 4vw, 82px);
+  grid-template-rows: minmax(0, 1fr);
+  background: black;
+  padding: 2.5dvh 0;
+}
+.ep-stage > button svg {
+  width: 1.6em;
+  height: 1.6em;
+}
+.ep-stage [role='alert'] {
+  position: absolute;
+  top: 2em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ef-panel);
+  padding: 0.5em 1em;
+}
+.ep-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: black;
+}
+.ep-player video,
+.ep-player canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ep-player video {
+  cursor: pointer;
+}
+.ep-player canvas {
+  pointer-events: none;
+}
+.ep-message:not(:empty) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 16px;
+  background: #111d;
+  color: white;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.ep-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 18px);
+  position: absolute;
+  inset: auto 0 0;
+  padding: 8px 14px;
+  background: #080808bd;
+  color: white;
+  font-size: clamp(13px, 0.94vw, 16px);
+}
+.ep-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ep-controls input[type='range'] {
+  min-width: 40px;
+  flex: 1;
+  accent-color: var(--ef-bluehover);
+  cursor: pointer;
+}
+.ep-controls select {
+  appearance: none;
+  text-align: center;
+  font: inherit;
+}
+.ep-controls select option {
+  color: white;
+  background: var(--ef-panel);
+}
+.ep-controls .ep-play svg,
+.ep-controls .ep-volume svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* The annotation panel scrolls independently of the player and sample rail. */
+#egoflow-app .ef-preview aside {
+  grid-area: panel;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border-left: 1px solid var(--ef-border);
+  background: var(--ef-panel);
+  padding: clamp(18px, 1.65vw, 30px);
+}
+#egoflow-app .ef-preview .sct-sectionline {
+  margin-bottom: 0.65em;
+}
+#egoflow-app .ef-preview h2 {
+  font-size: 1.25em;
+}
+#egoflow-app .ef-preview .ef-format {
+  font-size: 0.85em;
+}
+#egoflow-app .ef-preview .sct-description {
+  font-size: inherit;
+  line-height: 1.65;
+  margin-top: 1em;
+}
+#egoflow-app .ef-preview .ct-formdivider {
+  border-color: #464646;
+  margin: 1.4em 0;
+}
+#egoflow-app .ef-preview .ef-nativefields {
+  font-size: 0.94em;
+  gap: 0.68em 1em;
+  margin: 1.2em 0;
+}
+#egoflow-app .ef-preview .sct-description + dl:not(:empty) {
+  padding-top: 1em;
+  border-top: 1px solid #464646;
+}
+#egoflow-app .ef-preview .ef-nativefields dt,
+#egoflow-app .ef-preview .ct-muted {
+  font-size: inherit;
+  color: var(--ef-text);
+}
+#egoflow-app .ef-preview dd {
+  text-align: right;
+}
+#egoflow-app .ef-preview .ef-handlegend {
+  font-size: inherit;
+  gap: 1.8em;
+  margin: 0.65em 0;
+  color: var(--ef-text);
+}
+#egoflow-app .ef-preview .ef-handlegend span {
+  gap: 0.6em;
+}
+#egoflow-app .ef-preview .ef-dot {
+  width: 0.65em;
+  height: 0.65em;
+}
+.ef-preview aside [role='switch'] {
+  appearance: none;
+  width: 46px;
+  height: 24px;
+  margin: 0;
+  padding: 3px;
+  background: #626262;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.ef-preview aside [role='switch']::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+}
+.ef-preview aside [role='switch']:checked {
+  background: var(--ef-bluehover);
+}
+.ef-preview aside [role='switch']:checked::before {
+  transform: translateX(22px);
+}
+.ef-preview aside [role='switch']:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Keep seven tiles visible at the reference desktop width. */
+#egoflow-app .ef-preview nav {
+  grid-area: rail;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(144px, calc((100% - 72px) / 7), 26dvh);
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 1.65dvh 1.7vw 1.2dvh;
+  border-top: 1px solid var(--ef-border);
+  background: var(--ef-bg);
+  scrollbar-width: thin;
+}
+#egoflow-app .ef-preview nav button {
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+  font-size: clamp(12px, 0.8vw, 14px);
+}
+.ep-thumb {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: var(--ef-side);
+  width: 100%;
+  aspect-ratio: 2.06;
+  overflow: hidden;
+  border-radius: 7px;
+}
+.ep-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ef-preview nav .ef-mono {
+  max-width: 100%;
+}
+.ef-preview nav .ef-mono,
+.ep-title span {
+  /* Preserve the distinguishing sample number at the end of a long path. */
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+.ep-current {
+  display: none;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 5px;
+  background: #151515b0;
+  color: var(--ef-bluehover);
+  border-radius: 4px;
+}
+.ef-preview nav [aria-current] .ep-thumb {
+  box-shadow: 0 0 0 3px var(--ef-bluehover);
+}
+.ef-preview nav [aria-current] .ep-current {
+  display: flex;
+}
+
+@media (max-width: 1100px) {
+  .ep-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1em;
+  }
+  .ep-controls {
+    padding: 4px;
+    gap: 4px;
+  }
+}
+@media (max-width: 850px) {
+  #egoflow-app .ef-preview[open]:not(.ep-hand) {
+    grid-template:
+      'header' 50px 'stage' min(53vw, 42dvh) 'panel' minmax(0, 1fr)
+      'rail' auto / minmax(0, 1fr);
+  }
+  .ep-stage {
+    padding: 0;
+    display: flex;
+  }
+  .ep-stage > button {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  #egoflow-app .ep-stage > button {
+    background: #0007;
+  }
+  .ep-next {
+    right: 0;
+  }
+  .ep-header {
+    padding: 0 10px;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 0 1em;
+  }
+  .ep-header .ep-version {
+    border: none;
+    padding: 0;
+    font-size: 0.86em;
+  }
+  #egoflow-app .ef-preview .ep-back {
+    grid-row: 1 / 3;
+    gap: 5px;
+  }
+  .ep-title {
+    gap: 0.65em;
+    max-width: none;
+  }
+  .ep-title span {
+    font-size: 1em;
+  }
+  .ep-controls {
+    font-size: 12px;
+    gap: 1px;
+    padding: 0 3px;
+  }
+  #egoflow-app .ef-preview:not(.ep-hand) aside {
+    border-left: none;
+    padding: 14px;
+  }
+  #egoflow-app .ef-preview nav {
+    padding: 9px;
+    grid-auto-columns: 133px;
+  }
+  .ep-message:not(:empty) {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #egoflow-app .ef-preview[open]:not(.ep-hand) {
+    grid-template:
+      'header header' 42px 'stage panel' minmax(0, 1fr) 'rail rail' auto / minmax(0, 1fr)
+      32vw;
+  }
+  #egoflow-app .ef-preview nav {
+    grid-auto-columns: 110px;
+    padding: 6px;
+  }
+}
+
+/* Shared controls for the timeline and the full-screen hand task. */
+.ep-player.ep-workbench {
+  --controls: clamp(44px, 5.7dvh, 66px);
+  padding-top: 1.5dvh;
+}
+.ep-workbench video,
+.ep-workbench canvas {
+  inset: 1.5dvh 0 var(--controls);
+  height: calc(100% - var(--controls) - 1.5dvh);
+}
+.ep-workbench .ep-controls {
+  height: var(--controls);
+  padding: 0 3%;
+  gap: clamp(2px, 0.72vw, 14px);
+  font-size: 14px;
+  background: black;
+}
+.ep-workbench .ep-controls input[type='range'] {
+  width: 10%;
+  accent-color: var(--ef-bluehover);
+}
+.ep-workbench .ep-controls select {
+  background: transparent;
+  border: none;
+  padding: 0.3em;
+  cursor: pointer;
+}
+.ep-workbench .ep-controls svg {
+  width: 20px;
+  height: 20px;
+}
+.ep-hands {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ep-hands input[role='switch'] {
+  appearance: none;
+  flex: none;
+  min-width: 0;
+  width: 2.42em;
+  height: 1.28em;
+  padding: 0.12em;
+  border-radius: 2em;
+  background: #555;
+  margin: 0;
+}
+.ep-hands input:checked {
+  background: #0487e4;
+}
+.ep-hands input:disabled {
+  opacity: 0.35;
+}
+.ep-hands input::before {
+  content: '';
+  display: block;
+  width: 1.04em;
+  height: 1.04em;
+  border-radius: 50%;
+  background: #fff;
+}
+.ep-hands input:checked::before {
+  transform: translateX(1.14em);
+}
+.tl-hand-note,
+.ep-hand [data-hand-status] {
+  position: absolute;
+  top: 1.4em;
+  left: 1em;
+  background: #000b;
+  color: #efefef;
+  padding: 0.3em 0.7em;
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+
+/* Hand task preview. Keep the player and the current sample in view while
+   scrolling annotation details or moving through the filmstrip. */
+#egoflow-app .ep-hand[open] {
+  --toolbar: #10161e;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 29.1vw, 600px);
+  grid-template-rows: clamp(48px, 6.2dvh, 68px) minmax(0, 1fr) auto;
+  background: var(--ef-bg);
+  font-variant-numeric: tabular-nums;
+  border-radius: 0;
+  & .tl-header {
+    grid-area: header;
+    min-width: 0;
+  }
+  & .ep-back {
+    padding-inline: 6px;
+    gap: 8px;
+    color: var(--ef-bluetext);
+    font-weight: 600;
+    flex: none;
+  }
+  & .tl-name strong {
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+  & .tl-name span {
+    flex: none;
+    margin-left: 4px;
+  }
+  & .ep-stage {
+    container: hand-stage / inline-size;
+    display: block;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  & .ep-controls {
+    padding-inline: 1.8%;
+    gap: clamp(4px, 0.95vw, 16px);
+    font-size: clamp(13px, 1vw, 16px);
+  }
+  & .ep-controls svg {
+    width: 22px;
+    height: 22px;
+  }
+  & .ep-controls select {
+    width: 3.6em;
+    padding: 0;
+  }
+  & aside {
+    background: var(--ef-bg);
+    padding: clamp(16px, 2.1vw, 36px);
+    padding-top: clamp(14px, 2.4dvh, 28px);
+    font-size: clamp(14px, 1.12vw, 19px);
+    overscroll-behavior: contain;
+  }
+  & aside > :not(:first-child) {
+    border-top: 1px solid var(--ef-border);
+    margin-top: 1.1em;
+    padding-top: 1.05em;
+  }
+  & h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-size: 1.12em;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  & .hat-hand {
+    width: 1.25em;
+    height: 1.25em;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  & .sct-sectionline {
+    justify-content: flex-start;
+    margin-bottom: 0;
+    gap: 0.45em 1.25em;
+  }
+  & .ef-format {
+    background: var(--ef-field);
+    border-color: var(--ef-border);
+    font-size: 0.84em;
+    &.ef-task-egohand {
+      background: #0b241e;
+      border-color: #194938;
+    }
+  }
+  & .ef-handlegend {
+    margin: 1em 0 0;
+    gap: 1.65em;
+  }
+  & .ef-dot {
+    width: 0.8em;
+    height: 0.8em;
+    background: var(--ef-hand-result);
+    &.ef-rightdot {
+      background: #388bfd;
+    }
+  }
+  & .ef-nativefields {
+    margin: 0.85em 0 0;
+    gap: 0.7em 1em;
+    font-size: 1em;
+  }
+  & .sct-description {
+    margin-top: 0.6em;
+    line-height: 1.45;
+    font-size: 1.1em;
+    color: var(--ef-strong);
+    white-space: pre-wrap;
+  }
+  & details {
+    font-size: 0.9em;
+    color: var(--ef-muted);
+    & p {
+      margin-top: 0.65em;
+    }
+  }
+  & summary {
+    display: flex;
+    align-items: center;
+    gap: 0.85em;
+    cursor: pointer;
+    font-size: 1.15em;
+    font-weight: 600;
+    color: var(--ef-strong);
+  }
+  & details[open] summary svg {
+    transform: rotate(90deg);
+  }
+  & summary:hover {
+    color: var(--ef-bluetext);
+  }
+  & .ep-samples {
+    grid-area: rail;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: clamp(40px, 3.8vw, 76px) minmax(0, 1fr) clamp(40px, 3.8vw, 76px);
+    align-items: center;
+    border-top: 1px solid var(--ef-border);
+    & h2 {
+      grid-column: 1 / -1;
+      background: var(--toolbar);
+      border-bottom: 1px solid var(--ef-border);
+      padding-inline: 1.7vw;
+      height: clamp(38px, 5.65dvh, 60px);
+      font-size: clamp(15px, 1.25vw, 20px);
+    }
+    & > button {
+      margin: auto;
+    }
+  }
+  & nav {
+    grid-area: auto;
+    --gap: clamp(10px, 1vw, 18px);
+    grid-auto-columns: min(calc((100% + var(--gap)) / var(--tiles, 7) - var(--gap)), 23dvh);
+    scroll-snap-type: x mandatory;
+    gap: var(--gap);
+    border: none;
+    padding: 2.35dvh 4px 3dvh;
+    scrollbar-width: none;
+    scroll-padding-inline: 4px;
+  }
+  & nav button {
+    scroll-snap-align: start;
+    font-weight: 600;
+    gap: 0.6em;
+    font-size: clamp(11px, 0.83vw, 14px);
+  }
+  & .ep-thumb {
+    aspect-ratio: 16 / 9;
+  }
+  & [aria-current] .ep-thumb {
+    box-shadow: 0 0 0 3px var(--ef-bluetext);
+  }
+  & .ep-current {
+    display: none;
+  }
+}
+@media (max-width: 1100px), (max-height: 780px) {
+  #egoflow-app .ep-hand[open] {
+    & .ep-controls {
+      padding-inline: 6px;
+      gap: 3px;
+      font-size: 13px;
+    }
+    & .ep-hands {
+      gap: 6px;
+    }
+    & aside {
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+    & nav {
+      padding-block: 1.5dvh;
+    }
+  }
+}
+@media (max-width: 1150px) {
+  .ep-hand {
+    --tiles: 6;
+  }
+}
+@media (max-width: 950px) {
+  .ep-hand {
+    --tiles: 5;
+  }
+  .ep-hand .tl-location {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  #egoflow-app .ep-hand[open] {
+    --tiles: 4;
+    grid-template:
+      'header' auto 'stage' min(calc(56.25vw + 64px), 45dvh) 'panel' minmax(0, 1fr)
+      'rail' auto / minmax(0, 1fr);
+    & .tl-header {
+      padding: 4px 8px;
+      gap: 4px;
+    }
+    & .tl-name {
+      gap: 6px;
+    }
+    & aside {
+      border: 0;
+      border-top: 1px solid var(--ef-border);
+    }
+  }
+}
+@media (max-width: 650px) {
+  #egoflow-app .ep-hand[open] {
+    --tiles: 3;
+    grid-template-rows: auto min(calc(56.25vw + 80px), 44dvh) minmax(0, 1fr) auto;
+    & .tl-header {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0;
+    }
+    & .tl-name {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+    & .tl-name strong {
+      max-width: none;
+      font-size: 15px;
+    }
+    & .tl-tools {
+      grid-area: 1 / 2;
+    }
+    & .ep-samples h2 {
+      padding-left: 16px;
+      height: 38px;
+    }
+    & nav {
+      padding-block: 10px;
+    }
+  }
+}
+@media (max-width: 480px) {
+  #egoflow-app .ep-hand[open] {
+    --tiles: 2;
+  }
+}
+@media (max-height: 650px) {
+  #egoflow-app .ep-hand[open] {
+    & .ep-samples h2 {
+      display: none;
+    }
+    & nav {
+      padding-block: 6px;
+    }
+  }
+}
+@media (max-height: 540px) and (min-width: 460px) and (orientation: landscape) {
+  #egoflow-app .ep-hand[open] {
+    grid-template:
+      'header header' auto 'stage panel' minmax(0, 1fr) 'rail rail' auto /
+      minmax(0, 1fr) max(192px, 32vw);
+    & .tl-header {
+      grid-template-columns: 1fr minmax(0, auto) 1fr;
+      padding-block: 0;
+    }
+    & .tl-name,
+    & .tl-tools {
+      grid-area: auto;
+    }
+    & .tl-name strong {
+      max-width: clamp(80px, calc(100vw - 410px), 31vw);
+      font-size: 14px;
+    }
+    & nav {
+      grid-auto-columns: clamp(105px, 15vw, 23dvh);
+    }
+  }
+}
+/* Keep all controls reachable on phones, including short landscape windows. */
+@container hand-stage (width < 535px) {
+  #egoflow-app .ep-hand[open] {
+    & .ep-player {
+      --controls: 72px;
+    }
+    & .ep-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto repeat(3, 1fr);
+      grid-template-rows: 30px 42px;
+      padding: 0 4px;
+      gap: 0;
+      font-size: 12px;
+    }
+    & .ep-time {
+      grid-area: 1 / 1 / 2 / 4;
+      font-size: 11px;
+      text-align: center;
+    }
+    & .ep-controls input[type='range'] {
+      grid-area: 1 / 4 / 2 / -1;
+      width: calc(100% - 10px);
+    }
+    & .ep-controls :is(button, select) {
+      min-width: 0;
+      width: 100%;
+    }
+    & .ep-controls svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "HandModelIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "const": "local_grpc",
+          "default": "local_grpc",
+          "title": "Backend",
+          "type": "string"
+        },
+        "model_id": {
+          "const": "egohand",
+          "default": "egohand",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_revision": {
+          "minLength": 1,
+          "title": "Model Revision",
+          "type": "string"
+        },
+        "profile": {
+          "additionalProperties": true,
+          "title": "Profile",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model_revision",
+        "profile"
+      ],
+      "title": "HandModelIdentity",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:HandPoseConfig",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "deployment_revision": {
+      "minLength": 1,
+      "title": "Deployment Revision",
+      "type": "string"
+    },
+    "local_model_identity": {
+      "$ref": "#/$defs/HandModelIdentity"
+    },
+    "wait_timeout_seconds": {
+      "default": 7200,
+      "exclusiveMinimum": 0,
+      "maximum": 86400,
+      "title": "Wait Timeout Seconds",
+      "type": "number"
+    }
+  },
+  "required": [
+    "deployment_revision",
+    "local_model_identity"
+  ],
+  "title": "HandPoseConfig",
+  "type": "object"
+}

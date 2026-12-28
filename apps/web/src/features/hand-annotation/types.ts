@@ -1,0 +1,44 @@
+import type { TaskCapacity, VersionOption } from '../../shared/tasks.js';
+import type { TaskAction, TaskSnapshot, TaskStatus } from '../../shared/tasks.js';
+export type HandTask = {
+  id: string;
+  task_no: number;
+  backend: 'local_grpc' | 'legacy';
+  version_id: string;
+  dataset_id: string;
+  dataset_name: string;
+  task_snapshot: TaskSnapshot | null;
+  version_no: number;
+  label_snapshot: string;
+  status: TaskStatus;
+  phase: string;
+  created_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+  submitted_count: number;
+  progress_completed_count: number;
+  error_count: number;
+  unknown_count: number;
+  pending_count: number;
+  running_count: number;
+  reused_count: number;
+  available_actions: TaskAction[];
+  pause_reason: string | null;
+  last_error_code: string | null;
+  error_detail: string | null;
+};
+export type Capacity = TaskCapacity & { active_task_id: string | null };
+export type { VersionOption } from '../../shared/tasks.js';
+export type Preview = {
+  submitted_count: number;
+  calibrated_count: number;
+  missing_calibration: string[];
+  selectable: boolean;
+};
+export type TaskPage = { tasks: HandTask[]; total: number; capacity: Capacity };
+export type InputOptions = {
+  versions: VersionOption[];
+  connection: string;
+  deployment_revision: string;
+  backend: 'local_grpc';
+};

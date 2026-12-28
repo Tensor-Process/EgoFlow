@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "Extension": {
+      "additionalProperties": false,
+      "description": "有命名空间的来源扩展；标准字段不能藏在这里规避类型校验。",
+      "properties": {
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "namespace": {
+          "minLength": 1,
+          "title": "Namespace",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/JsonValue"
+        }
+      },
+      "required": [
+        "namespace",
+        "key",
+        "value"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "JsonValue": {}
+  },
+  "$id": "urn:egoflow:contracts:0.1:Source",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "来源的稳定身份；发布清单会固定当时的来源描述，不查询可变的最新行。",
+  "properties": {
+    "adapter_name": {
+      "minLength": 1,
+      "title": "Adapter Name",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "extensions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Extension"
+      },
+      "title": "Extensions",
+      "type": "array"
+    },
+    "external_dataset_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "External Dataset Id"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "raw_video",
+        "structured_dataset"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "origin_uri": {
+      "minLength": 1,
+      "title": "Origin Uri",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "created_at",
+    "name",
+    "kind",
+    "adapter_name",
+    "origin_uri"
+  ],
+  "title": "Source",
+  "type": "object"
+}

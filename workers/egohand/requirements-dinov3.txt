@@ -1,0 +1,2 @@
+# Install separately with --no-deps; inference supplies torch and numpy.
+dinov3 @ https://codeload.github.com/facebookresearch/dinov3/tar.gz/5aa7e93ab42ae3526291f6b4e3fcd22637e03326 --hash=sha256:194fc7a65038ef088181588151a75dc01252f2b1ed1e2f5a8a9431a99de1d2d6

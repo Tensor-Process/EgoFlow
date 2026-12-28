@@ -1,0 +1,42 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:FrameRef",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "帧定位和原生时间证据；异常/未知时间不填成 0，不包含解码像素。",
+  "properties": {
+    "frame_index": {
+      "minimum": 0,
+      "title": "Frame Index",
+      "type": "integer"
+    },
+    "native_pts": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Native Pts"
+    },
+    "recording_time_us": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recording Time Us"
+    }
+  },
+  "required": [
+    "frame_index"
+  ],
+  "title": "FrameRef",
+  "type": "object"
+}

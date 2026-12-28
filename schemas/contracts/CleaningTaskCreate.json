@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "BranchCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "snapshot_id"
+      ],
+      "title": "BranchCreate",
+      "type": "object"
+    },
+    "CleaningOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "new",
+            "existing"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "version_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Id"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "CleaningOutput",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "branch_id": {
+          "minLength": 1,
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "branch_id",
+        "snapshot_id",
+        "revision"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:CleaningTaskCreate",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "idempotency_key": {
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "input_version_id": {
+      "format": "uuid",
+      "title": "Input Version Id",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/CleaningOutput"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Target"
+        },
+        {
+          "$ref": "#/$defs/BranchCreate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    }
+  },
+  "required": [
+    "input_version_id",
+    "output",
+    "idempotency_key"
+  ],
+  "title": "CleaningTaskCreate",
+  "type": "object"
+}

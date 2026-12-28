@@ -1,0 +1,458 @@
+{
+  "manifest_version": "0.1",
+  "inspection_date": "2026-10-29",
+  "purpose": "M0 adapter development; not held-out evaluation",
+  "source": {
+    "dataset": "EgoDex",
+    "declared_split": "test",
+    "split_evidence": "user-provided directory name; upstream archive provenance not independently verified",
+    "local_root_hint": "/path/to/egodex/test",
+    "path_resolution": "Resolve files.*.path relative to a configurable source root; local_root_hint is machine-specific.",
+    "upstream_reference": "https://github.com/apple-aiml-research/ml-egodex",
+    "upstream_archive_reference": "https://ml-site.cdn-apple.com/datasets/egodex/test.zip"
+  },
+  "inventory": {
+    "task_count": 111,
+    "hdf5_files": 3243,
+    "mp4_files": 3243,
+    "paired": 3243,
+    "missing_video": [],
+    "missing_annotation": [],
+    "scope": "Filename pairing across directory; decoding, HDF5 inspection and hashing only for selected episodes."
+  },
+  "selection": {
+    "method": "Three named tasks, episode IDs 0 and 1; deterministic development sample, not a random or quality-stratified sample.",
+    "episode_count": 6,
+    "total_bytes": 58350693
+  },
+  "tools": {
+    "video": "ffprobe -count_frames",
+    "hdf5": "h5ls -r and h5dump -H",
+    "hash": "Python hashlib.sha256"
+  },
+  "limitations": [
+    "No numeric pose or confidence quality validation yet.",
+    "No per-frame timestamp/PTS alignment validation yet.",
+    "Local SHA-256 hashes identify selected files; no upstream checksum comparison was performed.",
+    "Missing-confidence and other fault coverage are not guaranteed by this selection."
+  ],
+  "episodes": [
+    {
+      "episode_id": "basic_pick_place/0",
+      "files": {
+        "video": {
+          "path": "basic_pick_place/0.mp4",
+          "bytes": 2666188,
+          "sha256": "cdb32be68b30e7d949bd87d56a73cf2d913474dac44fb49aa703cbc716e1d769"
+        },
+        "annotation": {
+          "path": "basic_pick_place/0.hdf5",
+          "bytes": 651036,
+          "sha256": "ffbffdc32a21b96e7587007678c1726406cf8fff4b922817096b218b46213386"
+        }
+      },
+      "video": {
+        "codec_name": "mpeg4",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "4.200000",
+        "nb_frames": "126",
+        "nb_read_frames": "126"
+      },
+      "hdf5_shapes": {
+        "/camera/intrinsic": [
+          3,
+          3
+        ],
+        "/transforms/camera": [
+          126,
+          4,
+          4
+        ],
+        "/transforms/leftHand": [
+          126,
+          4,
+          4
+        ],
+        "/transforms/rightHand": [
+          126,
+          4,
+          4
+        ],
+        "/confidences/leftHand": [
+          126
+        ],
+        "/confidences/rightHand": [
+          126
+        ]
+      },
+      "hdf5_attributes": [
+        "annotated",
+        "annotator_version",
+        "description",
+        "environment",
+        "extra",
+        "llm_description",
+        "llm_description2",
+        "llm_objects",
+        "llm_type",
+        "llm_verbs",
+        "object",
+        "session_name",
+        "task",
+        "type"
+      ],
+      "checks": {
+        "video_decoded_frame_count": 126,
+        "core_shapes_match_decoded_frames": true,
+        "confidence_shapes_match_when_present": true
+      }
+    },
+    {
+      "episode_id": "basic_pick_place/1",
+      "files": {
+        "video": {
+          "path": "basic_pick_place/1.mp4",
+          "bytes": 3473924,
+          "sha256": "3ec74e8cf017ef7c086e27f877886bed634d50b740d2515c22cb808b112a66aa"
+        },
+        "annotation": {
+          "path": "basic_pick_place/1.hdf5",
+          "bytes": 810460,
+          "sha256": "e68e4917080ec492621637ca59a51eeaf221ac56f4e575dcd5b42bf4a1624408"
+        }
+      },
+      "video": {
+        "codec_name": "mpeg4",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "5.333333",
+        "nb_frames": "160",
+        "nb_read_frames": "160"
+      },
+      "hdf5_shapes": {
+        "/camera/intrinsic": [
+          3,
+          3
+        ],
+        "/transforms/camera": [
+          160,
+          4,
+          4
+        ],
+        "/transforms/leftHand": [
+          160,
+          4,
+          4
+        ],
+        "/transforms/rightHand": [
+          160,
+          4,
+          4
+        ],
+        "/confidences/leftHand": [
+          160
+        ],
+        "/confidences/rightHand": [
+          160
+        ]
+      },
+      "hdf5_attributes": [
+        "annotated",
+        "annotator_version",
+        "description",
+        "environment",
+        "extra",
+        "llm_description",
+        "llm_description2",
+        "llm_objects",
+        "llm_type",
+        "llm_verbs",
+        "object",
+        "session_name",
+        "task",
+        "type"
+      ],
+      "checks": {
+        "video_decoded_frame_count": 160,
+        "core_shapes_match_decoded_frames": true,
+        "confidence_shapes_match_when_present": true
+      }
+    },
+    {
+      "episode_id": "basic_fold/0",
+      "files": {
+        "video": {
+          "path": "basic_fold/0.mp4",
+          "bytes": 14271344,
+          "sha256": "cd16698eba8753d9c95533e1737a17ef05f0223d85f4484b44e3edfc9236618b"
+        },
+        "annotation": {
+          "path": "basic_fold/0.hdf5",
+          "bytes": 2114020,
+          "sha256": "051fbd67ebde14c4da74191eb86c8f02dc3e17df8e2d2bfa6e98bdff2edf9a26"
+        }
+      },
+      "video": {
+        "codec_name": "mpeg4",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "15.700000",
+        "nb_frames": "471",
+        "nb_read_frames": "471"
+      },
+      "hdf5_shapes": {
+        "/camera/intrinsic": [
+          3,
+          3
+        ],
+        "/transforms/camera": [
+          471,
+          4,
+          4
+        ],
+        "/transforms/leftHand": [
+          471,
+          4,
+          4
+        ],
+        "/transforms/rightHand": [
+          471,
+          4,
+          4
+        ],
+        "/confidences/leftHand": null,
+        "/confidences/rightHand": null
+      },
+      "hdf5_attributes": [
+        "annotated",
+        "annotator_version",
+        "environment",
+        "extra",
+        "llm_description",
+        "llm_description2",
+        "llm_objects",
+        "llm_type",
+        "llm_verbs",
+        "object",
+        "session_name",
+        "task"
+      ],
+      "checks": {
+        "video_decoded_frame_count": 471,
+        "core_shapes_match_decoded_frames": true,
+        "confidence_shapes_match_when_present": true
+      }
+    },
+    {
+      "episode_id": "basic_fold/1",
+      "files": {
+        "video": {
+          "path": "basic_fold/1.mp4",
+          "bytes": 13887271,
+          "sha256": "7d52e1604b3929796dc9d1b8b0bb5660d458f05b8f15796f279c5247c89b1eab"
+        },
+        "annotation": {
+          "path": "basic_fold/1.hdf5",
+          "bytes": 2038588,
+          "sha256": "af37e017ae723b41f786ccf290bb414e9caa618c3fc71830bc816d6595841a96"
+        }
+      },
+      "video": {
+        "codec_name": "mpeg4",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "15.133333",
+        "nb_frames": "454",
+        "nb_read_frames": "454"
+      },
+      "hdf5_shapes": {
+        "/camera/intrinsic": [
+          3,
+          3
+        ],
+        "/transforms/camera": [
+          454,
+          4,
+          4
+        ],
+        "/transforms/leftHand": [
+          454,
+          4,
+          4
+        ],
+        "/transforms/rightHand": [
+          454,
+          4,
+          4
+        ],
+        "/confidences/leftHand": null,
+        "/confidences/rightHand": null
+      },
+      "hdf5_attributes": [
+        "annotated",
+        "annotator_version",
+        "environment",
+        "extra",
+        "llm_description",
+        "llm_description2",
+        "llm_objects",
+        "llm_type",
+        "llm_verbs",
+        "object",
+        "session_name",
+        "task"
+      ],
+      "checks": {
+        "video_decoded_frame_count": 454,
+        "core_shapes_match_decoded_frames": true,
+        "confidence_shapes_match_when_present": true
+      }
+    },
+    {
+      "episode_id": "tie_and_untie_shoelace/0",
+      "files": {
+        "video": {
+          "path": "tie_and_untie_shoelace/0.mp4",
+          "bytes": 5679786,
+          "sha256": "a44dd0968a94eb323808fc721425903749e790cd0539f0c01218bf96bf91d45c"
+        },
+        "annotation": {
+          "path": "tie_and_untie_shoelace/0.hdf5",
+          "bytes": 1919424,
+          "sha256": "07ccb156f327c4abe901e5dbd99158f13a9ec20cb47ef65c07255f731b8c8c6f"
+        }
+      },
+      "video": {
+        "codec_name": "mpeg4",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "13.200000",
+        "nb_frames": "396",
+        "nb_read_frames": "396"
+      },
+      "hdf5_shapes": {
+        "/camera/intrinsic": [
+          3,
+          3
+        ],
+        "/transforms/camera": [
+          396,
+          4,
+          4
+        ],
+        "/transforms/leftHand": [
+          396,
+          4,
+          4
+        ],
+        "/transforms/rightHand": [
+          396,
+          4,
+          4
+        ],
+        "/confidences/leftHand": [
+          396
+        ],
+        "/confidences/rightHand": [
+          396
+        ]
+      },
+      "hdf5_attributes": [
+        "annotated",
+        "annotator_version",
+        "environment",
+        "extra",
+        "llm_description",
+        "llm_description2",
+        "llm_objects",
+        "llm_type",
+        "llm_verbs",
+        "object",
+        "session_name",
+        "task",
+        "which_llm_description"
+      ],
+      "checks": {
+        "video_decoded_frame_count": 396,
+        "core_shapes_match_decoded_frames": true,
+        "confidence_shapes_match_when_present": true
+      }
+    },
+    {
+      "episode_id": "tie_and_untie_shoelace/1",
+      "files": {
+        "video": {
+          "path": "tie_and_untie_shoelace/1.mp4",
+          "bytes": 8180728,
+          "sha256": "7d39085f6fc040a4259102af307e0b91ed2c1e90380b6d28de38c99a5ccc3828"
+        },
+        "annotation": {
+          "path": "tie_and_untie_shoelace/1.hdf5",
+          "bytes": 2657924,
+          "sha256": "a2fb4304dbb8508fe7308ee441a59925c983e34e76ec0c5f05727d68ecb7cf46"
+        }
+      },
+      "video": {
+        "codec_name": "mpeg4",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "18.466667",
+        "nb_frames": "554",
+        "nb_read_frames": "554"
+      },
+      "hdf5_shapes": {
+        "/camera/intrinsic": [
+          3,
+          3
+        ],
+        "/transforms/camera": [
+          554,
+          4,
+          4
+        ],
+        "/transforms/leftHand": [
+          554,
+          4,
+          4
+        ],
+        "/transforms/rightHand": [
+          554,
+          4,
+          4
+        ],
+        "/confidences/leftHand": [
+          554
+        ],
+        "/confidences/rightHand": [
+          554
+        ]
+      },
+      "hdf5_attributes": [
+        "annotated",
+        "annotator_version",
+        "environment",
+        "extra",
+        "llm_description",
+        "llm_description2",
+        "llm_objects",
+        "llm_type",
+        "llm_verbs",
+        "object",
+        "session_name",
+        "task"
+      ],
+      "checks": {
+        "video_decoded_frame_count": 554,
+        "core_shapes_match_decoded_frames": true,
+        "confidence_shapes_match_when_present": true
+      }
+    }
+  ]
+}

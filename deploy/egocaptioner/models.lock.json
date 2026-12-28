@@ -1,0 +1,88 @@
+{
+  "source": {
+    "repository": "https://github.com/cactusqq/EgoCaptioner.git",
+    "revision": "0c6bce1f069c8ab0fcdbbcc2cae5264d2cd61aaf",
+    "model_repository": "Vickyinmyheart824/EgoCaptioner",
+    "model_revision": "cc0a58c49a32ac8fc7a5838428579ffc84306618"
+  },
+  "files": [
+    {
+      "path": "checkpoint/LICENSE",
+      "size": 11358,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/LICENSE",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "checkpoint/README.md",
+      "size": 1118,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/README.md",
+      "git_blob": "b78127b82635e9ce1d6c8336e96d712ff6ae110f"
+    },
+    {
+      "path": "checkpoint/chat_template.jinja",
+      "size": 7756,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/chat_template.jinja",
+      "git_blob": "a585dec894e63da457d9440ec6aa7caa16d20860"
+    },
+    {
+      "path": "checkpoint/config.json",
+      "size": 2908,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/config.json",
+      "git_blob": "a5d4a2306c1f0afa3b264d580af8a7111907f67b"
+    },
+    {
+      "path": "checkpoint/generation_config.json",
+      "size": 116,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/generation_config.json",
+      "git_blob": "7f7d8aa0dc958add19a3f3a07ac88cab02bfc42b"
+    },
+    {
+      "path": "checkpoint/model-00001-of-00004.safetensors",
+      "size": 4911666208,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/model-00001-of-00004.safetensors",
+      "sha256": "dcf59b877c696136059e701054deef7e6ecd5b80a4b9e5fb3de0f2e7114db6ea"
+    },
+    {
+      "path": "checkpoint/model-00002-of-00004.safetensors",
+      "size": 4987840496,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/model-00002-of-00004.safetensors",
+      "sha256": "1bdaf3d0047611d0c3f51ddda32aec374286169aed6b55666d7c8fb332166b94"
+    },
+    {
+      "path": "checkpoint/model-00003-of-00004.safetensors",
+      "size": 4954727664,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/model-00003-of-00004.safetensors",
+      "sha256": "62d53215093d1ad57f1b08c4c5af0e622957461d216a8efb0ba8efb714b2ebb4"
+    },
+    {
+      "path": "checkpoint/model-00004-of-00004.safetensors",
+      "size": 3965486768,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/model-00004-of-00004.safetensors",
+      "sha256": "287c88095e89e51d88b8dd289836d4cdb382d067a800e2bf6e769dad5e42d0b8"
+    },
+    {
+      "path": "checkpoint/model.safetensors.index.json",
+      "size": 69253,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/model.safetensors.index.json",
+      "git_blob": "742dadaf28924b878fa1db8d7c1b52a667b6edd6"
+    },
+    {
+      "path": "checkpoint/processor_config.json",
+      "size": 1191,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/processor_config.json",
+      "git_blob": "33818c7f9e991ad735fd240209f4fa73e6c28c50"
+    },
+    {
+      "path": "checkpoint/tokenizer.json",
+      "size": 19989343,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/tokenizer.json",
+      "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+    },
+    {
+      "path": "checkpoint/tokenizer_config.json",
+      "size": 1167,
+      "url": "https://huggingface.co/Vickyinmyheart824/EgoCaptioner/resolve/cc0a58c49a32ac8fc7a5838428579ffc84306618/tokenizer_config.json",
+      "git_blob": "3cf057407d893f16041bbd9a21b63f5bc7d09a78"
+    }
+  ]
+}

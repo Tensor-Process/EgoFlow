@@ -1,0 +1,47 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:DatasetSampleRef",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "recording_id": {
+      "format": "uuid",
+      "title": "Recording Id",
+      "type": "string"
+    },
+    "sample_id": {
+      "format": "uuid",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "sample_name": {
+      "minLength": 1,
+      "title": "Sample Name",
+      "type": "string"
+    },
+    "source_revision_id": {
+      "format": "uuid",
+      "title": "Source Revision Id",
+      "type": "string"
+    },
+    "source_video_asset_id": {
+      "format": "uuid",
+      "title": "Source Video Asset Id",
+      "type": "string"
+    },
+    "video_stream_id": {
+      "format": "uuid",
+      "title": "Video Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sample_id",
+    "sample_name",
+    "source_revision_id",
+    "recording_id",
+    "video_stream_id",
+    "source_video_asset_id"
+  ],
+  "title": "DatasetSampleRef",
+  "type": "object"
+}

@@ -1,0 +1,51 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:SourceAssetBinding",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "对应来源版本/资产关联，同一文件可承载多个角色。",
+  "properties": {
+    "asset_id": {
+      "format": "uuid",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "native_paths": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Native Paths",
+      "type": "array"
+    },
+    "roles": {
+      "items": {
+        "enum": [
+          "video",
+          "trajectory",
+          "native_annotation",
+          "calibration",
+          "index",
+          "report"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Roles",
+      "type": "array"
+    },
+    "source_revision_id": {
+      "format": "uuid",
+      "title": "Source Revision Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_revision_id",
+    "asset_id",
+    "roles",
+    "native_paths"
+  ],
+  "title": "SourceAssetBinding",
+  "type": "object"
+}

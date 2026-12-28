@@ -1,0 +1,243 @@
+{
+  "$defs": {
+    "BranchCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "snapshot_id"
+      ],
+      "title": "BranchCreate",
+      "type": "object"
+    },
+    "CaptionGeneration": {
+      "additionalProperties": false,
+      "properties": {
+        "max_new_tokens": {
+          "default": 2048,
+          "maximum": 16384,
+          "minimum": 1,
+          "title": "Max New Tokens",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "title": "CaptionGeneration",
+      "type": "object"
+    },
+    "CaptionSampling": {
+      "additionalProperties": false,
+      "properties": {
+        "max_frames": {
+          "default": 32,
+          "maximum": 256,
+          "minimum": 4,
+          "title": "Max Frames",
+          "type": "integer"
+        },
+        "target_fps": {
+          "default": 4.0,
+          "exclusiveMinimum": 0,
+          "maximum": 30,
+          "title": "Target Fps",
+          "type": "number"
+        }
+      },
+      "title": "CaptionSampling",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "branch_id": {
+          "minLength": 1,
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "branch_id",
+        "snapshot_id",
+        "revision"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:SemanticCaptionTaskCreate",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "batch_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Batch Id"
+    },
+    "generation": {
+      "$ref": "#/$defs/CaptionGeneration",
+      "default": {
+        "max_new_tokens": 2048,
+        "seed": 42,
+        "temperature": 0.0
+      }
+    },
+    "idempotency_key": {
+      "minLength": 1,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "input_version_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Version Id"
+    },
+    "item_ids": {
+      "default": [],
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Item Ids",
+      "type": "array"
+    },
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "zh-CN"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "layers": {
+      "default": [
+        "segments"
+      ],
+      "items": {
+        "enum": [
+          "segments",
+          "semantic"
+        ],
+        "type": "string"
+      },
+      "title": "Layers",
+      "type": "array"
+    },
+    "limit": {
+      "default": 20,
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "model_revision": {
+      "minLength": 1,
+      "title": "Model Revision",
+      "type": "string"
+    },
+    "overlap_us": {
+      "default": 2000000,
+      "minimum": 0,
+      "title": "Overlap Us",
+      "type": "integer"
+    },
+    "result_mode": {
+      "default": "annotations",
+      "enum": [
+        "legacy_clips",
+        "annotations"
+      ],
+      "title": "Result Mode",
+      "type": "string"
+    },
+    "sampling": {
+      "$ref": "#/$defs/CaptionSampling",
+      "default": {
+        "max_frames": 32,
+        "target_fps": 4.0
+      }
+    },
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Target"
+        },
+        {
+          "$ref": "#/$defs/BranchCreate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "task": {
+      "default": "full",
+      "enum": [
+        "full",
+        "overview",
+        "segments"
+      ],
+      "title": "Task",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key",
+    "model_revision"
+  ],
+  "title": "SemanticCaptionTaskCreate",
+  "type": "object"
+}

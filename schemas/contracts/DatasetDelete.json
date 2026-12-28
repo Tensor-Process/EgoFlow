@@ -1,0 +1,17 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:DatasetDelete",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "confirm": {
+      "const": "delete_all_versions",
+      "title": "Confirm",
+      "type": "string"
+    }
+  },
+  "required": [
+    "confirm"
+  ],
+  "title": "DatasetDelete",
+  "type": "object"
+}

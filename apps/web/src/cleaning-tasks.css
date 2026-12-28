@@ -1,0 +1,1274 @@
+#egoflow-app .ct-muted {
+  color: #969696;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#egoflow-app .ct-panel,
+#egoflow-app .ct-formpanel {
+  border: 1px solid #333;
+  background: #202020;
+  border-radius: 5px;
+}
+#egoflow-app .ct-capacity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 15px;
+  color: #aaa;
+  font-size: 12px;
+}
+#egoflow-app .ct-capacity > span:last-child {
+  margin-left: auto;
+  color: #888;
+}
+#egoflow-app .ct-tablewrap {
+  overflow: auto;
+}
+#egoflow-app .ct-table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+#egoflow-app .ct-table th {
+  background: #252526;
+  color: #999;
+  font-weight: 400;
+  text-align: left;
+  padding: 16px 14px;
+  border-bottom: 1px solid #383838;
+}
+#egoflow-app .ct-table td {
+  padding: 22px 14px;
+  border-bottom: 1px solid #303030;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+#egoflow-app .ct-table tr:hover td {
+  background: #252528;
+}
+#egoflow-app .ct-table a {
+  color: #4daafc;
+  text-decoration: none;
+}
+#egoflow-app .ct-table a:hover {
+  text-decoration: underline;
+}
+#egoflow-app .ct-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+#egoflow-app .ct-status i {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #73c991;
+  flex-shrink: 0;
+}
+#egoflow-app .ct-paused i {
+  background: #dcca87;
+}
+#egoflow-app .ct-terminated i {
+  background: #f48771;
+}
+#egoflow-app .ct-progress > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  align-items: center;
+  font-size: 11px;
+}
+#egoflow-app .ct-progress progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 8px 0 5px;
+  appearance: none;
+  border: 0;
+  background: #383838;
+  border-radius: 3px;
+  overflow: hidden;
+}
+#egoflow-app .ct-progress progress::-webkit-progress-bar {
+  background: #383838;
+}
+#egoflow-app .ct-progress progress::-webkit-progress-value {
+  background: #0078d4;
+}
+#egoflow-app .ct-progress progress::-moz-progress-bar {
+  background: #0078d4;
+}
+#egoflow-app .ct-progress > small {
+  color: #888;
+  font-size: 11px;
+}
+#egoflow-app .ct-rowactions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#egoflow-app .ct-rowactions .ef-button {
+  padding: 0;
+  min-height: 28px;
+  font-size: 12px;
+  border: 0;
+  background: none;
+  color: #4daafc;
+  white-space: nowrap;
+}
+#egoflow-app .ct-rowactions .ef-button:disabled {
+  color: #666;
+  cursor: not-allowed;
+}
+#egoflow-app .ct-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  color: #999;
+  font-size: 12px;
+}
+#egoflow-app .ct-pagination > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#egoflow-app .ct-pagination .ef-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+}
+#egoflow-app .ct-pagenumber {
+  color: #4daafc;
+  border: 1px solid #0078d4;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+#egoflow-app .ct-pagination select {
+  background: #2a2a2a;
+  color: #ccc;
+  border: 1px solid #414141;
+  padding: 5px 8px;
+  border-radius: 3px;
+}
+#egoflow-app .ct-error {
+  color: #f48771;
+  border: 1px solid #653839;
+  background: #302325;
+  padding: 12px;
+  font-size: 13px;
+}
+#egoflow-app .ct-formpanel {
+  padding: 32px;
+  margin-top: 24px;
+  min-height: 390px;
+}
+#egoflow-app .ct-formpanel h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+#egoflow-app .ct-formrow {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 580px);
+  gap: 20px;
+  margin-top: 32px;
+  font-size: 13px;
+}
+#egoflow-app .ct-formrow > label {
+  padding-top: 10px;
+  color: #bbb;
+}
+#egoflow-app .ct-select {
+  box-sizing: border-box;
+  width: 100%;
+  background: #292929;
+  border: 1px solid #484848;
+  color: #ccc;
+  min-height: 38px;
+  border-radius: 3px;
+  padding: 8px 12px;
+  text-align: left;
+  font: inherit;
+  display: flex;
+  justify-content: space-between;
+}
+#egoflow-app .ct-select:disabled {
+  color: #777;
+  background: #252525;
+}
+#egoflow-app .ct-select:focus {
+  outline: 1px solid #0078d4;
+}
+#egoflow-app .ct-selectbox {
+  position: relative;
+}
+#egoflow-app .ct-picker {
+  position: absolute;
+  top: 44px;
+  z-index: 5;
+  width: min(640px, 100%);
+  background: #252526;
+  border: 1px solid #454545;
+  box-shadow: 0 10px 30px #0008;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#egoflow-app .ct-picker input {
+  box-sizing: border-box;
+  width: calc(100% - 20px);
+  margin: 10px;
+  padding: 8px;
+  background: #313131;
+  border: 1px solid #454545;
+  color: #ddd;
+  font: inherit;
+}
+#egoflow-app .ct-cascade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 140px;
+  max-height: 300px;
+}
+#egoflow-app .ct-cascade > div {
+  overflow: auto;
+}
+#egoflow-app .ct-cascade > div + div {
+  border-left: 1px solid #414141;
+}
+#egoflow-app .ct-cascade button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #ccc;
+  padding: 12px 14px;
+  text-align: left;
+  font: inherit;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#egoflow-app .ct-cascade button:hover,
+#egoflow-app .ct-cascade .ct-selected {
+  background: #04395e;
+}
+#egoflow-app .ct-cascade button:disabled {
+  color: #777;
+  cursor: not-allowed;
+  background: #242424;
+}
+#egoflow-app .ct-cascade small {
+  color: #888;
+  font-size: 11px;
+}
+#egoflow-app .ct-formdivider {
+  border-top: 1px solid #333;
+  margin: 32px 0 24px;
+}
+#egoflow-app .ct-formfooter {
+  margin-top: 24px;
+}
+#egoflow-app .ct-formfooter > div {
+  display: flex;
+  gap: 12px;
+}
+#egoflow-app .ct-note {
+  background: #302e22;
+  border: 1px solid #544d2a;
+  color: #dcca87;
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+#egoflow-app #cleaning-task-dialog {
+  width: 620px;
+  max-width: calc(100vw - 40px);
+  box-sizing: border-box;
+}
+#egoflow-app .ct-detailgrid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  font-size: 13px;
+  margin: 24px 0;
+}
+#egoflow-app .ct-detailgrid dt {
+  color: #969696;
+}
+#egoflow-app .ct-detailgrid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  #egoflow-app .ct-formpanel {
+    padding: 22px 16px;
+  }
+  #egoflow-app .ct-formrow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  #egoflow-app .ct-pagination {
+    padding: 15px 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #egoflow-app .ct-capacity {
+    flex-wrap: wrap;
+  }
+  #egoflow-app .ct-capacity > span:last-child {
+    margin-left: 0;
+  }
+  #egoflow-app .ct-detailgrid {
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+  }
+}
+#egoflow-app .ct-table th:first-child {
+  width: auto;
+}
+#egoflow-app #cleaning-task-dialog .ef-dialoghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#egoflow-app #cleaning-task-dialog .ef-dialogactions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+#egoflow-app .ct-table col:nth-child(1) {
+  width: 9%;
+}
+#egoflow-app .ct-table col:nth-child(2) {
+  width: 14%;
+}
+#egoflow-app .ct-table col:nth-child(3) {
+  width: 17%;
+}
+#egoflow-app .ct-table col:nth-child(4) {
+  width: 17%;
+}
+#egoflow-app .ct-table col:nth-child(5) {
+  width: 19%;
+}
+#egoflow-app .ct-table col:nth-child(6) {
+  width: 24%;
+}
+
+/* Shared task list controls. Forms and previews keep their own layout. */
+#egoflow-app .ef-task-list {
+  & .ef-content {
+    container: tasks / inline-size;
+  }
+  & .ct-capacity {
+    margin: 28px 4px;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    color: var(--ef-text);
+    font: inherit;
+    & span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+    & .ct-availability {
+      margin: 0;
+      gap: 9px;
+      color: inherit;
+      overflow-wrap: anywhere;
+      &::before {
+        content: '';
+        flex: none;
+        width: 11px;
+        height: 11px;
+        background: #3fb950;
+        border-radius: 50%;
+      }
+      &.ct-busy::before {
+        background: #ffbd46;
+      }
+    }
+  }
+  & .ct-panel {
+    --gutter: 20px;
+    border: 1px solid var(--ef-border);
+    border-radius: var(--ef-radius);
+    overflow: hidden;
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+    & :is(a, select):focus-visible {
+      outline: 2px solid var(--ef-bluetext);
+      outline-offset: 3px;
+    }
+  }
+  & .ct-table {
+    min-width: 0;
+    border-spacing: 0;
+    border-collapse: separate;
+    font: inherit;
+    & th {
+      height: 40px;
+      padding: 6px var(--gutter);
+      background: #151b22;
+      color: #f0f3f6;
+      font: inherit;
+      font-weight: 600;
+      border-color: var(--ef-border);
+    }
+    &:where(.ct-cleaning) th {
+      &:first-child {
+        width: 9%;
+      }
+      &:nth-child(2) {
+        width: 17.25%;
+      }
+      &:nth-child(3) {
+        width: 17.75%;
+      }
+      &:nth-child(5) {
+        width: 14%;
+      }
+      &:last-child {
+        width: 12%;
+      }
+    }
+    & td {
+      height: 72px;
+      padding: 10px var(--gutter);
+      line-height: inherit;
+      border-color: var(--ef-border);
+    }
+    & tr:is(:hover, :focus-within) td {
+      background: #131a23;
+    }
+    & .ct-number {
+      font-weight: 600;
+      color: #f0f3f6;
+    }
+    & a {
+      display: inline-block;
+      max-width: 100%;
+      vertical-align: top;
+      color: var(--ef-bluetext);
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    & .ct-label {
+      display: none;
+    }
+  }
+  & .ct-snapshot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    & svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      color: var(--ef-muted);
+    }
+    &.ct-result svg {
+      transform: rotate(180deg) scale(1.3);
+    }
+    & .ct-muted {
+      margin-top: 3px;
+      line-height: 1.5;
+      color: var(--ef-muted);
+    }
+  }
+}
+#egoflow-app :is(.ef-task-list, .ef-hand-samples, .ct-detail) {
+  & .ct-status {
+    display: flex;
+    font-size: 14px;
+    gap: 9px;
+    color: #56d489;
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+    &.ct-paused {
+      color: #ffbd46;
+    }
+    &.ct-terminated {
+      color: #ff8985;
+    }
+    &.ct-running {
+      color: var(--ef-text);
+      white-space: normal;
+      & i {
+        background: var(--ef-bluetext);
+      }
+    }
+  }
+  & .ct-progress {
+    & > div {
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    & > small {
+      color: var(--ef-muted);
+      font-size: 12px;
+    }
+  }
+}
+#egoflow-app .ef-task-list {
+  & .ct-rowactions {
+    gap: 6px 12px;
+    & .ef-button {
+      font: inherit;
+      color: var(--ef-bluetext);
+      &:hover:not(:disabled) {
+        background: transparent;
+        text-decoration: underline;
+      }
+      &:disabled {
+        color: var(--ef-muted);
+      }
+    }
+    & :is([data-clean='terminate'], [data-hand='terminate'], [data-caption='terminate']) {
+      color: #ff8985;
+    }
+    & :is([data-clean='details'], [data-hand='details'], [data-caption='details']) {
+      padding: 4px 16px;
+    }
+  }
+  & .ct-pagination :is(.ef-button, select),
+  & .ct-rowactions :is([data-clean='details'], [data-hand='details'], [data-caption='details']) {
+    min-height: 32px;
+    border: 1px solid #484f58;
+    background: var(--ef-field);
+    color: #f0f3f6;
+    border-radius: var(--ef-radius);
+    &:hover:not(:disabled) {
+      text-decoration: none;
+      background: #2b323b;
+      border-color: #656c76;
+    }
+    &:active:not(:disabled) {
+      background: #151b22;
+    }
+  }
+  & .ct-pagination {
+    padding: 14px var(--gutter);
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--ef-muted);
+    font: inherit;
+    & > div {
+      gap: 14px;
+    }
+    & .ef-button {
+      width: 34px;
+      padding: 0;
+      font-size: 18px;
+      line-height: 1;
+    }
+    & .ct-pagenumber {
+      display: grid;
+      place-items: center;
+      min-height: 32px;
+      min-width: 34px;
+      color: var(--ef-bluetext);
+      border-color: var(--ef-bluetext);
+      border-radius: var(--ef-radius);
+    }
+    & select {
+      font: inherit;
+      margin-left: 12px;
+      padding: 4px 16px;
+      cursor: pointer;
+    }
+  }
+  @container tasks (width >= 1120px) {
+    & .ct-snapshot {
+      gap: 16px;
+      & svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    & .ct-snapshot a {
+      font-size: 16px;
+    }
+    & .ct-result {
+      gap: 22px;
+    }
+    & :is([data-clean='details'], [data-hand='details'], [data-caption='details']) {
+      min-width: 100px;
+    }
+  }
+  @container tasks (width < 1200px) {
+    & .ct-panel {
+      --gutter: 12px;
+    }
+    & .ct-cleaning th {
+      &:first-child {
+        width: 84px;
+      }
+      &:nth-child(2) {
+        width: 172px;
+      }
+      &:nth-child(5) {
+        width: 15%;
+      }
+      &:last-child {
+        width: 130px;
+      }
+    }
+    & .ct-snapshot {
+      gap: 8px;
+    }
+  }
+  @container tasks (width < 980px) {
+    & .ct-panel {
+      --gutter: 8px;
+    }
+    & .ct-cleaning th {
+      &:first-child {
+        width: 74px;
+      }
+      &:nth-child(2) {
+        width: 104px;
+      }
+      &:last-child {
+        width: 102px;
+      }
+    }
+    & .ct-snapshot svg {
+      display: none;
+    }
+    & .ct-rowactions :is([data-clean='details'], [data-hand='details'], [data-caption='details']) {
+      padding-inline: 10px;
+    }
+  }
+  @container tasks (width < 716px) {
+    & .ct-panel {
+      --gutter: 14px;
+    }
+    & .ct-capacity {
+      margin: 18px 0;
+    }
+    & .ct-table {
+      &,
+      & tbody {
+        display: block;
+      }
+      & thead {
+        display: none;
+      }
+      & tr {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 14px;
+        gap: 10px;
+        border-bottom: 1px solid var(--ef-border);
+        &:is(:hover, :focus-within) {
+          background: #131a23;
+        }
+      }
+      & td {
+        min-width: 0;
+        height: auto;
+        padding: 0;
+        border: 0;
+        &:nth-child(2) {
+          color: var(--ef-muted);
+          font-size: 13px;
+        }
+      }
+      &.ct-cleaning td {
+        &:nth-child(3),
+        &:nth-child(4) {
+          width: 100%;
+        }
+        &:has(.ct-progress) {
+          flex: 1 1 150px;
+        }
+      }
+      & .ct-label {
+        display: inline;
+        color: var(--ef-muted);
+        font-size: 13px;
+        font-weight: 400;
+        margin-right: 6px;
+        flex: none;
+      }
+      & .ct-snapshot {
+        align-items: baseline;
+        gap: 4px;
+      }
+    }
+  }
+  @container tasks (width < 430px) {
+    & .ct-pagination > div {
+      width: 100%;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+      & select {
+        margin: 0;
+        padding-inline: 4px;
+      }
+    }
+    & .ct-capacity {
+      column-gap: 14px;
+      font-size: 13px;
+      & span {
+        gap: 8px;
+      }
+    }
+  }
+  @container tasks (width < 260px) {
+    & .ct-pagination {
+      padding-inline: 8px;
+      font-size: 13px;
+      & :is(.ef-button, .ct-pagenumber) {
+        min-width: 28px;
+        width: auto;
+        padding-inline: 4px;
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    & .ct-panel :is(.ef-button, select) {
+      min-height: 44px;
+    }
+  }
+}
+
+/* Only task details use this shell. Termination confirmations share the native dialogs. */
+#egoflow-app
+  :is(#cleaning-task-dialog, #semantic-caption-dialog, #hand-task-dialog):has(> .ct-detail) {
+  width: 668px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  background: var(--ef-bg);
+  border-color: #545e69;
+  border-radius: 8px;
+  overscroll-behavior: contain;
+  &::backdrop {
+    background: #01040980;
+  }
+}
+#egoflow-app .ct-detail {
+  --inset: 32px;
+  container: task-detail / inline-size;
+  color: #f0f3f6;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  & header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    min-height: 66px;
+    padding: 16px 68px 16px var(--inset);
+    border-bottom: 1px solid var(--ef-border);
+    background: #111820;
+  }
+  & h2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    & svg {
+      width: 26px;
+      height: 26px;
+      color: var(--ef-bluetext);
+      flex: none;
+    }
+    & span {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ef-text);
+    }
+  }
+  & .ct-detailstatus {
+    border-left: 1px solid #545e69;
+    padding-left: 24px;
+    font-weight: 500;
+    &:has(.ct-progress) {
+      flex: 1 1 200px;
+      max-width: 280px;
+    }
+  }
+  & header > button {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--ef-radius);
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+    &:hover {
+      background: var(--ef-field);
+    }
+  }
+  & dl {
+    margin: 0 24px;
+    padding-inline: 8px;
+    font: inherit;
+    & dt {
+      color: var(--ef-muted);
+    }
+    & dd {
+      text-align: left;
+      min-width: 0;
+    }
+  }
+  & .ct-detailgrid {
+    grid-template-columns: 152px minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 24px 28px;
+    & dt {
+      display: flex;
+      align-items: center;
+      align-self: start;
+      gap: 22px;
+    }
+    & .ct-result svg {
+      transform: rotate(180deg) scale(1.2);
+    }
+    & a {
+      color: var(--ef-bluetext);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 21px;
+      text-wrap: balance;
+      &:hover {
+        text-decoration: underline;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--ef-bluetext);
+        outline-offset: 3px;
+      }
+    }
+  }
+  & .ct-counts {
+    border-top: 1px solid var(--ef-border);
+    padding-top: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 48px;
+    & dd {
+      font-weight: 600;
+      font-size: 22px;
+      margin-top: 6px;
+    }
+    & .ct-green {
+      color: #56d489;
+    }
+    & .ct-secondary {
+      display: flex;
+      gap: 4px 12px;
+      flex-wrap: wrap;
+      & dd {
+        font-size: inherit;
+        margin: 0;
+      }
+    }
+  }
+  & p {
+    margin: 16px var(--inset) 0;
+    font-size: 13px;
+    color: var(--ef-muted);
+    &.ct-note {
+      color: #ffcd71;
+      border-radius: var(--ef-radius);
+    }
+    &.ct-hint {
+      display: flex;
+      gap: 12px;
+      margin-block: 28px 24px;
+      line-height: 20px;
+      text-wrap: pretty;
+      & svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 1px;
+      }
+    }
+  }
+  & footer {
+    display: flex;
+    justify-content: end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--ef-border);
+    & .ef-button {
+      min-width: 80px;
+      min-height: 36px;
+      font-weight: 500;
+      border-color: #484f58;
+      background: var(--ef-field);
+      &:hover:not(:disabled) {
+        border-color: #656c76;
+        background: #2b323b;
+      }
+    }
+  }
+  @container task-detail (width < 560px) {
+    & > * {
+      --inset: 16px;
+    }
+    & header {
+      padding-right: 52px;
+      gap: 8px;
+    }
+    & h2 {
+      gap: 8px;
+    }
+    & header > button {
+      right: 8px;
+    }
+    & .ct-detailstatus {
+      padding-left: 8px;
+      &:has(.ct-progress) {
+        flex-basis: 100%;
+        padding: 0;
+        border: 0;
+      }
+    }
+    & dl {
+      margin-inline: var(--inset);
+      padding-inline: 0;
+    }
+    & .ct-detailgrid {
+      grid-template-columns: 94px minmax(0, 1fr);
+      gap: 12px 10px;
+      padding-block: 20px;
+      & dt {
+        gap: 8px;
+      }
+      & a {
+        font-size: 14px;
+      }
+    }
+    & .ct-counts {
+      gap: 12px 8px;
+      font-size: 13px;
+      & dd {
+        font-size: 18px;
+      }
+      & .ct-secondary {
+        gap: 4px 6px;
+      }
+    }
+    & p.ct-hint {
+      margin-block: 20px;
+      gap: 8px;
+    }
+    & footer {
+      padding: 12px 16px;
+    }
+  }
+  @media (pointer: coarse) {
+    & footer .ef-button {
+      min-height: 44px;
+    }
+    & header > button {
+      width: 44px;
+      height: 44px;
+      top: 10px;
+    }
+  }
+}
+
+/* Shared task creation controls and cleaning settings. */
+#egoflow-app .ef-task-create {
+  & .ef-content {
+    container: task-form / inline-size;
+    --ef-blue: #18722d;
+    --ef-bluehover: #238636;
+  }
+  & .ef-button {
+    min-width: 70px;
+    padding-inline: 16px;
+    font-weight: 600;
+    border-color: #484f58;
+    color: #f0f3f6;
+    background: var(--ef-field);
+    &:hover:not(:disabled) {
+      background: #2b323b;
+      border-color: #656c76;
+    }
+    &.ef-primary {
+      color: white;
+      background: var(--ef-blue);
+      border-color: #228b3a;
+      &:hover:not(:disabled) {
+        background: var(--ef-bluehover);
+        border-color: #2ea043;
+      }
+      &:active:not(:disabled) {
+        background: #146c2e;
+      }
+    }
+  }
+  & .ef-heading .ef-button {
+    gap: 10px;
+    padding-inline: 20px;
+  }
+  & .ct-settings {
+    --inset: 24px;
+    margin-top: 24px;
+    border: 1px solid var(--ef-border);
+    border-radius: var(--ef-radius);
+    color: #f0f3f6;
+    & h2 {
+      padding: 0 var(--inset);
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      background: #151b22;
+      border-radius: 5px 5px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    & p {
+      font-size: 13px;
+      line-height: 22px;
+      text-wrap: balance;
+      color: var(--ef-muted);
+    }
+    &:has([data-branch-picker]) .ct-default-note {
+      display: none;
+    }
+  }
+  & .ct-setting {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 588px) minmax(0, 1fr);
+    gap: 8px 28px;
+    padding: 16px var(--inset);
+    border-top: 1px solid var(--ef-border);
+    & > * {
+      min-width: 0;
+    }
+  }
+  & .ct-setting-name,
+  & .ct-policy {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    align-self: start;
+    line-height: 22px;
+    font-weight: 500;
+    & svg {
+      width: 20px;
+      height: 20px;
+      color: var(--ef-text);
+    }
+  }
+  & label .ct-setting-name,
+  & label.ct-setting-name,
+  & #ct-inputnote {
+    align-self: center;
+  }
+  & .ct-policy {
+    font-size: 14px;
+    font-weight: 600;
+    gap: 10px;
+    margin-bottom: 4px;
+    & .ef-dot {
+      width: 11px;
+      height: 11px;
+      background: #3fb950;
+    }
+  }
+  & .ct-destination {
+    display: contents;
+    & .ct-setting-name svg {
+      transform: rotate(180deg) scale(1.2);
+    }
+  }
+  & .ct-output-info {
+    grid-column: 2;
+    & [data-fork] {
+      display: grid;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+  }
+  & :is([data-clean='picker'], select, .ct-select-value, input:where(:not([type='radio']))) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    font: inherit;
+    padding: 6px 12px;
+    color: #f0f3f6;
+    border-radius: var(--ef-radius);
+    border: 1px solid #484f58;
+    background: var(--ef-bg);
+    &:focus-visible,
+    &:focus-visible + .ct-select-value {
+      outline: 2px solid var(--ef-bluetext);
+      outline-offset: 2px;
+    }
+  }
+  & :is([data-clean='picker'], select, .ct-select-value) {
+    appearance: none;
+    cursor: pointer;
+    background: var(--ef-field);
+    padding-right: 36px;
+    text-align: left;
+    &:hover,
+    &:hover + .ct-select-value {
+      background: #252c36;
+      border-color: #656c76;
+    }
+  }
+  & .ct-selectbox {
+    min-width: 0;
+    & svg {
+      position: absolute;
+      pointer-events: none;
+      right: 12px;
+      top: calc(50% - 6px);
+      width: 12px;
+      height: 12px;
+    }
+    & button[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+    & #ct-source-value,
+    & .ct-select-value {
+      display: block;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+  }
+  & .ct-picker {
+    top: calc(100% + 6px);
+    border-color: var(--ef-border);
+    border-radius: var(--ef-radius);
+    background: #151b22;
+    & input {
+      width: calc(100% - 20px);
+    }
+    & .ct-cascade {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      border-top: 1px solid var(--ef-border);
+      & > div + div {
+        border-color: var(--ef-border);
+      }
+      & button {
+        color: var(--ef-text);
+        overflow-wrap: anywhere;
+        padding: 8px 12px;
+        border-radius: 0;
+        &:hover:not(:disabled) {
+          background: #222830;
+        }
+        &.ct-selected {
+          background: #142c45;
+          color: #58b2ff;
+        }
+        &:focus-visible {
+          outline-offset: -2px;
+        }
+        &:disabled {
+          background: transparent;
+        }
+      }
+      & small {
+        font-size: 12px;
+        color: var(--ef-muted);
+      }
+      & p {
+        padding: 10px;
+      }
+    }
+  }
+  & :is(.ct-error, .ct-note) {
+    margin-top: 16px;
+    border-radius: var(--ef-radius);
+    overflow-wrap: anywhere;
+  }
+  @container task-form (width < 1060px) {
+    & .ct-setting {
+      grid-template-columns: 140px minmax(0, 588px) minmax(148px, 1fr);
+      column-gap: 16px;
+    }
+  }
+  @container task-form (width < 716px) {
+    & .ct-setting {
+      grid-template-columns: 140px minmax(0, 588px);
+    }
+    & #ct-inputnote {
+      grid-column: 2;
+    }
+  }
+  @container task-form (width < 600px) {
+    & .ct-settings {
+      --inset: 14px;
+      margin-top: 16px;
+    }
+    & .ct-setting {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 14px;
+    }
+    & #ct-inputnote,
+    & .ct-output-info {
+      grid-column: 1;
+    }
+    & .ct-setting-name {
+      gap: 10px;
+    }
+    & .ef-heading p {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    & .ct-picker .ct-cascade button {
+      padding-inline: 6px;
+    }
+    & .ef-heading .ef-button {
+      padding-inline: 8px;
+      gap: 6px;
+    }
+  }
+  @container task-form (width < 250px) {
+    & .ef-heading {
+      column-gap: 4px;
+      & .ef-button {
+        padding-inline: 4px;
+      }
+      & svg {
+        display: none;
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    & :is([data-clean], select, .ct-select-value, input:where(:not([type='radio']))) {
+      min-height: 44px;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="123" height="26" viewBox="0 0 123 26">
+  <rect width="123" height="26" rx="6" fill="#202c40"/>
+  <g fill="none" stroke="#80bdff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8" y="6" width="16" height="14" rx="2"/>
+    <path d="m11.5 10 3 3-3 3M17 16h4"/>
+  </g>
+  <text x="32" y="17.5" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" fill="#fff">Web UI + CLI</text>
+</svg>

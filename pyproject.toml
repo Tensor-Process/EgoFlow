@@ -1,0 +1,187 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egoflow"
+version = "0.1.0a0"
+description = "Data processing foundations for egocentric and embodied AI datasets"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.10,<3", "pydantic-settings>=2.7,<3"]
+
+[project.optional-dependencies]
+trajectory = ["numpy>=2.0,<3", "scipy>=1.14,<2", "h5py>=3.12,<4"]
+video = ["av>=14,<17", "numpy>=2.0,<3"]
+analytics = ["pandas>=2.2,<3", "pyarrow>=18", "duckdb>=1.1,<2"]
+metadata = ["SQLAlchemy>=2.0,<3", "alembic>=1.14,<2"]
+web = ["egoflow[metadata]", "fastapi>=0.168,<1", "uvicorn>=0.34,<1"]
+models = ["grpcio>=1.78,<2", "protobuf>=7.35.1,<8", "nvidia-ml-py>=12,<14"]
+model-dev = ["egoflow[models]", "grpcio-tools>=1.78,<2"]
+cli = ["typer>=0.15,<1"]
+m0 = ["egoflow[trajectory,video,analytics,metadata,cli]"]
+dev = [
+    "egoflow[web]", "httpx2>=2,<3",
+    "pytest>=8.3,<9", "ruff>=0.9,<1", "mypy>=1.14,<2",
+    "import-linter>=2.15,<3", "build>=1.2,<2", "setuptools>=77",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["egoflow", "egoflow.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+egoflow = ["py.typed", "infrastructure/*.proto", "infrastructure/*.pyi"]
+
+[tool.uv]
+required-version = ">=0.11.13"
+build-constraint-dependencies = ["setuptools==84.2.1"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["egoflow/infrastructure/model_protocol_pb2.py", "egoflow/infrastructure/model_protocol_pb2.pyi"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["egoflow", "scripts"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = "egoflow.infrastructure.model_protocol_pb2"
+ignore_errors = true
+
+[tool.importlinter]
+root_package = "egoflow"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Core does not depend on business modules"
+type = "forbidden"
+source_modules = ["egoflow.core"]
+forbidden_modules = [
+    "egoflow.connectors", "egoflow.operators",
+    "egoflow.datasets", "egoflow.experiments", "egoflow.sdk", "egoflow.persistence",
+    "egoflow.application", "egoflow.bootstrap", "egoflow.infrastructure", "egoflow.entrypoints",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core does not depend on web, database or execution implementations"
+type = "forbidden"
+source_modules = ["egoflow.core"]
+forbidden_modules = [
+    "fastapi", "starlette", "uvicorn", "httpx", "httpx2", "requests", "typer", "mcp",
+    "sqlalchemy", "alembic", "sqlite3", "duckdb", "celery", "ray", "temporalio",
+]
+
+[[tool.importlinter.contracts]]
+name = "The business package does not import application launchers"
+type = "forbidden"
+source_modules = ["egoflow"]
+forbidden_modules = ["apps"]
+
+[[tool.importlinter.contracts]]
+name = "Business and infrastructure modules do not depend on HTTP frameworks"
+type = "forbidden"
+source_modules = [
+    "egoflow.application", "egoflow.persistence", "egoflow.datasets", "egoflow.operators",
+    "egoflow.bootstrap", "egoflow.connectors", "egoflow.infrastructure",
+]
+forbidden_modules = ["fastapi", "starlette", "uvicorn"]
+
+[[tool.importlinter.contracts]]
+name = "Operators do not depend on application or process execution"
+type = "forbidden"
+source_modules = ["egoflow.operators"]
+forbidden_modules = [
+    "egoflow.application", "egoflow.bootstrap", "egoflow.entrypoints",
+    "egoflow.infrastructure",
+]
+
+[[tool.importlinter.contracts]]
+name = "Task and quality use cases do not depend on gallery, entry points or bootstrap"
+type = "forbidden"
+source_modules = [
+    "egoflow.application.cleaning", "egoflow.application.quality", "egoflow.application.hand_annotation",
+    "egoflow.application.semantic_caption", "egoflow.application.tasks",
+    "egoflow.application.task_scheduler",
+]
+forbidden_modules = ["egoflow.application.gallery", "egoflow.entrypoints", "egoflow.bootstrap"]
+
+[[tool.importlinter.contracts]]
+name = "Task inputs, views and policies stay independent of orchestration and storage"
+type = "forbidden"
+source_modules = [
+    "egoflow.datasets.task_views", "egoflow.datasets.task_inputs", "egoflow.datasets.task_policies",
+]
+forbidden_modules = [
+    "egoflow.application", "egoflow.persistence", "egoflow.infrastructure",
+    "egoflow.entrypoints", "egoflow.bootstrap", "sqlalchemy", "sqlite3",
+]
+
+[[tool.importlinter.contracts]]
+name = "Task repositories do not depend on orchestration"
+type = "forbidden"
+source_modules = [
+    "egoflow.persistence.cleaning_tasks", "egoflow.persistence.hand_annotation_tasks",
+    "egoflow.persistence.semantic_caption_tasks",
+]
+forbidden_modules = [
+    "egoflow.application", "egoflow.entrypoints", "egoflow.bootstrap",
+]
+
+[[tool.importlinter.contracts]]
+name = "Task use cases do not import database libraries directly"
+type = "forbidden"
+source_modules = [
+    "egoflow.application.cleaning", "egoflow.application.hand_annotation",
+    "egoflow.application.semantic_caption", "egoflow.application.tasks",
+    "egoflow.application.task_scheduler",
+]
+forbidden_modules = ["sqlalchemy", "sqlite3"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Operators do not access concrete storage or catalog persistence"
+type = "forbidden"
+source_modules = ["egoflow.operators"]
+forbidden_modules = [
+    "egoflow.connectors.storage", "egoflow.datasets", "egoflow.persistence", "sqlalchemy", "sqlite3",
+]
+
+[[tool.importlinter.contracts]]
+name = "Annotation rules stay independent of HTTP, storage and task execution"
+type = "forbidden"
+source_modules = ["egoflow.datasets.annotations"]
+forbidden_modules = [
+    "egoflow.application", "egoflow.persistence", "egoflow.entrypoints", "egoflow.infrastructure",
+    "egoflow.bootstrap", "egoflow.connectors", "sqlalchemy", "sqlite3",
+]
+
+[[tool.importlinter.contracts]]
+name = "Annotation use cases do not issue SQL"
+type = "forbidden"
+source_modules = ["egoflow.application.annotations"]
+forbidden_modules = ["sqlalchemy", "sqlite3", "egoflow.persistence"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Export planning stays independent of format implementations and storage"
+type = "forbidden"
+source_modules = ["egoflow.application.exports", "egoflow.datasets.exports"]
+forbidden_modules = [
+    "egoflow.infrastructure.exports", "egoflow.persistence", "egoflow.entrypoints",
+    "sqlalchemy", "sqlite3",
+]
+
+[[tool.importlinter.contracts]]
+name = "Export formats cannot query catalog state or call HTTP routes"
+type = "forbidden"
+source_modules = ["egoflow.infrastructure.exports"]
+forbidden_modules = ["egoflow.persistence", "egoflow.entrypoints", "sqlalchemy", "sqlite3"]

@@ -1,0 +1,98 @@
+1
+00:00:00,160 --> 00:00:04,320
+Watch the right hand lift the
+battery out of the remote.
+
+2
+00:00:04,520 --> 00:00:08,680
+Let's turn this recording into
+training data with EgoFlow.
+
+3
+00:00:08,910 --> 00:00:13,120
+First, create a dataset and
+choose the EgoDex format.
+
+4
+00:00:13,250 --> 00:00:18,140
+Select the folder with the video
+and its matching annotation file.
+
+5
+00:00:19,160 --> 00:00:23,160
+Run the quality checks on the first snapshot.
+
+6
+00:00:23,880 --> 00:00:27,710
+Our clip passes, so we can
+keep the original snapshot.
+
+7
+00:00:28,180 --> 00:00:33,230
+With the camera calibration in place,
+run EgoHand locally.
+
+8
+00:00:33,370 --> 00:00:38,750
+The green skeleton tracks the left hand,
+and the blue one tracks the right.
+
+9
+00:00:39,500 --> 00:00:43,320
+Next, select the snapshot
+with the new hand tracks.
+
+10
+00:00:43,480 --> 00:00:48,780
+Ask EgoCaptioner to describe the task
+and mark when each action happens.
+
+11
+00:00:48,960 --> 00:00:53,720
+While it runs, open the model
+manager to check GPU memory usage.
+
+12
+00:00:53,890 --> 00:00:57,120
+Open the details panel to
+see which task is running.
+
+13
+00:00:57,690 --> 00:01:02,650
+The model suggests eight actions.
+Let's check them against the video.
+
+14
+00:01:03,980 --> 00:01:06,980
+Look at the fourth segment.
+The cover is already off.
+
+15
+00:01:07,060 --> 00:01:13,050
+The right hand is loosening the first
+battery, so we'll correct the label.
+
+16
+00:01:13,140 --> 00:01:18,140
+Adjust the timing, then save
+the edits as a new snapshot.
+
+17
+00:01:18,670 --> 00:01:23,950
+In the version history, follow the changes
+from the first import to the final review.
+
+18
+00:01:24,010 --> 00:01:28,770
+Select the latest snapshot and
+publish it as version one point zero.
+
+19
+00:01:28,970 --> 00:01:33,650
+For this release, choose the native
+format and export by segment.
+
+20
+00:01:33,850 --> 00:01:39,630
+Download the archive. Each of the
+eight actions now has its own record.

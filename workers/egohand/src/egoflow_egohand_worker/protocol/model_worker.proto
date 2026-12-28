@@ -1,0 +1,47 @@
+syntax = "proto3";
+package egoflow.model.v1;
+
+service ModelWorker {
+  rpc GetStatus(Empty) returns (WorkerStatus);
+  rpc SubmitVideo(VideoRequest) returns (JobStatus);
+  rpc GetJob(JobRef) returns (JobStatus);
+  rpc WatchJob(JobRef) returns (stream JobStatus);
+  rpc CancelJob(JobRef) returns (JobStatus);
+  rpc Shutdown(Empty) returns (WorkerStatus);
+}
+
+message Empty {}
+message WorkerStatus {
+  string instance_id = 1;
+  string state = 2;
+  int64 pid = 3;
+  uint32 model_load_count = 4;
+  string error = 5;
+  uint32 queue_depth = 6;
+  string device = 7;
+  string runtime_revision = 8;
+}
+message VideoRequest {
+  string request_id = 1;
+  string task_id = 2;
+  string run_id = 3;
+  string video_path = 4;
+  string video_sha256 = 5;
+  string intrinsics_path = 6;
+  string intrinsics_sha256 = 7;
+  // Zero means the entire video; nonzero is an explicitly recorded test prefix.
+  uint32 max_frames = 8;
+}
+message JobRef { string request_id = 1; }
+message JobStatus {
+  string request_id = 1;
+  string state = 2;
+  string phase = 3;
+  uint64 revision = 4;
+  uint32 completed_frames = 5;
+  uint32 total_frames = 6;
+  string error_code = 7;
+  string error_detail = 8;
+  string manifest_path = 9;
+  string result_zip_path = 10;
+}

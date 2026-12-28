@@ -1,0 +1,237 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "description": "已计算内容身份的本地文件；元数据合法不代表文件已经通过解码质检。",
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "license": {
+          "$ref": "#/$defs/LicenseInfo"
+        },
+        "managed": {
+          "default": false,
+          "title": "Managed",
+          "type": "boolean"
+        },
+        "media_type": {
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "uri": {
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "created_at",
+        "uri",
+        "media_type",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "保留一个声明的依据，不将声明本身等同于经过验证的事实。",
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "file",
+            "user",
+            "adapter",
+            "calculated"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "reference",
+        "description"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "LicenseInfo": {
+      "additionalProperties": false,
+      "description": "许可可明确 unknown，不能将平台许可套用到来源资产。",
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "identifier": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identifier"
+        },
+        "state": {
+          "default": "unknown",
+          "enum": [
+            "declared",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "title": "LicenseInfo",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:CleanedVideoRef",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "batch_id": {
+      "format": "uuid",
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "companion_assets": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "title": "Companion Assets",
+      "type": "array"
+    },
+    "duration_us": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Us"
+    },
+    "item_id": {
+      "format": "uuid",
+      "title": "Item Id",
+      "type": "string"
+    },
+    "operator_version": {
+      "minLength": 1,
+      "title": "Operator Version",
+      "type": "string"
+    },
+    "position": {
+      "minimum": 0,
+      "title": "Position",
+      "type": "integer"
+    },
+    "recording_id": {
+      "format": "uuid",
+      "title": "Recording Id",
+      "type": "string"
+    },
+    "relative_path": {
+      "minLength": 1,
+      "title": "Relative Path",
+      "type": "string"
+    },
+    "scan_config_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Scan Config Sha256",
+      "type": "string"
+    },
+    "scan_id": {
+      "format": "uuid",
+      "title": "Scan Id",
+      "type": "string"
+    },
+    "source_revision_id": {
+      "format": "uuid",
+      "title": "Source Revision Id",
+      "type": "string"
+    },
+    "video_asset": {
+      "$ref": "#/$defs/Asset"
+    },
+    "video_stream_id": {
+      "format": "uuid",
+      "title": "Video Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "batch_id",
+    "item_id",
+    "position",
+    "relative_path",
+    "scan_id",
+    "source_revision_id",
+    "recording_id",
+    "video_stream_id",
+    "video_asset",
+    "operator_version",
+    "scan_config_sha256"
+  ],
+  "title": "CleanedVideoRef",
+  "type": "object"
+}

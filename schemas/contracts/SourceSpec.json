@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "EgoDexOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_split": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared Split"
+        },
+        "split_evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Split Evidence",
+          "type": "array"
+        }
+      },
+      "title": "EgoDexOptions",
+      "type": "object"
+    },
+    "EgoDexSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "const": "egodex",
+          "default": "egodex",
+          "title": "Adapter",
+          "type": "string"
+        },
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "options": {
+          "$ref": "#/$defs/EgoDexOptions"
+        },
+        "spec_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Spec Version",
+          "type": "string"
+        },
+        "uri": {
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adapter_version",
+        "uri"
+      ],
+      "title": "EgoDexSpec",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "保留一个声明的依据，不将声明本身等同于经过验证的事实。",
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "file",
+            "user",
+            "adapter",
+            "calculated"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "reference",
+        "description"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "RawVideoOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "grouping": {
+          "const": "recording_per_file",
+          "default": "recording_per_file",
+          "title": "Grouping",
+          "type": "string"
+        },
+        "include": {
+          "default": [
+            "*.mp4"
+          ],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Include",
+          "type": "array"
+        },
+        "recursive": {
+          "default": false,
+          "title": "Recursive",
+          "type": "boolean"
+        }
+      },
+      "title": "RawVideoOptions",
+      "type": "object"
+    },
+    "RawVideoSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "const": "raw_video",
+          "default": "raw_video",
+          "title": "Adapter",
+          "type": "string"
+        },
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "options": {
+          "$ref": "#/$defs/RawVideoOptions"
+        },
+        "spec_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Spec Version",
+          "type": "string"
+        },
+        "uri": {
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adapter_version",
+        "uri"
+      ],
+      "title": "RawVideoSpec",
+      "type": "object"
+    },
+    "SourceSpec": {
+      "discriminator": {
+        "mapping": {
+          "egodex": "#/$defs/EgoDexSpec",
+          "raw_video": "#/$defs/RawVideoSpec"
+        },
+        "propertyName": "adapter"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RawVideoSpec"
+        },
+        {
+          "$ref": "#/$defs/EgoDexSpec"
+        }
+      ]
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:SourceSpec",
+  "$ref": "#/$defs/SourceSpec",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "为联合类型提供类型安全的解析和 Schema 入口，序列化时不增加外层字段。",
+  "title": "SourceSpecModel"
+}

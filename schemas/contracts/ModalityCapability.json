@@ -1,0 +1,60 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:ModalityCapability",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "以 Recording 为粒度声明能力，不能从来源的能力并集推断每段都有轨迹。",
+  "properties": {
+    "modality": {
+      "enum": [
+        "rgb",
+        "camera_pose",
+        "wrist_pose"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "recording_id": {
+      "format": "uuid",
+      "title": "Recording Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "provided",
+        "absent",
+        "unknown"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "stream_ids": {
+      "default": [],
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Stream Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "recording_id",
+    "modality",
+    "state"
+  ],
+  "title": "ModalityCapability",
+  "type": "object"
+}

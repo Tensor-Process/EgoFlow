@@ -1,0 +1,2084 @@
+#egoflow-app {
+  --ef-bg: #1e1e1e;
+  --ef-side: #181818;
+  --ef-panel: #252526;
+  --ef-panel2: #202020;
+  --ef-field: #313131;
+  --ef-border: #383838;
+  --ef-text: #cccccc;
+  --ef-strong: #f0f0f0;
+  --ef-muted: #a2a2a2;
+  --ef-blue: #0078d4;
+  --ef-bluehover: #1689e0;
+  --ef-bluetext: #67b5f8;
+  --ef-selected: #173348;
+  --ef-green: #73c991;
+  /* The task gallery and the separate video dialog share annotation source colors. */
+  --ef-hand-native: var(--ef-bluetext);
+  --ef-hand-result: #56d489;
+  --ef-red: #f48771;
+  --ef-radius: 4px;
+  --ef-density: 1;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ef-text);
+  width: 100%;
+}
+#egoflow-app * {
+  box-sizing: border-box;
+}
+#egoflow-app [hidden] {
+  display: none !important;
+}
+#egoflow-app button,
+#egoflow-app input {
+  font: inherit;
+}
+#egoflow-app button {
+  color: inherit;
+}
+#egoflow-app button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#egoflow-app button:focus-visible,
+#egoflow-app input:focus-visible {
+  outline: 2px solid var(--ef-bluetext);
+  outline-offset: 3px;
+}
+#egoflow-app h1,
+#egoflow-app h2,
+#egoflow-app h3,
+#egoflow-app p {
+  margin: 0;
+}
+#egoflow-app h1 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ef-strong);
+}
+#egoflow-app h2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ef-strong);
+}
+#egoflow-app h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ef-strong);
+}
+#egoflow-app strong {
+  font-weight: 500;
+}
+#egoflow-app .ef-window {
+  --sidebar-width: 224px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  position: relative;
+  background: var(--ef-bg);
+  color-scheme: dark;
+}
+#egoflow-app .ef-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 12px 16px;
+  background: #101217;
+  border-right: 1px solid #2c3038;
+  color: #d7dbe4;
+
+  & svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & .ef-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    padding-left: 8px;
+  }
+  & #sidebar-toggle {
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a4aab6;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    cursor: pointer;
+    & svg {
+      stroke-width: 1.5;
+    }
+    &:hover {
+      background: #232832;
+      color: white;
+    }
+  }
+  & .ef-workspace {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid #393e49;
+    background: #16191f;
+    color: #eceef3;
+  }
+  & .ef-device {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid #30343e;
+    background: linear-gradient(#252931, #1b1e25);
+    & svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+  & .ef-local-dot {
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    background: #24cd82;
+    border-radius: 50%;
+  }
+  & .ef-navcaption {
+    margin: 16px 0 8px;
+    border-top: 1px solid #2c3038;
+    color: #989fad;
+    padding: 15px 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  & nav,
+  & #annotation-subnav {
+    display: grid;
+    gap: 4px;
+  }
+  & .ef-nav,
+  & .ef-subnav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    transition:
+      background-color 150ms,
+      color 150ms;
+    &:hover {
+      background-color: #232731;
+      color: white;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ef-bluetext);
+      outline-offset: 1px;
+    }
+    &.ef-active {
+      color: #f6f9ff;
+      font-weight: 600;
+      & svg:first-child {
+        color: #409cff;
+      }
+    }
+    &[aria-current='page'],
+    &.ef-active[aria-expanded='false'] {
+      background:
+        linear-gradient(to right, #3495ff 3px, transparent 3px),
+        linear-gradient(105deg, #1b345a, #192b49);
+    }
+  }
+  & .ef-navchevron {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    transition: transform 150ms;
+  }
+  & [aria-expanded='true'] .ef-navchevron {
+    transform: rotate(180deg);
+  }
+  & #annotation-subnav {
+    margin-left: 38px;
+  }
+  & .ef-subnav {
+    min-height: 40px;
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+    &::before,
+    &:not(:last-child)::after {
+      position: absolute;
+      content: '';
+      left: -16px;
+      top: -4px;
+      border-left: 1px solid #515969;
+      bottom: -4px;
+    }
+    &::before {
+      width: 12px;
+      bottom: 50%;
+      border-bottom: 1px solid #515969;
+      border-bottom-left-radius: 6px;
+    }
+  }
+}
+#egoflow-app .ef-window:is(.ef-compact, .ef-drawer) {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+#egoflow-app .ef-compact .ef-sidebar {
+  padding-inline: 9px;
+  & .ef-brand img,
+  & .ef-navchevron,
+  & .ef-subnav::before,
+  & .ef-subnav::after {
+    display: none;
+  }
+  & .ef-navlabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  & .ef-navcaption {
+    font-size: 0;
+    padding: 0;
+    margin: 14px 0;
+  }
+  & .ef-brand,
+  & .ef-workspace,
+  & .ef-nav,
+  & .ef-subnav {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  & .ef-device {
+    background: transparent;
+    border: 0;
+  }
+  & .ef-local-dot {
+    position: absolute;
+    right: 5px;
+    bottom: 7px;
+  }
+  & #sidebar-toggle svg {
+    transform: scaleX(-1);
+  }
+  & #annotation-subnav {
+    margin-left: 0;
+  }
+}
+#egoflow-app .ef-drawer .ef-sidebar {
+  position: fixed;
+  left: 0;
+  width: var(--sidebar-width);
+}
+#egoflow-app #sidebar-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #0008;
+}
+@media (prefers-reduced-motion: reduce) {
+  #egoflow-app .ef-sidebar :is(.ef-nav, .ef-subnav, .ef-navchevron) {
+    transition: none;
+  }
+}
+#egoflow-app .ef-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ef-green);
+  flex-shrink: 0;
+}
+#egoflow-app .ef-main {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#egoflow-app .ef-topbar {
+  min-height: 46px;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--ef-border);
+  background: var(--ef-side);
+  font-size: 12px;
+}
+#egoflow-app .ef-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--ef-muted);
+}
+#egoflow-app .ef-crumb > span:nth-of-type(2) {
+  color: var(--ef-text);
+}
+#egoflow-app .ef-crumb svg {
+  width: 12px;
+  height: 12px;
+}
+#egoflow-app .ef-local {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ef-muted);
+  white-space: nowrap;
+}
+#egoflow-app .ef-local svg {
+  width: 13px;
+  height: 13px;
+}
+#egoflow-app .ef-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 29px 26px 26px;
+  min-width: 0;
+}
+#egoflow-app .ef-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 29px;
+}
+#egoflow-app .ef-heading p {
+  font-size: 12px;
+  color: var(--ef-muted);
+  margin-top: 6px;
+}
+#egoflow-app .ef-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 6px 13px;
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-radius);
+  background: var(--ef-field);
+  white-space: nowrap;
+}
+#egoflow-app .ef-button svg {
+  width: 15px;
+  height: 15px;
+}
+#egoflow-app .ef-button:hover:not(:disabled) {
+  background: #3b3b3b;
+}
+#egoflow-app .ef-button.ef-primary {
+  background: var(--ef-blue);
+  color: #fff;
+  border-color: var(--ef-blue);
+}
+#egoflow-app .ef-button.ef-primary:hover:not(:disabled) {
+  background: var(--ef-bluehover);
+}
+#egoflow-app .ef-button.ef-quiet {
+  background: transparent;
+}
+#egoflow-app .ef-count {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  background: var(--ef-field);
+  color: var(--ef-muted);
+  border-radius: 3px;
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: 11px;
+  text-align: center;
+}
+#egoflow-app .ef-detailheading {
+  margin-bottom: 21px;
+}
+#egoflow-app .ef-detailtitle {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+#egoflow-app .ef-detailsummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin: 10px 0 0 40px;
+  font-size: 12px;
+}
+#egoflow-app .ef-detailsummary strong {
+  color: var(--ef-text);
+}
+#egoflow-app .ef-detailsummary .ef-detailid {
+  color: var(--ef-muted);
+}
+#egoflow-app .ef-sampletabs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 25px;
+  border-bottom: 1px solid var(--ef-border);
+  margin-bottom: 21px;
+}
+#egoflow-app .ef-sampletab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  min-height: 43px;
+  padding: 6px 0 12px;
+  color: var(--ef-muted);
+  white-space: nowrap;
+}
+#egoflow-app .ef-sampletab[aria-selected='true'] {
+  color: var(--ef-strong);
+  border-bottom-color: var(--ef-blue);
+}
+#egoflow-app .ef-sampletab[aria-selected='true'] .ef-count {
+  background: var(--ef-selected);
+  color: var(--ef-bluetext);
+}
+#egoflow-app .ef-galleryheading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+#egoflow-app .ef-galleryheading > span {
+  color: var(--ef-muted);
+  font-size: 11px;
+}
+#egoflow-app .ef-handlegend {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ef-muted);
+  font-size: 11px;
+}
+#egoflow-app .ef-handlegend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#egoflow-app .ef-handlegend .ef-rightdot {
+  background: #6488ff;
+}
+#egoflow-app .ef-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+#egoflow-app .ef-sample {
+  min-width: 0;
+  background: var(--ef-panel);
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-radius);
+  overflow: hidden;
+}
+#egoflow-app .ef-imagewrap {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 16/9;
+  position: relative;
+  background: var(--ef-side);
+  overflow: hidden;
+}
+#egoflow-app .ef-imagewrap:focus-visible {
+  outline-offset: -3px;
+}
+#egoflow-app .ef-preview-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #0006;
+  opacity: 0;
+}
+#egoflow-app .ef-imagewrap:is(:hover, :focus-visible) .ef-preview-hint {
+  opacity: 1;
+}
+#egoflow-app .ef-imagewrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#egoflow-app .ef-framebadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 1px 6px;
+  color: #eee;
+  background: #000a;
+  border-radius: 3px;
+  font-size: 11px;
+}
+#egoflow-app .ef-samplecaption {
+  position: relative;
+  padding: 11px 12px 12px;
+}
+#egoflow-app .ef-samplename {
+  font-size: 12px;
+  color: var(--ef-strong);
+  overflow-wrap: anywhere;
+}
+#egoflow-app .ef-samplestate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ef-muted);
+  margin-top: 6px;
+}
+#egoflow-app .ef-samplestate.ef-hasannotation {
+  color: var(--ef-green);
+}
+#egoflow-app .ef-task-egohand {
+  color: var(--ef-hand-result);
+}
+#egoflow-app .ef-task-egodex {
+  color: var(--ef-hand-native);
+}
+#egoflow-app .ef-samplestate svg {
+  width: 12px;
+  height: 12px;
+}
+#egoflow-app .ef-samplestate .ef-dot {
+  width: 5px;
+  height: 5px;
+  background: #777;
+}
+#egoflow-app .ef-galleryfooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--ef-border);
+  font-size: 11px;
+  color: var(--ef-muted);
+}
+@media (min-width: 1250px) {
+  #egoflow-app .ef-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+  }
+}
+@media (max-width: 900px) {
+  #egoflow-app .ef-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (max-width: 540px) {
+  #egoflow-app .ef-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #egoflow-app .ef-detailsummary {
+    margin-left: 0;
+  }
+  #egoflow-app .ef-sampletabs {
+    column-gap: 15px;
+  }
+  #egoflow-app .ef-sampletab {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+#egoflow-app .ef-mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+#egoflow-app .ef-format {
+  background: #2d2d2d;
+  border: 1px solid #414141;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+#egoflow-app .ef-button[data-action^='delete:'] {
+  background: #b4342b;
+  border-color: #b4342b;
+}
+#egoflow-app .ef-button[data-action^='delete:']:hover:not(:disabled) {
+  background: #c43b31;
+}
+#egoflow-app .ef-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+#egoflow-app .ef-field label {
+  color: var(--ef-text);
+  font-size: 12px;
+}
+#egoflow-app .ef-required {
+  color: var(--ef-red);
+  margin-left: 3px;
+}
+#egoflow-app .ef-inputbox {
+  display: flex;
+  align-items: center;
+  background: var(--ef-field);
+  border: 1px solid #555;
+  border-radius: var(--ef-radius);
+  overflow: visible;
+  min-height: 36px;
+}
+#egoflow-app .ef-inputbox:focus-within {
+  border-color: var(--ef-blue);
+}
+#egoflow-app .ef-inputbox input {
+  width: 100%;
+  min-width: 0;
+  height: 35px;
+  background: transparent;
+  color: var(--ef-strong);
+  border: 0;
+  padding: 7px 11px;
+}
+#egoflow-app .ef-inputbox input::placeholder {
+  color: #999;
+}
+#egoflow-app .ef-charcount {
+  color: var(--ef-muted);
+  font-size: 11px;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+#egoflow-app .ef-helper {
+  font-size: 11px;
+  color: var(--ef-muted);
+}
+#egoflow-app .ef-formerror {
+  margin-top: 8px;
+  color: var(--ef-red);
+  font-size: 12px;
+}
+#egoflow-app .ef-statusbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--ef-border);
+  padding: 5px 15px;
+  color: var(--ef-muted);
+  font-size: 10px;
+  background: var(--ef-side);
+}
+#egoflow-app .ef-statusbar > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#egoflow-app .ef-statusbar svg {
+  width: 12px;
+  height: 12px;
+}
+#egoflow-app .ef-dialog {
+  background: var(--ef-panel);
+  border: 1px solid #505050;
+  border-radius: 6px;
+  width: 410px;
+  max-width: 100%;
+  padding: 24px;
+  box-shadow: 0 16px 60px #0007;
+}
+#egoflow-app .ef-dialogheader {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+#egoflow-app .ef-dialogheader h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+}
+#egoflow-app .ef-dialog > p {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--ef-text);
+  margin-bottom: 16px;
+}
+#egoflow-app .ef-dialogdetail {
+  padding: 12px 14px;
+  background: var(--ef-bg);
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-radius);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#egoflow-app .ef-dialogdetail p + p {
+  margin-top: 6px;
+}
+#egoflow-app .ef-dialogdetail span {
+  color: var(--ef-muted);
+  margin-right: 9px;
+}
+#egoflow-app .ef-dialogfooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 23px;
+  flex-wrap: wrap;
+}
+#egoflow-app .ef-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 60px 15px;
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-radius);
+  background: var(--ef-panel2);
+}
+#egoflow-app .ef-empty > svg {
+  width: 30px;
+  height: 30px;
+  color: var(--ef-muted);
+}
+#egoflow-app .ef-empty p {
+  color: var(--ef-muted);
+  font-size: 12px;
+}
+@media (min-width: 1250px) {
+  #egoflow-app .ef-content {
+    padding: 36px 36px 28px;
+  }
+}
+@media (max-width: 800px) {
+  #egoflow-app .ef-content {
+    padding: 24px 20px;
+  }
+  #egoflow-app .ef-topbar {
+    padding: 0 20px;
+  }
+}
+@media (max-width: 540px) {
+  #egoflow-app .ef-topbar {
+    padding: 10px 14px;
+  }
+  #egoflow-app .ef-local {
+    display: none;
+  }
+  #egoflow-app .ef-content {
+    padding: 20px 14px;
+  }
+  #egoflow-app h1 {
+    font-size: 20px;
+  }
+  #egoflow-app .ef-heading {
+    margin-bottom: 24px;
+  }
+  #egoflow-app .ef-statusbar {
+    padding: 5px 10px;
+  }
+  #egoflow-app .ef-statusbar > span:last-child {
+    font-size: 10px;
+  }
+  #egoflow-app .ef-dialog {
+    padding: 19px;
+  }
+}
+@media (pointer: coarse) {
+  #egoflow-app .ef-button {
+    min-height: 44px;
+  }
+  #egoflow-app .ef-inputbox input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+:root {
+  color-scheme: dark;
+  background: #1e1e1e;
+  color: #ccc;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+#egoflow-app .ef-topbar {
+  height: 46px;
+  flex-shrink: 0;
+}
+#egoflow-app .ef-content {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  min-height: calc(100vh - 76px);
+}
+#egoflow-app .ef-statusbar {
+  font-size: 11px;
+}
+#egoflow-app .ef-imageplaceholder {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  color: var(--ef-muted);
+  font-size: 12px;
+}
+#egoflow-app .ef-imagewrap img[hidden] {
+  display: none;
+}
+#egoflow-app dialog.ef-dialog {
+  color: var(--ef-text);
+  max-height: 85vh;
+}
+#egoflow-app dialog.ef-dialog::backdrop {
+  background: #0009;
+}
+#egoflow-app .ef-galleryfooter button {
+  font-size: 12px;
+  margin-left: 8px;
+}
+#egoflow-app .ef-sampletabs {
+  scroll-margin-top: 20px;
+}
+@media (max-width: 540px) {
+  #egoflow-app .ef-galleryfooter > div {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+#egoflow-app {
+  --line: var(--ef-border);
+}
+#egoflow-app .ef-sampletab {
+  border-radius: 0;
+}
+#egoflow-app progress::-webkit-progress-bar {
+  background: #3b3b3b;
+}
+#egoflow-app progress::-webkit-progress-value {
+  background: var(--ef-blue);
+}
+
+#egoflow-app .ef-directory-dialog {
+  width: min(660px, calc(100vw - 32px));
+  overflow-y: auto;
+  padding: 24px;
+}
+#egoflow-app .ef-directory-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+#egoflow-app .ef-directory-header h3 {
+  font-size: 17px;
+}
+#egoflow-app .ef-directory-header p {
+  font-size: 12px;
+  color: var(--ef-muted);
+  margin-top: 5px;
+}
+#egoflow-app .ef-directory-address > label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+#egoflow-app .ef-directory-address > div {
+  display: flex;
+  gap: 9px;
+}
+#egoflow-app .ef-directory-address input {
+  min-width: 0;
+  flex: 1;
+  background: var(--ef-field);
+  color: var(--ef-strong);
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+#egoflow-app .ef-directory-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+#egoflow-app .ef-directory-crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+}
+#egoflow-app .ef-directory-crumbs button {
+  border: 0;
+  background: transparent;
+  color: var(--ef-text);
+  padding: 4px;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+#egoflow-app .ef-directory-crumbs button:hover {
+  background: var(--ef-field);
+}
+#egoflow-app .ef-directory-list {
+  border: 1px solid var(--ef-border);
+  border-radius: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  min-height: 160px;
+}
+#egoflow-app .ef-directory-listhead {
+  padding: 8px 13px;
+  background: var(--ef-side);
+  font-size: 11px;
+  color: var(--ef-muted);
+}
+#egoflow-app .ef-directory-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--ef-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 13px;
+  text-align: left;
+}
+#egoflow-app .ef-directory-entry:hover {
+  background: var(--ef-selected);
+}
+#egoflow-app .ef-directory-entry > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#egoflow-app .ef-directory-foldericon {
+  position: relative;
+  width: 17px;
+  height: 12px;
+  border: 1px solid var(--ef-bluetext);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+#egoflow-app .ef-directory-foldericon:before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -1px;
+  width: 8px;
+  height: 4px;
+  border: 1px solid var(--ef-bluetext);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+#egoflow-app .ef-directory-enter {
+  color: var(--ef-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+#egoflow-app .ef-directory-empty {
+  padding: 32px 14px;
+  text-align: center;
+  color: var(--ef-muted);
+  font-size: 12px;
+}
+#egoflow-app .ef-directory-status {
+  margin-top: 10px;
+}
+#egoflow-app .ef-directory-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+#egoflow-app .ef-directory-error p {
+  margin: 0;
+}
+#egoflow-app .ef-directory-more {
+  display: block;
+  margin: 12px auto;
+}
+#egoflow-app .ef-directory-selection {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ef-border);
+  font-size: 12px;
+}
+#egoflow-app .ef-directory-selection > span {
+  color: var(--ef-muted);
+  white-space: nowrap;
+}
+#egoflow-app .ef-directory-selection code {
+  color: var(--ef-strong);
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+@media (max-width: 540px) {
+  #egoflow-app .ef-directory-dialog {
+    padding: 18px;
+  }
+  #egoflow-app .ef-directory-toolbar {
+    align-items: flex-start;
+  }
+  #egoflow-app .ef-directory-selection {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+@media (pointer: coarse) {
+  #egoflow-app .ef-directory-entry,
+  #egoflow-app .ef-directory-crumbs button {
+    min-height: 44px;
+  }
+  #egoflow-app .ef-directory-address input {
+    font-size: 16px;
+  }
+}
+
+#egoflow-app .ef-native-layout .ef-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+#egoflow-app .ef-native-select {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+}
+#egoflow-app .ef-native-select:hover,
+#egoflow-app .ef-native-select:focus-visible {
+  outline: 1px solid var(--ef-bluetext);
+  outline-offset: -2px;
+}
+#egoflow-app .ef-native-layout .ef-sample:has([aria-pressed='true']) {
+  border-color: var(--ef-blue);
+  box-shadow: 0 0 0 1px var(--ef-blue);
+}
+#egoflow-app #ef-native-panel {
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+#egoflow-app .ef-nativefields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 9px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 18px 0;
+}
+#egoflow-app .ef-nativefields dt,
+#egoflow-app #ef-native-panel details {
+  color: var(--ef-muted);
+}
+#egoflow-app .ef-nativefields dd {
+  margin: 0;
+  min-width: 0;
+}
+#egoflow-app #ef-native-panel details {
+  font-size: 12px;
+  line-height: 1.7;
+}
+#egoflow-app #ef-native-panel summary {
+  cursor: pointer;
+  color: var(--ef-bluetext);
+}
+@media (max-width: 700px) {
+  #egoflow-app .sct-previewlayout.ef-native-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #egoflow-app #ef-native-panel {
+    position: static;
+    grid-row: 1;
+    border-left: 0;
+    padding-left: 0;
+    max-height: none;
+  }
+}
+
+/* Shared workbench typography and colors. Dialogs live outside the window. */
+#egoflow-app .ep-hand,
+#egoflow-app .tl,
+#egoflow-app
+  :is(
+    .ef-dataset-home,
+    .ef-dataset-setup,
+    .ef-dataset-browser,
+    .ef-task-list,
+    .ef-task-create,
+    .ef-hand-samples,
+    .ef-model-runtime
+  ),
+#egoflow-app
+  :is(#cleaning-task-dialog, #semantic-caption-dialog, #hand-task-dialog):has(> .ct-detail),
+#egoflow-app .ef-dataset-setup ~ :is(#gallery-dialog, .ef-directory-dialog),
+#egoflow-app #model-runtime-dialog {
+  --ef-bg: #0a0e14;
+  --ef-text: #dbe2ec;
+  --ef-muted: #b8c2d0;
+  --ef-border: #3d444d;
+  --ef-bluetext: #3899ff;
+  --ef-field: #1d232a;
+  --ef-radius: 6px;
+  font:
+    14px / 1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans',
+    'PingFang SC',
+    'Noto Sans SC',
+    'Noto Sans CJK SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--ef-text);
+}
+
+#egoflow-app
+  :is(
+    .ef-dataset-home,
+    .ef-dataset-setup,
+    .ef-dataset-browser,
+    .ef-task-list,
+    .ef-task-create,
+    .ef-hand-samples,
+    .ef-model-runtime
+  ) {
+  & .ef-topbar,
+  & .ef-statusbar {
+    display: none;
+  }
+  & .ef-sidebar {
+    background: #03060c;
+    border-color: #30363d;
+    color: #f0f3f6;
+    & .ef-workspace {
+      background: #0d1218;
+      border-color: #30363d;
+    }
+    & .ef-nav.ef-active[aria-expanded='true'] {
+      font-weight: 400;
+      & svg:first-child {
+        color: inherit;
+      }
+    }
+    & :is(.ef-nav, .ef-subnav)[aria-current='page'] {
+      background: #222830;
+      box-shadow: inset 3px 0 var(--ef-bluetext);
+      & svg {
+        color: inherit;
+      }
+    }
+  }
+  &:not(.ef-compact) .ef-sidebar {
+    padding-inline: 0.9em;
+    & .ef-brand {
+      height: 4.68em;
+      padding-bottom: 0.3em;
+      padding-right: 0.6em;
+      padding-left: 0.65em;
+      & img {
+        width: 7.8em;
+        filter: hue-rotate(-12deg) brightness(1.15);
+      }
+    }
+    & .ef-workspace {
+      min-height: 3.25em;
+      padding-inline: 0.8em;
+      gap: 0.6em;
+    }
+    & .ef-device {
+      background: #1b2129;
+      border: 0;
+      width: 2em;
+      height: 2em;
+    }
+    & .ef-local-dot {
+      width: 0.66em;
+      height: 0.66em;
+    }
+    & .ef-navcaption {
+      margin: 1.3em 0 1.1em;
+      padding: 1em 0 0 0.6em;
+      letter-spacing: normal;
+    }
+    & nav,
+    & #annotation-subnav {
+      gap: 0.25em;
+    }
+    & .ef-nav,
+    & .ef-subnav {
+      padding-inline: 0.9em;
+      gap: 1.1em;
+    }
+    & #annotation-subnav {
+      margin-left: 2.6em;
+      & .ef-subnav::before,
+      & .ef-subnav::after {
+        left: -0.9em;
+      }
+    }
+    & svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+    & .ef-navchevron {
+      width: 1em;
+    }
+  }
+}
+
+#egoflow-app
+  :is(.ef-dataset-home, .ef-task-list, .ef-task-create, .ef-hand-samples, .ef-model-runtime) {
+  & .ef-content {
+    padding: 3.9em 1.9em 2em 2.45em;
+  }
+  & .ef-heading {
+    margin: 0;
+    padding-bottom: 1.1em;
+    border-bottom: 1px solid var(--ef-border);
+    & h1 {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
+      color: white;
+      letter-spacing: 0;
+    }
+    & p {
+      margin-top: 0.34em;
+      font-size: inherit;
+      word-spacing: 0.12em;
+      color: var(--ef-muted);
+    }
+  }
+  & .ef-heading button:where(:not(.ef-quiet)),
+  & .ef-empty .ct-create {
+    background: #18722d;
+    border-color: #228b3a;
+    color: white;
+    font-weight: 600;
+    padding: 0.42em 0.8em;
+    gap: 0.32em;
+    border-radius: 0.4em;
+    & svg {
+      width: 1.8em;
+      height: 1.3em;
+      transform: scale(1.4);
+    }
+    &:hover {
+      background: #238636;
+    }
+    &:active {
+      background: #146c2e;
+    }
+  }
+  & .ef-empty {
+    background: transparent;
+    border: 0;
+    & p {
+      font-size: 1em;
+      text-align: center;
+    }
+  }
+}
+
+/* Both dataset setup steps and their dialogs share the workbench palette. */
+#egoflow-app .ef-dataset-setup,
+#egoflow-app .ef-dataset-setup ~ :is(#gallery-dialog, .ef-directory-dialog) {
+  --ef-panel: #151b22;
+  --ef-side: var(--ef-bg);
+  --ef-blue: #18722d;
+  --ef-bluehover: #238636;
+  --ef-green: #3fb950;
+  --ef-strong: #f0f3f6;
+  --ef-muted: #a6b0be;
+  border-color: var(--ef-border);
+  & .ef-directory-header h3 {
+    padding: 0;
+    border: 0;
+  }
+  & .ef-dialogdetail {
+    overflow-wrap: anywhere;
+  }
+  & .ef-button.ef-primary {
+    border-color: #228b3a;
+    font-weight: 600;
+  }
+}
+
+#egoflow-app .ef-dataset-setup .ef-content {
+  container: dataset-setup / inline-size;
+  padding: 40px clamp(20px, 3.125vw, 48px);
+  font-size: 16px;
+  color: var(--ef-text);
+  overflow-wrap: anywhere;
+  & svg {
+    flex: none;
+    width: 1.12em;
+    height: 1.12em;
+  }
+  & h1,
+  & h2,
+  & strong,
+  & .ef-current {
+    color: var(--ef-strong);
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+  & h1 {
+    font-size: 28px;
+    line-height: 40px;
+  }
+  & h2 {
+    font-size: 20px;
+  }
+  & .ef-setup-crumb,
+  & .ef-setup-heading,
+  & .ef-import-target,
+  & .ef-import-head,
+  & .ef-import-counts,
+  & .ef-import-pick {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    justify-content: space-between;
+  }
+  & .ef-setup-crumb a,
+  & .ef-import-target > :is(strong, span),
+  & .ef-import-panel h2,
+  & .ef-import-counts span,
+  & dt,
+  & .ef-import-details p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  & span[aria-hidden='true'] {
+    color: var(--ef-muted);
+  }
+  & .ef-setup-crumb {
+    justify-content: flex-start;
+    & a {
+      color: var(--ef-bluetext);
+      text-decoration: none;
+      gap: 5px;
+      &:hover {
+        text-decoration: underline;
+      }
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
+    }
+  }
+  & .ef-setup-heading {
+    margin-top: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ef-border);
+  }
+  & .ef-steps,
+  & .ef-step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  & .ef-step {
+    gap: 8px;
+    white-space: nowrap;
+  }
+  & .ef-step:not(.ef-current) {
+    color: var(--ef-muted);
+  }
+  & .ef-done svg,
+  & .ef-import-counts svg {
+    color: var(--ef-green);
+    width: 1.4em;
+    height: 1.4em;
+  }
+  & .ef-stepline {
+    width: 88px;
+    height: 1px;
+    background: var(--ef-border);
+  }
+  & .ef-stepnumber {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #656f7b;
+    border-radius: 50%;
+    font-size: 14px;
+  }
+  & .ef-current .ef-stepnumber {
+    color: white;
+    background: #1f6feb;
+    border-color: #388bfd;
+  }
+  & .ef-import-target {
+    justify-content: flex-start;
+    margin-block: 26px;
+    font-size: 18px;
+    & strong {
+      font-size: 20px;
+    }
+    & span svg {
+      transform: rotate(180deg) scale(1.2);
+    }
+    & .ef-format {
+      font-size: 14px;
+      color: var(--ef-muted);
+      background: #151b22;
+      border-color: #484f58;
+      border-radius: var(--ef-radius);
+      padding: 1px 8px;
+    }
+  }
+  & .ef-import-panel {
+    --progress-color: var(--ef-bluetext);
+    padding: 24px;
+    border: 1px solid #425a73;
+    border-radius: var(--ef-radius);
+    background: #0e1621;
+    font-variant-numeric: tabular-nums;
+    & p {
+      margin-top: 10px;
+      color: var(--ef-muted);
+    }
+    & h2 svg {
+      color: var(--progress-color);
+      font-size: 1.25em;
+    }
+    & .ef-import-head strong {
+      color: var(--progress-color);
+      font-size: 26px;
+      line-height: 1.2;
+    }
+    & progress {
+      appearance: none;
+      height: 10px;
+      margin: 14px 0 0;
+      background: var(--ef-border);
+      border-radius: 6px;
+      accent-color: var(--progress-color);
+      &::-webkit-progress-bar {
+        background: var(--ef-border);
+      }
+      &::-webkit-progress-value {
+        background: var(--progress-color);
+        border-radius: 6px;
+      }
+      &::-moz-progress-bar {
+        background: var(--progress-color);
+      }
+    }
+    & .ef-import-counts {
+      margin-top: 18px;
+      & span:last-child {
+        gap: 0.4em;
+        margin-left: auto;
+      }
+    }
+    &.is-complete {
+      --progress-color: var(--ef-green);
+      border-color: #2b6240;
+      background: #0e1916;
+    }
+    &.is-failed {
+      --progress-color: var(--ef-red);
+      border-color: #824040;
+      background: #211215;
+      & p {
+        color: var(--ef-text);
+      }
+    }
+    &.ef-import-pick {
+      & > div {
+        flex: 1 1 340px;
+      }
+      & button {
+        font-size: 14px;
+        padding-inline: 18px;
+      }
+    }
+  }
+  & .ef-import-details {
+    margin-top: 34px;
+    & h2 {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ef-border);
+    }
+    & dl {
+      font-size: inherit;
+      grid-template-columns: min(20%, 190px) minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+      margin: 20px 0 24px;
+    }
+    & dt {
+      color: inherit;
+      gap: 18px;
+    }
+    & dd {
+      text-align: left;
+      color: var(--ef-strong);
+    }
+    & p {
+      align-items: flex-start;
+      text-wrap: pretty;
+      color: var(--ef-muted);
+      font-size: 15px;
+      & svg {
+        margin-top: 0.18em;
+      }
+    }
+  }
+  @container dataset-setup (max-width: 600px) {
+    & .ef-setup-heading {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    & .ef-import-target {
+      font-size: 15px;
+      gap: 8px;
+      margin-block: 18px;
+    }
+    & h1 {
+      font-size: 24px;
+      line-height: 1.4;
+    }
+    & h2,
+    & .ef-import-target strong {
+      font-size: 17px;
+    }
+    & .ef-steps {
+      gap: 8px;
+    }
+    & .ef-stepnumber {
+      width: 24px;
+      height: 24px;
+    }
+    & .ef-stepline {
+      width: 20px;
+    }
+    & .ef-import-panel {
+      padding: 16px;
+      & p {
+        text-wrap: balance;
+      }
+      & .ef-import-head strong {
+        font-size: 20px;
+      }
+      & .ef-import-counts {
+        gap: 8px;
+        & span:last-child {
+          margin-left: 0;
+        }
+      }
+    }
+    & .ef-import-details {
+      margin-top: 24px;
+      & dl {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+        margin: 14px 0 18px;
+      }
+      & dt {
+        gap: 8px;
+        color: var(--ef-muted);
+      }
+      & dt:not(:first-child) {
+        margin-top: 10px;
+      }
+      & p {
+        font-size: 14px;
+        text-wrap: balance;
+      }
+    }
+  }
+  @container dataset-setup (max-width: 260px) {
+    & .ef-import-panel {
+      padding: 12px;
+      & .ef-import-head,
+      & h2 {
+        gap: 5px;
+      }
+      & h2 {
+        font-size: 15px;
+      }
+      & .ef-import-head strong {
+        font-size: 16px;
+      }
+    }
+  }
+  @media (max-width: 800px) {
+    padding: 22px 16px;
+    font-size: 14px;
+  }
+}
+
+#egoflow-app #dataset-basic-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 28px;
+  & label[for='dataset-name'],
+  & legend {
+    font-size: inherit;
+    color: var(--ef-strong);
+    font-weight: 600;
+  }
+  & .ef-inputbox {
+    width: calc(50% - 8px);
+    padding-left: 12px;
+    color: var(--ef-muted);
+    border-color: #484f58;
+    background: #0d1218;
+    & input {
+      height: 42px;
+      outline: none;
+    }
+    & input::placeholder {
+      color: #8994a3;
+    }
+  }
+  & .ef-charcount {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    padding-right: 12px;
+  }
+  & fieldset,
+  & legend {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  & .ef-format-options {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  & .ef-format-option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 18px 20px;
+    border: 1px solid var(--ef-border);
+    border-radius: var(--ef-radius);
+    cursor: pointer;
+    & input {
+      margin: 4px 0 0;
+      width: 16px;
+      height: 16px;
+      flex: none;
+      accent-color: var(--ef-bluetext);
+      outline: none;
+    }
+    & strong {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+    & strong + span {
+      display: block;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ef-muted);
+      text-wrap: balance;
+    }
+    &:hover {
+      border-color: #656f7b;
+      background: #121820;
+    }
+    &:has(:checked) {
+      border-color: var(--ef-bluetext);
+      background: #0e1a29;
+      & svg {
+        color: var(--ef-bluetext);
+      }
+    }
+  }
+  & .ef-inputbox:focus-within,
+  & .ef-format-option:has(:focus-visible) {
+    border-color: var(--ef-bluetext);
+    outline: 2px solid var(--ef-bluetext);
+    outline-offset: 2px;
+  }
+  & .ef-initial-branch {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 14px;
+    color: var(--ef-muted);
+    & span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ef-text);
+      border: 1px solid var(--ef-border);
+      background: var(--ef-panel);
+      border-radius: var(--ef-radius);
+      padding: 4px 12px;
+      & svg {
+        transform: rotate(180deg) scale(1.2);
+      }
+    }
+  }
+  & footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ef-border);
+    & .ef-button {
+      font-size: 14px;
+      padding: 7px 16px;
+    }
+    & .ef-quiet {
+      background: var(--ef-field);
+      border-color: #484f58;
+      &:hover {
+        background: #2b323b;
+      }
+    }
+  }
+  @container dataset-setup (max-width: 700px) {
+    gap: 22px;
+    margin-top: 22px;
+    & .ef-inputbox {
+      width: 100%;
+    }
+    & .ef-format-options {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    & .ef-format-option {
+      padding: 14px;
+      & input {
+        margin-top: 3px;
+      }
+    }
+    & footer .ef-button {
+      padding-inline: 12px;
+    }
+  }
+}
+
+@keyframes ef-import-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #egoflow-app .ef-import-panel.is-running h2 svg {
+    animation: ef-import-spin 1.2s linear infinite;
+  }
+}
+
+#egoflow-app .ef-dataset {
+  padding: 1.68em 0 1.37em;
+  border-bottom: 1px solid var(--ef-border);
+  overflow-wrap: anywhere;
+  & a {
+    text-decoration: none;
+    color: inherit;
+    &:hover {
+      color: var(--ef-bluetext);
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ef-bluetext);
+      outline-offset: 3px;
+    }
+  }
+  & svg {
+    width: 1.12em;
+    height: 1.12em;
+    flex-shrink: 0;
+  }
+  & p {
+    margin-top: 0.15em;
+  }
+  & .ef-datasethead,
+  & h2,
+  & .ef-dataset-actions,
+  & .ef-dataset-stats,
+  & .ef-dataset-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5em 1em;
+  }
+  & .ef-datasethead {
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  & h2 {
+    flex: 1;
+    min-width: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    gap: 0.25em 0.48em;
+    & a {
+      color: var(--ef-bluetext);
+    }
+    & span {
+      margin: 0;
+      color: var(--ef-muted);
+      border: 1px solid var(--ef-border);
+      border-radius: 2em;
+      padding: 0.08em 0.65em;
+      font-size: 12px;
+    }
+  }
+  & .ef-dataset-stats {
+    margin-top: 0.3em;
+    column-gap: 0;
+    & span {
+      word-spacing: 0.09em;
+    }
+    & span + span::before {
+      content: '·';
+      margin-inline: 0.59em;
+      color: var(--ef-muted);
+    }
+    & .has-gaps {
+      color: #ffbd46;
+    }
+  }
+  & .ef-dataset-meta {
+    font-size: 12px;
+    margin-top: 0.55em;
+    column-gap: 2.5em;
+    word-spacing: 0.07em;
+    color: var(--ef-muted);
+    & a:first-child svg {
+      transform: rotate(180deg) scale(1.2);
+    }
+  }
+  & .ef-dataset-meta a,
+  & .ef-dataset-actions a,
+  & .ef-dataset-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    white-space: nowrap;
+  }
+  & .ef-dataset-actions {
+    color: var(--ef-muted);
+    column-gap: 2.25em;
+  }
+  & .ef-dataset-split {
+    position: relative;
+    display: flex;
+    color: #f0f3f6;
+    & > :is(a, button) {
+      justify-content: center;
+      min-height: 2.25em;
+      padding: 0 1.47em;
+      background: var(--ef-field);
+      border: 1px solid #484f58;
+      border-radius: var(--ef-radius) 0 0 var(--ef-radius);
+      &:hover,
+      &[aria-expanded='true'] {
+        background: #2a313b;
+        color: white;
+        text-decoration: none;
+      }
+    }
+    & [data-dataset-menu] {
+      padding: 0;
+      min-width: 2.7em;
+      border-radius: 0 var(--ef-radius) var(--ef-radius) 0;
+      border-left: 0;
+      & svg {
+        width: 0.8em;
+      }
+      &:first-child {
+        border-radius: var(--ef-radius);
+        border-left: 1px solid #484f58;
+      }
+    }
+  }
+  & .ef-dataset-options {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 2;
+    width: min(12em, 65vw);
+    max-height: 42vh;
+    overflow-y: auto;
+    padding: 0.3em;
+    background: #161b22;
+    border: 1px solid var(--ef-border);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px #0006;
+    &.ef-above {
+      top: auto;
+      bottom: calc(100% + 6px);
+    }
+    & button {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0.4em 0.65em;
+      border-radius: 4px;
+      &:hover:enabled,
+      &:focus-visible {
+        background: #282f39;
+      }
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+    & [data-delete-dataset] {
+      color: #ff8881;
+    }
+    & small {
+      display: block;
+      padding: 0.4em 0.7em;
+      color: var(--ef-muted);
+    }
+  }
+}
+@media (max-width: 960px) {
+  #egoflow-app
+    :is(.ef-dataset-home, .ef-task-list, .ef-task-create, .ef-hand-samples, .ef-model-runtime)
+    .ef-content {
+    padding: 2em 1.4em;
+  }
+}
+@media (max-width: 640px) {
+  #egoflow-app
+    :is(.ef-dataset-home, .ef-task-list, .ef-task-create, .ef-hand-samples, .ef-model-runtime) {
+    & .ef-content {
+      padding: 1.4em 1em;
+    }
+    & .ef-heading {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.7em;
+      & > div {
+        display: contents;
+      }
+      & h1 {
+        font-size: 20px;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
+      & p {
+        grid-area: 2 / 1 / auto / -1;
+        font-size: 13px;
+        margin-top: 0;
+        text-wrap: balance;
+        word-spacing: normal;
+      }
+      & button {
+        font-size: 13px;
+        padding-inline: 0.6em;
+      }
+    }
+    & .ef-dataset {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+      padding-block: 1.25em;
+    }
+    & .ef-datasethead {
+      display: contents;
+    }
+    & .ef-dataset-actions {
+      order: 1;
+      column-gap: 0.5em;
+      justify-content: space-between;
+    }
+    & .ef-dataset-split {
+      margin-left: auto;
+    }
+    & .ef-dataset-split > a {
+      padding-inline: 0.8em;
+    }
+    & .ef-dataset-meta,
+    & .ef-dataset-stats {
+      margin-top: 0;
+      gap: 0.4em 0.9em;
+      & span {
+        word-spacing: normal;
+      }
+      & span::before {
+        display: none;
+      }
+    }
+  }
+}
+@media (pointer: coarse) {
+  #egoflow-app
+    :is(.ef-dataset-home, .ef-task-list)
+    :is(.ef-dataset-actions, .ef-heading)
+    :is(a, button) {
+    min-height: 44px;
+  }
+  #egoflow-app .ef-dataset-split [data-dataset-menu] {
+    min-width: 44px;
+  }
+}

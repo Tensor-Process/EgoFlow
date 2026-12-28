@@ -1,0 +1,23 @@
+{
+  "python": ".venv/bin/python",
+  "peak_memory_bytes": 10737418240,
+  "startup_timeout_seconds": 180,
+  "upstream_revision": "16969caada63cc8673f8adb25e77ac1d56cd410b",
+  "asset_hashes": {
+    "checkpoint_sha256": "f940ecb6e3b73d5bd9e562cff232550e1c072f6c063eb4f705951122b15d8a75",
+    "detector_sha256": "85d36428cc1ecf8832ca2d48f7aa04df0659cf94dde358352fb3cf651a319810"
+  },
+  "worker": {
+    "checkpoint": "weights/egohand_s060000.ckpt",
+    "detector_weights": "detector/hand_detector.onnx",
+    "soma_assets": "soma",
+    "device": "cuda:0",
+    "dtype": "float16",
+    "pose_batch_size": 8,
+    "detector_batch_size": 4,
+    "decode_batch_frames": 16,
+    "max_video_frames": 10000,
+    "max_result_bytes": 536870912,
+    "queue_capacity": 2
+  }
+}

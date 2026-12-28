@@ -1,0 +1,38 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:Dataset",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "format_type": {
+      "default": "egodex",
+      "enum": [
+        "egodex",
+        "raw_video"
+      ],
+      "title": "Format Type",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "created_at",
+    "name"
+  ],
+  "title": "Dataset",
+  "type": "object"
+}

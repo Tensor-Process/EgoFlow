@@ -1,0 +1,5 @@
+# The public repository imports a source snapshot, never the development history.
+/docs export-ignore
+/design-qa.md export-ignore
+/apps/README.md export-ignore
+/apps/web/README.md export-ignore

@@ -1,0 +1,6 @@
+{
+  "black_pixel_threshold": 0.1,
+  "black_ratio_threshold": 0.98,
+  "sharpness_threshold": null,
+  "pts_gap_us": 500000
+}

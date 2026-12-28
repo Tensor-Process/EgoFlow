@@ -1,0 +1,42 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:CalibrationBindingRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "calibration_id": {
+      "minLength": 1,
+      "title": "Calibration Id",
+      "type": "string"
+    },
+    "evidence": {
+      "minLength": 1,
+      "title": "Evidence",
+      "type": "string"
+    },
+    "supersedes_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Id"
+    },
+    "video_stream_id": {
+      "minLength": 1,
+      "title": "Video Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "video_stream_id",
+    "calibration_id",
+    "evidence"
+  ],
+  "title": "CalibrationBindingRequest",
+  "type": "object"
+}

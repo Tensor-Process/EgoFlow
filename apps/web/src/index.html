@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EgoFlow · 数据管理</title>
+    <link rel="icon" href="/egoflow-logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/gallery.css" />
+    <link rel="stylesheet" href="/sample-preview.css" />
+    <link rel="stylesheet" href="/cleaning-tasks.css" />
+    <link rel="stylesheet" href="/hand-annotation-tasks.css" />
+    <link rel="stylesheet" href="/semantic-caption-tasks.css" />
+    <link rel="stylesheet" href="/model-runtime.css" />
+    <link rel="stylesheet" href="/versioning.css" />
+    <link rel="stylesheet" href="/export.css" />
+    <link rel="stylesheet" href="/timeline.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="egoflow-app">
+      <div class="ef-window" id="workbench-shell">
+        <aside class="ef-sidebar" id="sidebar" aria-label="主导航">
+          <div class="ef-brand">
+            <img src="/egoflow-logo.svg" alt="EgoFlow" width="122" />
+            <button
+              id="sidebar-toggle"
+              type="button"
+              aria-label="收起导航栏"
+              aria-expanded="true"
+              aria-controls="sidebar-nav"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="3" width="19" height="18" rx="3" />
+                <path d="M9 3v18m7.5-12.5L13 12l3.5 3.5" />
+              </svg>
+            </button>
+          </div>
+          <div class="ef-workspace" title="本地工作空间">
+            <span class="ef-device">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4.5" width="16" height="12" rx="1.7" />
+                <path d="M4 16.5 1.8 19a.7.7 0 0 0 .6 1h19.2a.7.7 0 0 0 .6-1L20 16.5" />
+              </svg>
+            </span>
+            <span class="ef-navlabel">本地工作空间</span>
+            <span class="ef-local-dot" title="本地模式" aria-hidden="true"></span>
+          </div>
+          <div class="ef-navcaption">工作台</div>
+          <nav id="sidebar-nav" aria-label="工作台">
+            <button class="ef-nav" id="nav-datasets" type="button" title="数据管理">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3.2" />
+                <path
+                  d="M4 5v14c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V5M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"
+                />
+              </svg>
+              <span class="ef-navlabel">数据管理</span>
+            </button>
+            <button class="ef-nav" id="nav-cleaning" type="button" title="数据清洗">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m2.4 13.4 10-10a2.2 2.2 0 0 1 3.1 0l5 5a2.2 2.2 0 0 1 0 3.1L12 20H6l-3.6-3.5a2.2 2.2 0 0 1 0-3.1Z M6.5 9.5 14.5 17.5"
+                />
+                <path
+                  d="m19.6 15.3.8 2.6 2.6.8-2.6.8-.8 2.6-.8-2.6-2.6-.8 2.6-.8Z"
+                  fill="currentColor"
+                  stroke-width="1"
+                />
+              </svg>
+              <span class="ef-navlabel">数据清洗</span>
+            </button>
+            <button
+              class="ef-nav"
+              id="nav-annotation"
+              type="button"
+              title="数据标注"
+              aria-expanded="true"
+              aria-controls="annotation-subnav"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m2.8 12.4 9-9A3 3 0 0 1 14 2.5h5.5a2 2 0 0 1 2 2V10a3 3 0 0 1-.9 2.2l-9 9a2.1 2.1 0 0 1-3 0l-5.8-5.8a2.1 2.1 0 0 1 0-3Z"
+                />
+                <circle cx="16.5" cy="7.5" r="1.3" />
+              </svg>
+              <span class="ef-navlabel">数据标注</span>
+              <svg class="ef-navchevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="annotation-subnav">
+              <a class="ef-subnav" id="nav-hand" href="#/annotation/hand" title="手部标注">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    id="nav-hand-icon"
+                    d="M7.5 12.5V5.8a1.7 1.7 0 1 1 3.4 0v5.1-7.4a1.7 1.7 0 1 1 3.4 0v7.4-6a1.7 1.7 0 1 1 3.4 0v7.2-4.5a1.7 1.7 0 0 1 3.4 0V14c0 5-2.7 8-7.6 8-3.1 0-5.2-1.4-6.8-3.5l-4.2-5.8a1.9 1.9 0 0 1 2.8-2.5l2.2 2.3Z"
+                  />
+                </svg>
+                <span class="ef-navlabel">手部标注</span>
+              </a>
+              <a class="ef-subnav" id="nav-semantic" href="#/annotation/semantic" title="语义标注">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2.5c5.8 0 10 3.6 10 8.6s-4.2 8.7-10 8.7c-1.4 0-2.6-.2-3.8-.6L3 21.5l1.3-5.1A8 8 0 0 1 2 11.1c0-5 4.2-8.6 10-8.6Z M7.5 9h9m-9 4.4h5.6"
+                  />
+                </svg>
+                <span class="ef-navlabel">语义标注</span>
+              </a>
+            </div>
+            <button class="ef-nav" id="nav-models" type="button" title="模型管理">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9Z M3 6.9l9 5.1 9-5.1M12 12v10.2" />
+              </svg>
+              <span class="ef-navlabel">模型管理</span>
+            </button>
+          </nav>
+        </aside>
+        <div id="sidebar-shade" hidden aria-hidden="true"></div>
+        <div class="ef-main" id="workbench-main">
+          <div class="ef-topbar">
+            <div class="ef-crumb">
+              工作空间 <span>/</span> <span id="workspace-title">数据管理</span>
+            </div>
+            <span class="ef-local">本地</span>
+          </div>
+          <main id="datasetWorkspace" class="ef-content" aria-label="数据管理"></main>
+          <main id="cleaningTasksWorkspace" class="ef-content" aria-label="数据清洗" hidden></main>
+          <main id="handAnnotationWorkspace" class="ef-content" aria-label="手部标注" hidden></main>
+          <main
+            id="semanticCaptionWorkspace"
+            class="ef-content"
+            aria-label="语义标注"
+            hidden
+          ></main>
+          <main id="modelRuntimeWorkspace" class="ef-content" aria-label="模型管理" hidden></main>
+          <div class="ef-statusbar"><span>EgoFlow</span><span>本地数据工作台</span></div>
+        </div>
+      </div>
+      <dialog id="cleaning-task-dialog" class="ef-dialog" aria-label="清洗任务详情"></dialog>
+      <dialog id="semantic-caption-dialog" class="ef-dialog" aria-label="语义标注任务详情"></dialog>
+      <dialog id="hand-task-dialog" class="ef-dialog" aria-label="手部标注任务详情"></dialog>
+      <dialog id="model-runtime-dialog" class="ef-dialog" aria-label="模型实例详情"></dialog>
+      <dialog id="gallery-dialog" class="ef-dialog" aria-label="数据管理提示"></dialog>
+    </div>
+  </body>
+</html>

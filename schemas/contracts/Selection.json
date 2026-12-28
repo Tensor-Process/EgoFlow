@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "TimeRange": {
+      "additionalProperties": false,
+      "description": "Recording 上的相对微秒区间 [start_us, end_us)。",
+      "properties": {
+        "end_us": {
+          "exclusiveMinimum": 0,
+          "title": "End Us",
+          "type": "integer"
+        },
+        "start_us": {
+          "minimum": 0,
+          "title": "Start Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_us",
+        "end_us"
+      ],
+      "title": "TimeRange",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:Selection",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "固定来源版本和单条流。interval=None 用于有界全流/异常时间轴检查。",
+  "properties": {
+    "allow_derived_time": {
+      "default": false,
+      "title": "Allow Derived Time",
+      "type": "boolean"
+    },
+    "fields": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "interval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TimeRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "max_bytes": {
+      "default": 16777216,
+      "maximum": 268435456,
+      "minimum": 1,
+      "title": "Max Bytes",
+      "type": "integer"
+    },
+    "max_samples": {
+      "default": 64,
+      "maximum": 4096,
+      "minimum": 1,
+      "title": "Max Samples",
+      "type": "integer"
+    },
+    "recording_id": {
+      "format": "uuid",
+      "title": "Recording Id",
+      "type": "string"
+    },
+    "source_revision_id": {
+      "format": "uuid",
+      "title": "Source Revision Id",
+      "type": "string"
+    },
+    "stream_id": {
+      "format": "uuid",
+      "title": "Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_revision_id",
+    "recording_id",
+    "stream_id"
+  ],
+  "title": "Selection",
+  "type": "object"
+}

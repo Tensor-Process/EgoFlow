@@ -1,0 +1,93 @@
+{
+  "files": [
+    {
+      "path": "weights/egohand_s060000.ckpt",
+      "size": 10657169753,
+      "url": "https://huggingface.co/nvidia/EgoHand-v1/resolve/a153616c5192e6a8b09dbd302f682093080c5b83/egohand_s060000.ckpt",
+      "sha256": "f940ecb6e3b73d5bd9e562cff232550e1c072f6c063eb4f705951122b15d8a75"
+    },
+    {
+      "path": "weights/README.md",
+      "size": 8623,
+      "url": "https://huggingface.co/nvidia/EgoHand-v1/resolve/a153616c5192e6a8b09dbd302f682093080c5b83/README.md",
+      "git_blob": "38ef3da42368a4df7256b001aee2205ae8ac7aa0"
+    },
+    {
+      "path": "detector/hand_detector.onnx",
+      "size": 80371970,
+      "url": "https://huggingface.co/nvidia/RT-DETR-Hand-Detector-v1/resolve/55572ddc93a5916c3e486811dc6e62bb2b7bdb9d/hand_detector.onnx",
+      "sha256": "85d36428cc1ecf8832ca2d48f7aa04df0659cf94dde358352fb3cf651a319810"
+    },
+    {
+      "path": "detector/README.md",
+      "size": 7933,
+      "url": "https://huggingface.co/nvidia/RT-DETR-Hand-Detector-v1/resolve/55572ddc93a5916c3e486811dc6e62bb2b7bdb9d/README.md",
+      "git_blob": "5aaf807dfcfd894bc6969cc25cdb18a8dc4f9610"
+    },
+    {
+      "path": "soma/SOMAHand.npz",
+      "size": 993833,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMAHand.npz",
+      "sha256": "233e9225c1da05c6a3dd98107b9f027f2366e3b972bbe67e0d164e5d28619fff"
+    },
+    {
+      "path": "soma/SOMA_neutral.npz",
+      "size": 26608121,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz",
+      "sha256": "5829af4a5333abdba5ad449360b868faacee99d395971e62f35c0e7169432b63"
+    },
+    {
+      "path": "soma/SOMA_template_rig.usda",
+      "size": 28306038,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_template_rig.usda",
+      "sha256": "a952cb7bdf4ccd801e355d53122d395b985b69d0d9181439edad5081bb171856"
+    },
+    {
+      "path": "soma/SOMA_procedural_transforms.json",
+      "size": 20045,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_procedural_transforms.json",
+      "git_blob": "ab4d75f7e22d51c333cf1d108b50e46239f208f2"
+    },
+    {
+      "path": "soma/MHR/mhr_model_lod1.pt",
+      "size": 696110248,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt",
+      "sha256": "352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc"
+    },
+    {
+      "path": "soma/MHR/base_body_lod1.obj",
+      "size": 2277452,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/base_body_lod1.obj",
+      "git_blob": "7c0cc19ef4497f5cdba12c80ac1fd41902dbad04"
+    },
+    {
+      "path": "soma/MHR/SOMA_wrap_lod1.obj",
+      "size": 1816801,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/SOMA_wrap_lod1.obj",
+      "git_blob": "1a6d0ddabfec15b7a525b3e87dc8a21b7d7896d8"
+    },
+    {
+      "path": "soma/LICENSE",
+      "size": 11387,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/LICENSE",
+      "git_blob": "e048a61796b130714fac0dffe9a3c2a1faf9521d"
+    },
+    {
+      "path": "soma/README.md",
+      "size": 11019,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/README.md",
+      "git_blob": "b035e8db06baa178416944cfbc34ec733fa07c0b"
+    },
+    {
+      "path": "soma/SOMA-X-HF-MANIFEST.json",
+      "size": 6472,
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA-X-HF-MANIFEST.json",
+      "git_blob": "4466aea3a826700025f05858ff7dd0a3572b4421"
+    }
+  ],
+  "source": {
+    "repository": "https://github.com/NVIDIA/IsaacCapture.git",
+    "revision": "16969caada63cc8673f8adb25e77ac1d56cd410b",
+    "dinov3_revision": "5aa7e93ab42ae3526291f6b4e3fcd22637e03326"
+  }
+}

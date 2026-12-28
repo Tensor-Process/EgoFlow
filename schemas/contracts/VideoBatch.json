@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "FrameRef": {
+      "additionalProperties": false,
+      "description": "帧定位和原生时间证据；异常/未知时间不填成 0，不包含解码像素。",
+      "properties": {
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "native_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Native Pts"
+        },
+        "recording_time_us": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recording Time Us"
+        }
+      },
+      "required": [
+        "frame_index"
+      ],
+      "title": "FrameRef",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "description": "固定来源版本和单条流。interval=None 用于有界全流/异常时间轴检查。",
+      "properties": {
+        "allow_derived_time": {
+          "default": false,
+          "title": "Allow Derived Time",
+          "type": "boolean"
+        },
+        "fields": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_bytes": {
+          "default": 16777216,
+          "maximum": 268435456,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "max_samples": {
+          "default": 64,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Max Samples",
+          "type": "integer"
+        },
+        "recording_id": {
+          "format": "uuid",
+          "title": "Recording Id",
+          "type": "string"
+        },
+        "source_revision_id": {
+          "format": "uuid",
+          "title": "Source Revision Id",
+          "type": "string"
+        },
+        "stream_id": {
+          "format": "uuid",
+          "title": "Stream Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_revision_id",
+        "recording_id",
+        "stream_id"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "TimeBase": {
+      "additionalProperties": false,
+      "description": "每个原生 tick 对应 numerator/denominator 秒，避免浮点帧率误差。",
+      "properties": {
+        "denominator": {
+          "exclusiveMinimum": 0,
+          "title": "Denominator",
+          "type": "integer"
+        },
+        "numerator": {
+          "exclusiveMinimum": 0,
+          "title": "Numerator",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "title": "TimeBase",
+      "type": "object"
+    },
+    "TimeRange": {
+      "additionalProperties": false,
+      "description": "Recording 上的相对微秒区间 [start_us, end_us)。",
+      "properties": {
+        "end_us": {
+          "exclusiveMinimum": 0,
+          "title": "End Us",
+          "type": "integer"
+        },
+        "start_us": {
+          "minimum": 0,
+          "title": "Start Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_us",
+        "end_us"
+      ],
+      "title": "TimeRange",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:VideoBatch",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/FrameRef"
+      },
+      "title": "Frames",
+      "type": "array"
+    },
+    "kind": {
+      "const": "video_refs",
+      "default": "video_refs",
+      "title": "Kind",
+      "type": "string"
+    },
+    "selection": {
+      "$ref": "#/$defs/Selection"
+    },
+    "time_base": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TimeBase"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "selection",
+    "frames"
+  ],
+  "title": "VideoBatch",
+  "type": "object"
+}

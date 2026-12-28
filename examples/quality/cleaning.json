@@ -1,0 +1,10 @@
+{
+  "quality": {
+    "black_pixel_threshold": 0.1,
+    "black_ratio_threshold": 0.98,
+    "sharpness_threshold": 2.0,
+    "pts_gap_us": 500000
+  },
+  "min_bad_interval_us": 500000,
+  "max_attempts": 2
+}

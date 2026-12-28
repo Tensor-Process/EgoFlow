@@ -1,0 +1,325 @@
+{
+  "$defs": {
+    "TaskHistory": {
+      "additionalProperties": false,
+      "description": "Task input and outcome, independent of the current branch head.",
+      "properties": {
+        "branch_id": {
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "branch_name": {
+          "title": "Branch Name",
+          "type": "string"
+        },
+        "dataset_name": {
+          "title": "Dataset Name",
+          "type": "string"
+        },
+        "input_id": {
+          "title": "Input Id",
+          "type": "string"
+        },
+        "input_no": {
+          "title": "Input No",
+          "type": "integer"
+        },
+        "result_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Result Id"
+        },
+        "result_no": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Result No"
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "committed",
+            "unchanged",
+            "detached"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_name",
+        "branch_id",
+        "branch_name",
+        "input_id",
+        "input_no",
+        "result_id",
+        "result_no",
+        "state"
+      ],
+      "title": "TaskHistory",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:CleaningTaskView",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_count": {
+      "minimum": 0,
+      "title": "Accepted Count",
+      "type": "integer"
+    },
+    "available_actions": {
+      "items": {
+        "enum": [
+          "details",
+          "pause",
+          "resume",
+          "terminate"
+        ],
+        "type": "string"
+      },
+      "title": "Available Actions",
+      "type": "array"
+    },
+    "batch_id": {
+      "format": "uuid",
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "error_count": {
+      "minimum": 0,
+      "title": "Error Count",
+      "type": "integer"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Finished At"
+    },
+    "history": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TaskHistory"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "input_label_snapshot": {
+      "minLength": 1,
+      "title": "Input Label Snapshot",
+      "type": "string"
+    },
+    "input_version_id": {
+      "format": "uuid",
+      "title": "Input Version Id",
+      "type": "string"
+    },
+    "input_version_no": {
+      "exclusiveMinimum": 0,
+      "title": "Input Version No",
+      "type": "integer"
+    },
+    "last_error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Last Error Code"
+    },
+    "last_paused_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Last Paused At"
+    },
+    "output_label_snapshot": {
+      "minLength": 1,
+      "title": "Output Label Snapshot",
+      "type": "string"
+    },
+    "output_version_id": {
+      "format": "uuid",
+      "title": "Output Version Id",
+      "type": "string"
+    },
+    "output_version_no": {
+      "exclusiveMinimum": 0,
+      "title": "Output Version No",
+      "type": "integer"
+    },
+    "pause_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pause Reason"
+    },
+    "pending_count": {
+      "minimum": 0,
+      "title": "Pending Count",
+      "type": "integer"
+    },
+    "phase": {
+      "title": "Phase",
+      "type": "string"
+    },
+    "progress_completed_count": {
+      "minimum": 0,
+      "title": "Progress Completed Count",
+      "type": "integer"
+    },
+    "rejected_count": {
+      "minimum": 0,
+      "title": "Rejected Count",
+      "type": "integer"
+    },
+    "requested_action": {
+      "anyOf": [
+        {
+          "enum": [
+            "pause",
+            "terminate"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Requested Action"
+    },
+    "running_count": {
+      "minimum": 0,
+      "title": "Running Count",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "cleaning-task/1",
+      "default": "cleaning-task/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Started At"
+    },
+    "status": {
+      "enum": [
+        "running",
+        "paused",
+        "completed",
+        "terminated"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "submitted_count": {
+      "exclusiveMinimum": 0,
+      "title": "Submitted Count",
+      "type": "integer"
+    },
+    "task_no": {
+      "exclusiveMinimum": 0,
+      "title": "Task No",
+      "type": "integer"
+    },
+    "termination_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Termination Reason"
+    }
+  },
+  "required": [
+    "submitted_count",
+    "accepted_count",
+    "rejected_count",
+    "error_count",
+    "pending_count",
+    "running_count",
+    "progress_completed_count",
+    "id",
+    "task_no",
+    "batch_id",
+    "input_version_id",
+    "output_version_id",
+    "dataset_id",
+    "input_version_no",
+    "output_version_no",
+    "input_label_snapshot",
+    "output_label_snapshot",
+    "status",
+    "phase",
+    "requested_action",
+    "created_at",
+    "started_at",
+    "finished_at",
+    "last_paused_at",
+    "pause_reason",
+    "termination_reason",
+    "last_error_code",
+    "available_actions"
+  ],
+  "title": "CleaningTaskView",
+  "type": "object"
+}

@@ -1,0 +1,93 @@
+import type { EpisodeStats } from '../../shared/episode-stats.js';
+import type { TaskStatus, TaskSnapshot } from '../../shared/tasks.js';
+
+export type SampleFilter = 'all' | 'hand' | 'none';
+export type DatasetRow = {
+  episode_stats?: EpisodeStats | null;
+  main_snapshot_no?: number;
+  main_message?: string;
+  snapshot_count?: number;
+  branch_count?: number;
+  release_count?: number;
+  id: string;
+  name: string;
+  version_no: number;
+  format_type: string;
+  import_status: string | null;
+  can_delete: boolean;
+  delete_disabled_reason: string | null;
+  created_at: string;
+};
+export type Version = {
+  id: string;
+  dataset_id: string;
+  name: string;
+  version_no: number;
+  format_type: string;
+  import_status: string | null;
+  origin_kind: string;
+  publication_state: string;
+  semantic_task_id?: string | null;
+  stage: string;
+  total_count: number;
+  completed_count: number;
+  directory_uri: string | null;
+  error_code: string | null;
+  error_detail: string | null;
+};
+type Thumbnail = {
+  id: string;
+  status: TaskStatus;
+  filename: string;
+  url: string | null;
+  draw_state: string;
+  error_code: string | null;
+};
+export type EgoDexSummary = {
+  task: string | null;
+  description: string | null;
+  description_key: string | null;
+  objects: string[];
+  verbs: string[];
+  environment: string | null;
+  frame_count: number;
+  duration_us: number | null;
+  hand_joint_count: number;
+  confidence_count: number;
+  mean_hand_confidence: number | null;
+  tracked_frames: number;
+  image_width: number;
+  image_height: number;
+  intrinsic: number[][];
+};
+export type Sample = {
+  egodex: EgoDexSummary | null;
+  snapshot_semantic?: {
+    source: 'egodex' | 'manual' | 'clip' | 'none';
+    description: string | null;
+  } | null;
+  hand_source: 'egodex' | 'egohand' | null;
+  egodex_preview_snapshot_id?: string | null;
+  sample_id: string;
+  sample_name: string;
+  video_stream_id: string;
+  source_video_asset_id: string;
+  has_hand_annotation: boolean;
+  hand_job_status: string | null;
+  task_sample_status: string | null;
+  annotation_note: string | null;
+  original: Thumbnail | null;
+  hand: Thumbnail | null;
+  display_kind: string | null;
+  display_url: string | null;
+  fallback_reason: string | null;
+};
+export type SamplePage = {
+  task_snapshot?: TaskSnapshot | null;
+  dataset_id: string;
+  dataset_version: number;
+  filter: string;
+  counts: { all: number; hand: number; none: number };
+  items: Sample[];
+  next_cursor: string | null;
+};

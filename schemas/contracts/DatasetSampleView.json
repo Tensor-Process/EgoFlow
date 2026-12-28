@@ -1,0 +1,490 @@
+{
+  "$defs": {
+    "EgoDexSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_count": {
+          "minimum": 0,
+          "title": "Confidence Count",
+          "type": "integer"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "description_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description Key"
+        },
+        "duration_us": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Us"
+        },
+        "environment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Environment"
+        },
+        "frame_count": {
+          "exclusiveMinimum": 0,
+          "title": "Frame Count",
+          "type": "integer"
+        },
+        "hand_joint_count": {
+          "minimum": 0,
+          "title": "Hand Joint Count",
+          "type": "integer"
+        },
+        "image_height": {
+          "exclusiveMinimum": 0,
+          "title": "Image Height",
+          "type": "integer"
+        },
+        "image_width": {
+          "exclusiveMinimum": 0,
+          "title": "Image Width",
+          "type": "integer"
+        },
+        "intrinsic": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Intrinsic",
+          "type": "array"
+        },
+        "mean_hand_confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Hand Confidence"
+        },
+        "objects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "projection": {
+          "const": "PINHOLE",
+          "default": "PINHOLE",
+          "title": "Projection",
+          "type": "string"
+        },
+        "task": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Task"
+        },
+        "tracked_frames": {
+          "minimum": 0,
+          "title": "Tracked Frames",
+          "type": "integer"
+        },
+        "verbs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verbs",
+          "type": "array"
+        },
+        "verification_state": {
+          "const": "estimated",
+          "default": "estimated",
+          "title": "Verification State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task",
+        "description",
+        "description_key",
+        "objects",
+        "verbs",
+        "environment",
+        "frame_count",
+        "duration_us",
+        "hand_joint_count",
+        "confidence_count",
+        "mean_hand_confidence",
+        "tracked_frames",
+        "image_width",
+        "image_height",
+        "intrinsic"
+      ],
+      "title": "EgoDexSummary",
+      "type": "object"
+    },
+    "SnapshotSemantic": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "source": {
+          "enum": [
+            "egodex",
+            "clip",
+            "manual",
+            "none"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "description"
+      ],
+      "title": "SnapshotSemantic",
+      "type": "object"
+    },
+    "ThumbnailView": {
+      "additionalProperties": false,
+      "properties": {
+        "draw_state": {
+          "title": "Draw State",
+          "type": "string"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Code"
+        },
+        "filename": {
+          "minLength": 1,
+          "title": "Filename",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "ready",
+            "failed",
+            "missing"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "filename",
+        "url",
+        "draw_state"
+      ],
+      "title": "ThumbnailView",
+      "type": "object"
+    }
+  },
+  "$id": "urn:egoflow:contracts:0.1:DatasetSampleView",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "active_hand_normalization_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Active Hand Normalization Id"
+    },
+    "annotation_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Annotation Note"
+    },
+    "display_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "original",
+            "hand"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Display Kind"
+    },
+    "display_url": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Display Url"
+    },
+    "egodex": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EgoDexSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "egodex_preview_snapshot_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Egodex Preview Snapshot Id"
+    },
+    "fallback_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback Reason"
+    },
+    "hand": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ThumbnailView"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hand_job_status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Hand Job Status"
+    },
+    "hand_source": {
+      "anyOf": [
+        {
+          "enum": [
+            "egodex",
+            "egohand"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hand Source"
+    },
+    "has_hand_annotation": {
+      "title": "Has Hand Annotation",
+      "type": "boolean"
+    },
+    "original": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ThumbnailView"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recording_id": {
+      "format": "uuid",
+      "title": "Recording Id",
+      "type": "string"
+    },
+    "sample_id": {
+      "format": "uuid",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "sample_name": {
+      "minLength": 1,
+      "title": "Sample Name",
+      "type": "string"
+    },
+    "snapshot_semantic": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SnapshotSemantic"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source_revision_id": {
+      "format": "uuid",
+      "title": "Source Revision Id",
+      "type": "string"
+    },
+    "source_video_asset_id": {
+      "format": "uuid",
+      "title": "Source Video Asset Id",
+      "type": "string"
+    },
+    "task_sample_status": {
+      "anyOf": [
+        {
+          "enum": [
+            "pending",
+            "running",
+            "succeeded",
+            "error",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Sample Status"
+    },
+    "video_stream_id": {
+      "format": "uuid",
+      "title": "Video Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sample_id",
+    "sample_name",
+    "source_revision_id",
+    "recording_id",
+    "video_stream_id",
+    "source_video_asset_id",
+    "has_hand_annotation",
+    "hand_job_status",
+    "active_hand_normalization_id",
+    "original",
+    "hand",
+    "display_kind",
+    "display_url"
+  ],
+  "title": "DatasetSampleView",
+  "type": "object"
+}

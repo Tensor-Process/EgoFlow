@@ -1,0 +1,5 @@
+{
+  "repository": "https://github.com/cactusqq/EgoCaptioner",
+  "revision": "0c6bce1f069c8ab0fcdbbcc2cae5264d2cd61aaf",
+  "adaptation": "EgoFlow maintains its own English and Simplified Chinese manipulation prompts in ../prompts/manifest.json. Engine and bounded PTS-aware preprocessing implemented by EgoFlow."
+}

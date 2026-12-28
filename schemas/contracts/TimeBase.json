@@ -1,0 +1,24 @@
+{
+  "$id": "urn:egoflow:contracts:0.1:TimeBase",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "每个原生 tick 对应 numerator/denominator 秒，避免浮点帧率误差。",
+  "properties": {
+    "denominator": {
+      "exclusiveMinimum": 0,
+      "title": "Denominator",
+      "type": "integer"
+    },
+    "numerator": {
+      "exclusiveMinimum": 0,
+      "title": "Numerator",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "numerator",
+    "denominator"
+  ],
+  "title": "TimeBase",
+  "type": "object"
+}
