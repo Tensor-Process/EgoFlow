@@ -1,6 +1,7 @@
 <div align="center">
   <h1><img src="apps/web/src/assets/egoflow-logo-blue.svg" width="320" alt="EgoFlow"></h1>
-  <p><strong>An open-source data preparation workbench for Embodied AI.</strong></p>
+  <p><strong>The Open-Source Data Workbench for Embodied AI.</strong></p>
+  <p>Manage, annotate, clean, and review your datasets — from raw recordings to versioned training data.</p>
   <p>
     <a href="#quick-start"><img src="assets/readme/icons/ubuntu.svg" height="26" alt="Ubuntu 22.04"></a>
     <a href=".python-version"><img src="assets/readme/icons/python.svg" height="26" alt="Python 3.12"></a>

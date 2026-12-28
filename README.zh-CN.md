@@ -1,6 +1,7 @@
 <div align="center">
   <h1><img src="apps/web/src/assets/egoflow-logo-blue.svg" width="320" alt="EgoFlow"></h1>
-  <p><strong>面向具身智能的开源数据处理工作台。</strong></p>
+  <p><strong>面向具身智能的开源数据工作台。</strong></p>
+  <p>从原始视频到版本化训练数据集，在一处完成数据管理、标注、清洗与审核。</p>
   <p>
     <a href="#快速开始"><img src="assets/readme/icons/ubuntu.svg" height="26" alt="Ubuntu 22.04"></a>
     <a href=".python-version"><img src="assets/readme/icons/python.svg" height="26" alt="Python 3.12"></a>
