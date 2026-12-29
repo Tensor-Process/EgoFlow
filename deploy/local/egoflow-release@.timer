@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for an EgoFlow release in %f
+
+[Timer]
+OnActiveSec=15s
+OnUnitInactiveSec=2min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

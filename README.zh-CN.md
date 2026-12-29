@@ -3,23 +3,24 @@
   <p><strong>面向具身智能的开源数据工作台。</strong></p>
   <p>从原始视频到版本化训练数据集，在一处完成数据管理、标注、清洗与审核。</p>
   <p>
-    <a href="#快速开始"><img src="assets/readme/icons/ubuntu.svg" height="26" alt="Ubuntu 22.04"></a>
+    <a href="#41-docker-compose"><img src="assets/readme/icons/docker.svg" height="26" alt="Docker Compose 启动"></a>
+    <a href="#42-本机安装与启动"><img src="assets/readme/icons/ubuntu.svg" height="26" alt="Ubuntu 22.04"></a>
     <a href=".python-version"><img src="assets/readme/icons/python.svg" height="26" alt="Python 3.12"></a>
-    <a href="#快速开始"><img src="assets/readme/icons/local.svg" height="26" alt="本地优先"></a>
-    <a href="#快速开始"><img src="assets/readme/icons/interface.svg" height="26" alt="Web 界面和 Python 命令行"></a>
+    <a href="#4-快速开始"><img src="assets/readme/icons/local.svg" height="26" alt="本地优先"></a>
+    <a href="#4-快速开始"><img src="assets/readme/icons/interface.svg" height="26" alt="Web 界面和 Python 命令行"></a>
     <a href="LICENSE"><img src="assets/readme/icons/license.svg" height="26" alt="Apache 2.0"></a>
   </p>
   <p>
     <a href="README.md">English</a> · 简体中文 ·
-    <a href="#产品演示">产品演示</a> · <a href="#核心功能">核心功能</a> ·
-    <a href="#快速开始">快速开始</a> · <a href="#格式支持">格式支持</a> ·
-    <a href="#模型支持">模型支持</a> · <a href="#文档导航">文档导航</a>
+    <a href="#1-产品演示">产品演示</a> · <a href="#3-核心功能">核心功能</a> ·
+    <a href="#4-快速开始">快速开始</a> · <a href="#5-格式支持">格式支持</a> ·
+    <a href="#6-模型支持">模型支持</a> · <a href="#7-文档导航">文档导航</a>
   </p>
 </div>
 
 EgoFlow 帮助机器人研究者和数据集开发者把采集的视频整理成可追溯的训练数据集。你可以检查视频质量、查看三维手部轨迹、修订任务指令和动作边界，再选定版本导出。数据处理在本地完成，原始视频和 HDF5 文件始终只读。
 
-## 产品演示
+## 1. 产品演示
 
 ![EgoFlow 导入遥控器拆电池视频，跟踪双手，复核动作标注并导出 8 条动作记录。](assets/readme/demo-preview.webp)
 
@@ -33,7 +34,7 @@ EgoFlow 帮助机器人研究者和数据集开发者把采集的视频整理成
 
 *工作台使用简体中文界面，画面内已配中英双语字幕。视频剪短了模型加载和推理的等待时间。*
 
-## 为什么使用 EgoFlow？
+## 2. 为什么使用 EgoFlow？
 
 <table>
   <tr>
@@ -58,7 +59,7 @@ EgoFlow 帮助机器人研究者和数据集开发者把采集的视频整理成
   </tr>
 </table>
 
-## 核心功能
+## 3. 核心功能
 
 点击截图可查看原图。
 
@@ -93,17 +94,63 @@ EgoFlow 帮助机器人研究者和数据集开发者把采集的视频整理成
   </tr>
 </table>
 
-## 快速开始
+## 4. 快速开始
 
-**目前仅支持 Ubuntu 22.04。** 其他 Ubuntu 版本及操作系统尚未测试。
+在 Ubuntu 22.04 上进入仓库根目录，任选一种方式启动。[手动标注示例](#43-用示例数据练习手动标注)无需 GPU。
 
-**环境依赖**　uv ≥ 0.11.13 · make · Bash · flock · Node.js / npm
+### 4.1 Docker Compose
 
-**AI 自动标注**　运行演示中的 EgoHand 或 EgoCaptioner 需要**支持 CUDA 的 NVIDIA GPU**。基础安装不会自动下载模型权重，请按[模型部署说明](#模型支持)下载权重并配置推理环境。
+**依赖**　Docker · Compose v2.30+
 
-### 安装与启动
+```bash
+mkdir -p models
+docker compose up --build --wait
+```
 
-在仓库根目录执行以下命令。uv 会自动安装 [Python 3.12](.python-version)。升级已有环境前，请先停服并备份 `.egoflow/`。
+[打开工作台](http://127.0.0.1:8765) · 停止服务 `docker compose down`
+
+<details>
+<summary>从 Docker Hub 拉取基础镜像时遇到 403 或超时</summary>
+
+如果构建在拉取 Node.js 或 Debian 基础镜像时报 `403 Forbidden` 或超时，可以改用 Amazon ECR Public。
+
+在仓库根目录的 `.env` 中添加或更新下面这行。如果还没有 `.env`，可以复制 [`.env.example`](.env.example) 为 `.env`，再取消该行的注释。
+
+```dotenv
+EGOFLOW_DOCKER_LIBRARY=public.ecr.aws/docker/library
+```
+
+保存后重新运行 `docker compose up --build --wait`。此设置只影响本项目的 Node.js 和 Debian 基础镜像。
+
+</details>
+
+**默认挂载**　[目录与端口配置模板](.env.example)
+
+```yaml
+volumes:
+  - ..:/workspace/data:ro      # 项目上级目录，含同级项目
+  - ./models:/models:ro        # 模型权重
+  - /proc:/host/proc:ro        # 宿主机进程信息
+  - state:/workspace/.egoflow  # 数据卷
+```
+
+**GPU 自动标注（可选）**
+
+按需下载下表中的模型权重，然后选择一种方式启动。
+
+- 已安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) 时，在 `.env` 中设置 `COMPOSE_FILE=compose.yaml:compose.nvidia.yaml`，执行上方启动命令。
+- 在未安装 Toolkit 的 Ubuntu x86_64 单卡主机上，创建模型目录后运行 [`./compose-direct.sh`](compose-direct.sh)。若 Docker 需要 sudo，运行 `./compose-direct.sh --sudo`。
+
+直连脚本每次启动都会检测宿主机驱动版本，核对驱动库并执行 `docker compose up --build --wait`。无需在 `.env` 中填写 `COMPOSE_FILE` 或 `EGOFLOW_DRIVER_VERSION`。脚本保留其他配置，不修改 `.env`。
+
+| 模型 | CUDA | 权重下载 |
+| --- | --- | --- |
+| EgoHand · 手部标注 | 13.2 | `python3 deploy/egohand/download_models.py` |
+| EgoCaptioner · 语义标注 | 12.8 | `python3 deploy/egocaptioner/download_models.py` |
+
+### 4.2 本机安装与启动
+
+**依赖**　uv ≥ 0.11.13 · make · Bash · flock · Node.js / npm
 
 ```bash
 make sync EXTRAS='video trajectory web'
@@ -111,18 +158,20 @@ make db-upgrade
 ./start.sh
 ```
 
-打开 [http://127.0.0.1:8765](http://127.0.0.1:8765) 访问工作台。执行 `./stop.sh` 停止服务。
+[打开工作台](http://127.0.0.1:8765) · 停止服务 `./stop.sh` · [配置 GPU 自动标注](#61-使用-nvidia-gpu-启用-ai-标注)
 
-### 用示例数据练习手动标注
+升级前请先停服并备份 `.egoflow/`。
 
-> 💡 [9 秒托盘搬运示例](examples/demo/transfer/)已包含合成手部轨迹。以下步骤可在 CPU 上完成，动作由你手动标注，全程不运行模型推理。
+### 4.3 用示例数据练习手动标注
 
-1. **导入**　创建 EgoDex 数据集，选择 [`examples/demo/transfer/`](examples/demo/transfer/)。
+> 💡 [9 秒托盘搬运示例](examples/demo/transfer/)已包含合成手部轨迹。以下步骤由你手动标注动作，无需下载模型权重。
+
+1. **导入**　创建 EgoDex 数据集，选择 [`examples/demo/transfer/`](examples/demo/transfer/)（Docker 默认路径为 `/workspace/data/EgoFlow/examples/demo/transfer`）。
 2. **清洗**　在「数据清洗」中新建任务，选择导入快照和主分支。
 3. **手动标注**　在「浏览样本」的时间轴上依次标注「抬起盒子」（0–3 秒）、「移到托盘 B 上方」（3–6 秒）和「放下盒子」（6–9 秒），然后保存。
 4. **导出**　在「版本历史」中发布最新快照，选择「训练导出 → EgoFlow Native → 单个动作」。确认预览有 3 条记录后，点击「生成训练包」。
 
-## 格式支持
+## 5. 格式支持
 
 | 格式 | 导入 | 导出 | 要求与产物 |
 | --- | :---: | :---: | --- |
@@ -133,9 +182,9 @@ make db-upgrade
 
 [unsupported]: assets/readme/icons/unsupported.svg "不支持"
 
-只需导出 LeRobot 时，先停止服务，执行 `make sync EXTRAS='video trajectory analytics web'` 后重启。若同时使用本地模型，请在依赖列表中保留 `models`。
+本机安装需要导出 LeRobot 时，先停止服务，执行 `make sync EXTRAS='video trajectory analytics web'` 后重启。若同时使用本地模型，请在依赖列表中保留 `models`。
 
-## 模型支持
+## 6. 模型支持
 
 两个 Worker 分别使用独立的 Python 环境，运行在配有 NVIDIA CUDA 的 Ubuntu 22.04 主机上。下表为 **RTX 4090 D** 上分别运行两个模型时的实测峰值。更改配置或输入尺寸会影响显存占用。
 
@@ -146,9 +195,9 @@ make db-upgrade
 
 上述配置的显存预算分别为 10 GiB 和 21 GiB，模型管理器还会为每个 Worker 预留 512 MiB。增大批量前请在自己的设备上重新测量。[快速开始示例](examples/demo/transfer/)使用合成轨迹和人工动作标注，关节旋转以单位矩阵占位，不能用来衡量推理性能。
 
-### 使用 NVIDIA GPU 启用 AI 标注
+### 6.1 使用 NVIDIA GPU 启用 AI 标注
 
-先停止工作台，再安装模型运行依赖。按需选择一个或两个 Worker。
+使用 Docker 时，按[快速启动](#41-docker-compose)准备模型文件即可。以下步骤适用于本机安装。先停止工作台，再按需安装 Worker。
 
 ```bash
 ./stop.sh
@@ -160,16 +209,16 @@ make sync EXTRAS='video trajectory analytics web models'
 
 运行 `./start.sh` 重启工作台，在「数据标注」中创建任务。发布版本前请先复核模型预测。关闭浏览器后任务继续运行。重启服务后，可在任务列表中继续已暂停的任务。
 
-## 文档导航
+## 7. 文档导航
 
 | 快速入门 | 数据处理 | 开发与扩展 |
 | --- | --- | --- |
-| [安装与启动](#快速开始) | [清洗阈值](examples/quality/cleaning.json) | [应用服务](egoflow/application/) |
-| [示例文件](examples/demo/transfer/) | [手动标注](#用示例数据练习手动标注) | [数据接入](egoflow/connectors/) |
-| [模型部署](#模型支持) | [导出格式与要求](#格式支持) | [处理算子](egoflow/operators/) |
+| [Docker Compose](#41-docker-compose) · [本机安装](#42-本机安装与启动) | [清洗阈值](examples/quality/cleaning.json) | [应用服务](egoflow/application/) |
+| [示例文件](examples/demo/transfer/) | [手动标注](#43-用示例数据练习手动标注) | [数据接入](egoflow/connectors/) |
+| [模型部署](#6-模型支持) | [导出格式与要求](#5-格式支持) | [处理算子](egoflow/operators/) |
 | [本机 API 参考](http://127.0.0.1:8765/docs) | [EgoCaptioner 提示词](workers/egocaptioner/README.md) | [导出适配器](egoflow/infrastructure/exports/) |
 
-本机 API 参考随工作台一起启动。启动异常时，请查看 `.egoflow/logs/workbench.log` 并执行 `make db-status`。若浏览器无法解码视频，请安装支持 `libx264` 的 FFmpeg。
+本机 API 参考随工作台一起启动。Docker 启动异常时，执行 `docker compose logs` 查看日志。本机安装请查看 `.egoflow/logs/workbench.log` 并执行 `make db-status`。若浏览器无法解码视频，请安装支持 `libx264` 的 FFmpeg。
 
 <details>
 <summary>使用 Python 命令行批量清洗目录</summary>
@@ -188,7 +237,7 @@ make sync EXTRAS='video trajectory analytics web models'
 
 </details>
 
-## 参与贡献
+## 8. 参与贡献
 
 提交 Issue 时，请说明输入格式、复现步骤、预期结果和实际表现。涉及私人录制素材时，建议使用合成样本复现。提交 Pull Request 时，请说明受影响的工作流并附上回归测试。新增格式适配器时，请提供小型输入样本和导出字段的读回测试。
 
@@ -197,7 +246,7 @@ make check
 npm --prefix apps/web run check
 ```
 
-## 学术引用
+## 9. 学术引用
 
 如果在研究中使用 EgoFlow，请引用实际运行的软件版本，并在实验记录中注明发布版本或提交编号。
 
@@ -210,10 +259,10 @@ npm --prefix apps/web run check
 }
 ```
 
-## 致谢
+## 10. 致谢
 
 感谢 [Apple EgoDex](https://github.com/apple-aiml-research/ml-egodex) 和 [Hugging Face LeRobot](https://github.com/huggingface/lerobot) 提供的数据集工具，以及 [NVIDIA IsaacCapture](https://github.com/NVIDIA/IsaacCapture) 和 [EgoCaptioner](https://github.com/cactusqq/EgoCaptioner) 团队在模型与推理方面的工作。
 
-## 许可证
+## 11. 许可证
 
 EgoFlow 原创代码采用 [Apache 2.0](LICENSE) 许可证。EgoHand v1 权重采用 OpenMDW 1.1，EgoCaptioner 权重采用 Apache 2.0。其他组件和数据集遵循各自的许可条款。详见 [EgoHand 第三方声明](workers/egohand/src/egoflow_egohand_worker/upstream/THIRD_PARTY_LICENSES.md)和 [EgoCaptioner 来源记录](workers/egocaptioner/src/egoflow_egocaptioner_worker/upstream/manifest.json)。

@@ -1,3 +1,4 @@
+import { msg, setText } from '../../shared/format.js';
 import { requestJson } from '../../shared/api.js';
 import type { Sample } from './types.js';
 
@@ -87,16 +88,16 @@ export function attachHands(
       url.searchParams.set('start_us', String(us));
       const block = await requestJson<HandOverlay>(url.href, { signal });
       if (signal.aborted) return;
-      if (block.source !== source) throw new Error('标注来源已变化');
+      if (block.source !== source) throw new Error(msg('标注来源已变化'));
       if (!block.timestamp_us.length || block.timestamp_us[0] > us)
-        throw new Error('标注时间戳与视频不匹配');
+        throw new Error(msg('标注时间戳与视频不匹配'));
       blocks.push(block);
       if (blocks.length > 2) blocks.shift();
       status.hidden = true;
     } catch {
       if (signal.aborted) return;
       toggle.checked = false;
-      status.textContent = '手部标注加载失败，可重新开启重试。';
+      setText(status, msg('手部标注加载失败，可重新开启重试。'));
       status.hidden = false;
     } finally {
       pending = false;
@@ -116,7 +117,7 @@ export function attachHands(
     );
     if (!block) {
       canvas.hidden = true;
-      status.textContent = '正在加载手部标注…';
+      setText(status, msg('正在加载手部标注…'));
       status.hidden = false;
       void load(us);
       return;

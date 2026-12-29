@@ -2,7 +2,7 @@ import { inputKey, inputLabel, snapshotInputs } from '../../shared/tasks.js';
 import { chooseTarget, taskTarget } from '../versioning/task-target.js';
 import { pickerKeyboard, replaceContent, withBusyButton, openDialog } from '../../shared/dom.js';
 import { annotationOutputBranch } from '../../shared/components.js';
-import { formatNumber as num } from '../../shared/format.js';
+import { systemMessage, msg, setText, setHtml, formatNumber as num } from '../../shared/format.js';
 import { PageLifecycle } from '../../shared/lifecycle.js';
 import { createState } from './state.js';
 import { createTemplates } from './templates.js';
@@ -24,7 +24,7 @@ export function createHandAnnotationPage(root: HTMLElement, modal: HTMLDialogEle
     if (!lifecycle.accepts(error)) return;
     const box = root.querySelector<HTMLElement>('#hat-error');
     if (box) {
-      box.textContent = error instanceof Error ? error.message : String(error);
+      setText(box, error instanceof Error ? error.message : String(error));
       box.hidden = false;
     }
   }
@@ -67,7 +67,7 @@ export function createHandAnnotationPage(root: HTMLElement, modal: HTMLDialogEle
     const busy = root.querySelector<HTMLElement>('#hat-busy');
     if (busy) {
       busy.hidden = state.capacity.available;
-      busy.textContent = state.capacity.reason || '已有手部任务进行中';
+      setText(busy, systemMessage(state.capacity.reason) || msg('已有手部任务进行中'));
     }
   }
   async function refreshCapacity(token: number) {
@@ -106,7 +106,7 @@ export function createHandAnnotationPage(root: HTMLElement, modal: HTMLDialogEle
     state.lastList = '';
     replaceContent(
       root,
-      templates.heading(isCreate ? '创建手部标注任务' : '手部标注', '正在读取任务…'),
+      templates.heading(isCreate ? msg('创建手部标注任务') : msg('手部标注'), msg('正在读取任务…')),
     );
     try {
       if (isCreate) {
@@ -126,7 +126,7 @@ export function createHandAnnotationPage(root: HTMLElement, modal: HTMLDialogEle
     if (input.id === 'hat-search') {
       state.query = input.value;
       const temp = document.createElement('div');
-      temp.innerHTML = templates.picker();
+      setHtml(temp, templates.picker());
       root
         .querySelector('#hat-picker .ct-cascade')!
         .replaceWith(temp.querySelector('.ct-cascade')!);
@@ -226,15 +226,18 @@ export function createHandAnnotationPage(root: HTMLElement, modal: HTMLDialogEle
 
       const toggle = root.querySelector<HTMLButtonElement>('#hat-source-toggle')!;
       root.querySelector<HTMLElement>('#hat-error')!.hidden = true;
-      root.querySelector('#hat-source-value')!.textContent = `${v.name} / ${inputLabel(v)}`;
+      setText(root.querySelector('#hat-source-value')!, `${v.name} / ${inputLabel(v)}`);
       toggle.setAttribute('aria-expanded', 'false');
       root.querySelector<HTMLElement>('#hat-picker')!.hidden = true;
       toggle.focus();
-      root.querySelector('#hat-inputnote')!.textContent = `已选择 ${num(v.sample_count)} 条样本`;
+      setText(
+        root.querySelector('#hat-inputnote')!,
+        `${msg('已选择')} ${num(v.sample_count)} ${msg('条样本', v.sample_count)}`,
+      );
       const calibration = root.querySelector<HTMLElement>('#hat-calibration')!;
       const message = calibration.querySelector('span')!;
       calibration.classList.remove('hat-complete', 'hat-incomplete');
-      message.textContent = '正在检查标定覆盖…';
+      setText(message, msg('正在检查标定覆盖…'));
       updateSubmit();
       chooseTarget(
         root,
@@ -256,16 +259,19 @@ export function createHandAnnotationPage(root: HTMLElement, modal: HTMLDialogEle
         );
       } catch (error) {
         if (token !== state.epoch || request !== state.previewRequest) return;
-        message.textContent = '标定检查失败';
+        setText(message, msg('标定检查失败'));
         calibration.classList.add('hat-incomplete');
         throw error;
       }
       if (token !== state.epoch || request !== state.previewRequest) return;
       state.preview = value;
       calibration.classList.add(value.selectable ? 'hat-complete' : 'hat-incomplete');
-      message.textContent = value.selectable
-        ? `标定完整 ${num(value.calibrated_count)}/${num(value.submitted_count)}`
-        : `未绑定标定或分辨率不匹配的样本共 ${num(value.submitted_count - value.calibrated_count)} 条，涉及 ${value.missing_calibration.join(' ')}`;
+      setText(
+        message,
+        value.selectable
+          ? `${msg('标定完整')} ${num(value.calibrated_count)}/${num(value.submitted_count)}`
+          : `${msg('未绑定标定或分辨率不匹配的样本共')} ${num(value.submitted_count - value.calibrated_count)} ${msg('条，涉及')} ${value.missing_calibration.join(' ')}`,
+      );
       updateSubmit();
       return;
     }

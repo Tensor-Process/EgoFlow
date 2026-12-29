@@ -5,6 +5,7 @@ import importlib
 import json
 import os
 import re
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -20,6 +21,16 @@ from egoflow.infrastructure.model_rpc import OPTIONS, SERVICE
 class ModelAdapter(Protocol):
     def load(self, config: dict[str, Any], output: Path) -> None: ...
     def infer(self, request_id: str, inputs: dict[str, Any]) -> Path: ...
+
+
+def _host_pid() -> int:
+    """Read this worker's PID in the namespace of the host procfs mount."""
+    root = Path(os.environ.get("EGOFLOW_HOST_PROC", "/proc"))
+    try:
+        target = os.readlink(root / "self")
+    except OSError:
+        return 0
+    return int(target) if re.fullmatch(r"[1-9][0-9]{0,9}", target) else 0
 
 
 def main() -> None:
@@ -43,6 +54,9 @@ def main() -> None:
     adapter = cast(ModelAdapter, factory())
     # Includes adapter-defined warmup and CUDA synchronization before Health becomes available.
     adapter.load(json.loads(args.config), output)
+    torch = sys.modules.get("torch")
+    resident = torch.cuda.memory_allocated() if torch and torch.cuda.is_initialized() else 0
+    host_pid = _host_pid()
     mutex = threading.Lock()
     completed: dict[str, tuple[str, str]] = {}
 
@@ -53,6 +67,8 @@ def main() -> None:
             model_instance_id=args.instance_id,
             server_instance_id=args.server_id,
             pid=os.getpid(),
+            resident_tensor_bytes=resident,
+            host_pid=host_pid,
         )
 
     def infer(request: pb.InferRequest, context: Any) -> pb.InferReply:

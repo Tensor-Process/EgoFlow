@@ -669,3 +669,9 @@
     }
   }
 }
+
+@container task-form (480px <= width < 1100px) {
+  html:lang(en) #egoflow-app #sct-form .sct-settings {
+    --label-width: 174px;
+  }
+}

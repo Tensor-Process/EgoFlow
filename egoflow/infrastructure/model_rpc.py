@@ -32,8 +32,12 @@ class GrpcModelProcess:
         output: Path,
         socket_dir: Path,
         instance_id: str,
+        resident_tensor_bytes: int = 0,
+        host_pid: int | None = None,
     ):
         self.child, self.channel, self.pid = child, channel, pid
+        self.host_pid = host_pid
+        self.resident_tensor_bytes = resident_tensor_bytes
         self.output, self.socket_dir, self.instance_id = output, socket_dir, instance_id
         self._lock = threading.Lock()
         self._closed = False
@@ -169,7 +173,16 @@ def launch_model_process(
                 raise ModelRuntimeError(
                     "MODEL_PROTOCOL_INVALID", "worker PID is outside owned group"
                 )
-            return GrpcModelProcess(child, channel, reply.pid, output, socket_dir, instance_id)
+            return GrpcModelProcess(
+                child,
+                channel,
+                reply.pid,
+                output,
+                socket_dir,
+                instance_id,
+                resident_tensor_bytes=reply.resident_tensor_bytes,
+                host_pid=reply.host_pid if reply.host_pid > 0 else None,
+            )
         raise ModelRuntimeError(
             "MODEL_LOAD_TIMEOUT", "model did not finish loading before deadline"
         )

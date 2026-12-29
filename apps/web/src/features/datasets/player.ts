@@ -1,30 +1,31 @@
+import { msg, setAttr, setText } from '../../shared/format.js';
 import type { Sample } from './types.js';
 import { icon } from '../../shared/components.js';
 export { icon };
 
 // The timeline and the hand task use the same transport, with a non-overlapping
 // control bar. Other previews keep their compact, overlaid player.
-export function playerView(handLabel?: '手部标注' | '显示骨架') {
+export function playerView(handLabel?: string) {
   return `<div class="ep-player${handLabel ? ' ep-workbench' : ''}">
   <video playsinline muted preload="auto"></video>
   <canvas aria-hidden="true" hidden></canvas>
   <div class="ep-message" role="status"></div>
   <div class="ep-controls">
-    ${handLabel ? `<button data-act="prev" aria-label="上一条视频" title="上一条视频">${icon('skip-start-fill')}</button>` : ''}
-    <button class="ep-play" aria-label="播放">${icon('play-fill')}</button>
-    ${handLabel ? `<button data-act="next" aria-label="下一条视频" title="下一条视频">${icon('skip-end-fill')}</button>` : ''}
+    ${handLabel ? `<button data-act="prev" aria-label="${msg('上一条视频')}" title="${msg('上一条视频')}">${icon('skip-start-fill')}</button>` : ''}
+    <button class="ep-play" aria-label="${msg('播放')}">${icon('play-fill')}</button>
+    ${handLabel ? `<button data-act="next" aria-label="${msg('下一条视频')}" title="${msg('下一条视频')}">${icon('skip-end-fill')}</button>` : ''}
     <span class="ep-time"></span>
-    <input type="range" aria-label="播放进度" step="any" min="0" value="0" disabled />
+    <input type="range" aria-label="${msg('播放进度')}" step="any" min="0" value="0" disabled />
     ${handLabel ? `<label class="ep-hands">${handLabel}<input type="checkbox" role="switch" /></label>` : ''}
-    <button class="ep-volume" aria-label="取消静音">${icon('volume-mute')}</button>
-    <select aria-label="播放速度">
+    <button class="ep-volume" aria-label="${msg('取消静音')}">${icon('volume-mute')}</button>
+    <select aria-label="${msg('播放速度')}">
       ${[0.25, 0.5, 0.75, 1, 1.25, 1.5, 2]
         .map(
           (speed) => `<option value="${speed}" ${speed === 1 ? 'selected' : ''}>${speed}×</option>`,
         )
         .join('')}
     </select>
-    <button class="ep-fullscreen" aria-label="全屏">${icon('fullscreen')}</button>
+    <button class="ep-fullscreen" aria-label="${msg('全屏')}">${icon('fullscreen')}</button>
   </div>
 </div>`;
 }
@@ -37,8 +38,8 @@ function clock(t: number, tenths: boolean) {
 }
 
 function setIcon(button: HTMLButtonElement, label: string, name: string) {
-  button.setAttribute('aria-label', label);
-  button.title = label;
+  setAttr(button, 'aria-label', label);
+  setAttr(button, 'title', label);
   button.innerHTML = icon(name);
 }
 
@@ -82,11 +83,11 @@ export function createPlayer(
     seek.disabled = !duration;
     seek.max = String(duration);
     seek.value = String(current);
-    seek.setAttribute('aria-valuetext', time.textContent);
+    setAttr(seek, 'aria-valuetext', time.textContent);
   }
   function start() {
     void video.play().catch((error) => {
-      if (error.name === 'NotAllowedError') message.textContent = '点击播放';
+      if (error.name === 'NotAllowedError') setText(message, msg('点击播放'));
     });
   }
   function togglePlayback() {
@@ -101,7 +102,7 @@ export function createPlayer(
     canvas.hidden = true;
     video.setAttribute('aria-label', sample.sample_name);
     video.poster = sample.original?.url || '';
-    message.textContent = '正在加载视频…';
+    setText(message, msg('正在加载视频…'));
     compatible = false;
     video.src = videoUrl;
     renderTime();
@@ -111,7 +112,7 @@ export function createPlayer(
   function loadCompatible() {
     compatible = true;
     canvas.hidden = true;
-    message.textContent = '正在生成兼容预览…';
+    setText(message, msg('正在生成兼容预览…'));
     video.src += '?compatible=true';
     if (!range) start();
   }
@@ -126,7 +127,7 @@ export function createPlayer(
       return loadCompatible();
     }
     canvas.hidden = true;
-    message.textContent = '视频无法播放，请检查源文件和 FFmpeg。';
+    setText(message, msg('视频无法播放，请检查源文件和 FFmpeg。'));
   };
   video.onloadeddata = () => {
     message.textContent = '';
@@ -137,8 +138,8 @@ export function createPlayer(
     video.playbackRate = Number(rate.value);
     renderTime();
   };
-  video.onplay = () => setIcon(play, '暂停', 'pause-fill');
-  video.onpause = () => setIcon(play, '播放', 'play-fill');
+  video.onplay = () => setIcon(play, msg('暂停'), 'pause-fill');
+  video.onpause = () => setIcon(play, msg('播放'), 'play-fill');
   video.ontimeupdate = renderTime;
   video.onclick = play.onclick = togglePlayback;
   seek.oninput = () => {
@@ -150,8 +151,8 @@ export function createPlayer(
   };
   volume.onclick = () => {
     video.muted = !video.muted;
-    if (video.muted) setIcon(volume, '取消静音', 'volume-mute');
-    else setIcon(volume, '静音', 'volume-up');
+    if (video.muted) setIcon(volume, msg('取消静音'), 'volume-mute');
+    else setIcon(volume, msg('静音'), 'volume-up');
   };
   fullscreen.hidden = !document.fullscreenEnabled;
   fullscreen.onclick = () => {
@@ -162,8 +163,8 @@ export function createPlayer(
     'fullscreenchange',
     () => {
       if (document.fullscreenElement === container)
-        setIcon(fullscreen, '退出全屏', 'fullscreen-exit');
-      else setIcon(fullscreen, '全屏', 'fullscreen');
+        setIcon(fullscreen, msg('退出全屏'), 'fullscreen-exit');
+      else setIcon(fullscreen, msg('全屏'), 'fullscreen');
     },
     { signal },
   );

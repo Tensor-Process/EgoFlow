@@ -1,3 +1,4 @@
+import { setHtml } from './format.js';
 const busyButtons = new Map<string, Map<HTMLButtonElement, boolean>>();
 
 function actionSelector(element: HTMLElement): string {
@@ -17,7 +18,7 @@ export function replaceContent(root: HTMLElement, html: string): void {
   const active = document.activeElement as HTMLElement | null;
   const selector = active && root.contains?.(active) ? actionSelector(active) : '';
   const scrollTop = root.scrollTop;
-  root.innerHTML = html;
+  setHtml(root, html);
   root.scrollTop = scrollTop;
   for (const [selector, buttons] of busyButtons) {
     root.querySelectorAll<HTMLButtonElement>(selector).forEach((button) => {

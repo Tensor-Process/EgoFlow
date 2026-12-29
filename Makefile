@@ -20,6 +20,9 @@ help:
 	@echo "package-check Build and verify isolated wheel/source installation"
 	@echo "package-check-web Verify the installed HTTP server with the web extra"
 	@echo "environment-check Rebuild a temporary locked environment and run checks"
+	@echo "deploy-check  Show the local Compose project and latest CI-approved release"
+	@echo "deploy        Build and deploy that release locally (DOCKER_SUDO=1 for sudo docker)"
+	@echo "deploy-enable/deploy-disable Start or stop automatic deployment via systemd --user"
 	@echo "db-init/db-upgrade/db-status Manage local metadata for PROJECT_ROOT (absolute path)"
 	@echo "Use PYTHON=/path/to/python to select an interpreter."
 
@@ -88,3 +91,20 @@ schema-check:
 	$(PYTHON) scripts/generate_contract_schemas.py --check
 
 check: schema-check
+
+.PHONY: deploy deploy-check deploy-enable deploy-disable
+
+deploy-check:
+	python3 deploy/local/release.py --check
+
+deploy:
+	python3 deploy/local/release.py $(if $(filter 1,$(DOCKER_SUDO)),--sudo)
+
+deploy-enable: deploy-check
+	docker info --format '{{.ServerVersion}}'
+	systemctl --user link "$(CURDIR)/deploy/local/egoflow-release@.service" "$(CURDIR)/deploy/local/egoflow-release@.timer"
+	systemctl --user daemon-reload
+	systemctl --user enable --now "$$(systemd-escape --path --template=egoflow-release@.timer "$(CURDIR)")"
+
+deploy-disable:
+	systemctl --user disable --now "$$(systemd-escape --path --template=egoflow-release@.timer "$(CURDIR)")"

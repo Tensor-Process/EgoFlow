@@ -1,0 +1,9 @@
+[Unit]
+Description=Deploy a verified EgoFlow release in %f
+
+[Service]
+Type=oneshot
+WorkingDirectory=%f
+ExecStart=/usr/bin/python3 -u deploy/local/release.py --auto
+TimeoutStartSec=infinity
+UMask=0077

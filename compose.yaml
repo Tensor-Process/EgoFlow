@@ -1,0 +1,54 @@
+services:
+  egoflow:
+    build:
+      context: .
+      args:
+        DOCKER_LIBRARY: ${EGOFLOW_DOCKER_LIBRARY:-docker.io/library}
+    init: true
+    # NVIDIA device access is configured separately for each host.
+    shm_size: 2gb
+    stop_grace_period: 60s
+    environment:
+      EGOFLOW_PORT: ${EGOFLOW_PORT:-8765}
+      EGOFLOW_HOST_PROC: /host/proc
+    # Host and Origin checks require the same port inside and outside Docker.
+    ports:
+      - "127.0.0.1:${EGOFLOW_PORT:-8765}:${EGOFLOW_PORT:-8765}"
+    volumes:
+      - state:/workspace/.egoflow
+      # Workers read /host/proc/self for NVML without sharing the host PID namespace.
+      - type: bind
+        source: /proc
+        target: /host/proc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${EGOFLOW_MODELS_DIR:-./models}
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${EGOFLOW_DATA_DIR:-..}
+        target: /workspace/data
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import os
+          from http.client import HTTPConnection
+          conn = HTTPConnection("127.0.0.1", int(os.environ["EGOFLOW_PORT"]), timeout=3)
+          conn.request("GET", "/")
+          raise SystemExit(conn.getresponse().status != 200)
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+
+volumes:
+  state:

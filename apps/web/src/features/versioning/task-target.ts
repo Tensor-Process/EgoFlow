@@ -1,5 +1,5 @@
 import type { VersionOption } from '../../shared/tasks.js';
-import { branchLabel, snapshotCode } from '../../shared/format.js';
+import { msg, setHtml, branchLabel, snapshotCode } from '../../shared/format.js';
 import { esc } from './model.js';
 
 export function chooseTarget(
@@ -19,27 +19,32 @@ export function chooseTarget(
     ${options
       .map((t, i) =>
         t.branch_id
-          ? /* HTML */ `<option value="${i}">提交到${esc(branchLabel(t.name!))}</option>`
+          ? /* HTML */ `<option value="${i}">${msg('提交到')}${esc(branchLabel(t.name!))}</option>`
           : '',
       )
       .join('')}
     <option value="fork-${esc(snapshot.snapshot_id)}">
-      从 ${snapshotCode(snapshot.snapshot_no)} 新建分支
+      ${msg('从')} ${snapshotCode(snapshot.snapshot_no)} ${msg('新建分支')}
     </option>
   </select>`;
   const forkField = /* HTML */ `<label data-fork
-    >新分支名称<input maxlength="80" pattern=".*\\S.*"
+    >${msg('新分支名称')}<input maxlength="80" pattern=".*\\S.*"
   /></label>`;
   if (render) {
-    host.innerHTML = render(destination, forkField, !!snapshot.branch_id);
+    setHtml(host, render(destination, forkField, !!snapshot.branch_id));
   } else {
     host.className = 'vm box pad16 mt';
-    host.innerHTML = /* HTML */ `<label>输出分支${destination}</label>${forkField}
-      <small
-        >${snapshot.branch_id
-          ? '内容变化时创建快照，内容不变时沿用输入快照。'
-          : '该快照没有可直接提交的分支，请填写新分支名称。'}任务不会自动发布版本。</small
-      >`;
+    setHtml(
+      host,
+      /* HTML */ `<label>${msg('输出分支')}${destination}</label>${forkField}
+        <small
+          >${snapshot.branch_id
+            ? msg('内容变化时创建快照，内容不变时沿用输入快照。')
+            : msg('该快照没有可直接提交的分支，请填写新分支名称。')}${msg(
+            '任务不会自动发布版本。',
+          )}</small
+        >`,
+    );
   }
   root.querySelector(anchor)!.after(host);
   const select = host.querySelector('select')!,

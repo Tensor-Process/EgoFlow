@@ -1,5 +1,18 @@
-import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
+import { build } from 'esbuild';
+import { rm, mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 await mkdir(new URL('./dist/', import.meta.url), { recursive: true });
+// Keep the locale runtime and dictionaries behind the existing HTTP asset
+// allowlist. All workspaces share this single module, including lazy imports.
+await build({
+  entryPoints: ['src/shared/format.ts'],
+  outfile: 'dist/shared/format.js',
+  bundle: true,
+  format: 'esm',
+  target: 'es2022',
+  charset: 'utf8',
+});
+// The bundled entry above replaces the standalone compiler outputs.
+await rm(new URL('./dist/i18n/', import.meta.url), { recursive: true, force: true });
 for (const name of [
   'index.html',
   'style.css',

@@ -1,3 +1,4 @@
+import { setupLanguage, translate, msg, setAttr, setText } from './shared/format.js';
 import { renderCleaning, stopCleaning } from './cleaning-tasks.js';
 import { renderGallery, stopGallery } from './gallery.js';
 import { renderHandAnnotation, stopHandAnnotation } from './hand-annotation-tasks.js';
@@ -8,11 +9,11 @@ import { renderSemanticCaption, stopSemanticCaption } from './semantic-caption-t
 type PageRoute = Exclude<AppRoute, { page: 'redirect' }>;
 
 const workspaces = {
-  datasets: { id: 'datasetWorkspace', title: '数据管理' },
-  cleaning: { id: 'cleaningTasksWorkspace', title: '数据清洗' },
-  hand: { id: 'handAnnotationWorkspace', title: '手部标注' },
-  semantic: { id: 'semanticCaptionWorkspace', title: '语义标注' },
-  models: { id: 'modelRuntimeWorkspace', title: '模型管理' },
+  datasets: { id: 'datasetWorkspace', title: msg('数据管理') },
+  cleaning: { id: 'cleaningTasksWorkspace', title: msg('数据清洗') },
+  hand: { id: 'handAnnotationWorkspace', title: msg('手部标注') },
+  semantic: { id: 'semanticCaptionWorkspace', title: msg('语义标注') },
+  models: { id: 'modelRuntimeWorkspace', title: msg('模型管理') },
 };
 
 function setupSidebar(): void {
@@ -37,8 +38,9 @@ function setupSidebar(): void {
     shell.classList.toggle('ef-drawer', drawerOpen);
     shade.hidden = !drawerOpen;
     main.inert = drawerOpen;
-    toggle.title = compact ? '展开导航栏' : '收起导航栏';
-    toggle.setAttribute('aria-label', toggle.title);
+    const label = compact ? msg('展开导航栏') : msg('收起导航栏');
+    setAttr(toggle, 'title', label);
+    setAttr(toggle, 'aria-label', label);
     toggle.setAttribute('aria-expanded', String(!compact));
   }
 
@@ -138,8 +140,8 @@ function updateNavigation(route: PageRoute): void {
   }
 
   const title = workspaces[route.page].title;
-  document.getElementById('workspace-title')!.textContent = title;
-  document.title = `EgoFlow · ${title}`;
+  setText(document.getElementById('workspace-title')!, title);
+  document.title = `EgoFlow · ${translate(title)}`;
 }
 
 async function renderRoute(): Promise<void> {
@@ -170,6 +172,7 @@ async function renderRoute(): Promise<void> {
   }
 }
 
+setupLanguage();
 setupSidebar();
 for (const page of ['datasets', 'cleaning', 'models']) {
   document.getElementById(`nav-${page}`)!.onclick = () => {

@@ -55,6 +55,8 @@ class GpuProbe(Protocol):
 
 class ModelProcess(Protocol):
     pid: int
+    host_pid: int | None
+    resident_tensor_bytes: int
 
     def infer(self, request_id: str, inputs: dict[str, Any], timeout: float) -> Path: ...
     def poll(self) -> int | None: ...
@@ -115,12 +117,20 @@ class ModelManager:
         except Exception as exc:
             raise ModelRuntimeError("GPU_UNAVAILABLE", f"GPU telemetry unavailable: {exc}") from exc
 
+    @staticmethod
+    def _resident_bytes(gpu: GpuMemory, process: ModelProcess) -> int:
+        # Avoid reserving loaded weights twice. Keep telemetry itself NVML-only.
+        observed = gpu.process_bytes(process.host_pid)
+        if observed is not None:
+            return observed
+        return min(process.resident_tensor_bytes, gpu.total_bytes - gpu.free_bytes)
+
     def _headroom(self, gpu: GpuMemory) -> int:
         future = sum(
             max(
                 0,
                 i.spec.peak_memory_bytes
-                - ((gpu.process_memory or {}).get(i.process.pid, 0) if i.process else 0),
+                - (self._resident_bytes(gpu, i.process) if i.process else 0),
             )
             for i in self._instances.values()
             if i.gpu_uuid == gpu.uuid and i.state not in ("failed", "unloaded")
@@ -207,7 +217,7 @@ class ModelManager:
                             "SERVER_STOPPING", "server stopped during model load"
                         )
                     current = next((g for g in self._devices() if g.uuid == gpu.uuid), None)
-                    observed = (current.process_memory or {}).get(process.pid, 0) if current else 0
+                    observed = self._resident_bytes(current, process) if current else 0
                     if observed > spec.peak_memory_bytes:
                         raise ModelRuntimeError(
                             "MODEL_BUDGET_EXCEEDED", "loaded model exceeds budget"
@@ -330,7 +340,7 @@ class ModelManager:
                         if i.process and i.state not in ("unloaded", "failed")
                         else None,
                         budget_bytes=i.spec.peak_memory_bytes,
-                        used_bytes=(gpu_map[i.gpu_uuid].process_memory or {}).get(i.process.pid)
+                        used_bytes=gpu_map[i.gpu_uuid].process_bytes(i.process.host_pid)
                         if i.process
                         and i.state not in ("unloaded", "failed")
                         and i.gpu_uuid in gpu_map

@@ -1,0 +1,4 @@
+# Expose the host GPUs through the NVIDIA Container Toolkit.
+services:
+  egoflow:
+    gpus: all

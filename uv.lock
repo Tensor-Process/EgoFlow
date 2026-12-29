@@ -137,6 +137,7 @@ dev = [
     { name = "httpx2" },
     { name = "import-linter" },
     { name = "mypy" },
+    { name = "nvidia-ml-py" },
     { name = "pytest" },
     { name = "ruff" },
     { name = "setuptools" },
@@ -170,6 +171,9 @@ models = [
     { name = "nvidia-ml-py" },
     { name = "protobuf" },
 ]
+nvml = [
+    { name = "nvidia-ml-py" },
+]
 trajectory = [
     { name = "h5py" },
     { name = "numpy" },
@@ -182,6 +186,7 @@ video = [
 web = [
     { name = "alembic" },
     { name = "fastapi" },
+    { name = "nvidia-ml-py" },
     { name = "sqlalchemy" },
     { name = "uvicorn" },
 ]
@@ -192,8 +197,9 @@ requires-dist = [
     { name = "av", marker = "extra == 'video'", specifier = ">=14,<17" },
     { name = "build", marker = "extra == 'dev'", specifier = ">=1.2,<2" },
     { name = "duckdb", marker = "extra == 'analytics'", specifier = ">=1.1,<2" },
-    { name = "egoflow", extras = ["metadata"], marker = "extra == 'web'" },
+    { name = "egoflow", extras = ["metadata", "nvml"], marker = "extra == 'web'" },
     { name = "egoflow", extras = ["models"], marker = "extra == 'model-dev'" },
+    { name = "egoflow", extras = ["nvml"], marker = "extra == 'models'" },
     { name = "egoflow", extras = ["trajectory", "video", "analytics", "metadata", "cli"], marker = "extra == 'm0'" },
     { name = "egoflow", extras = ["web"], marker = "extra == 'dev'" },
     { name = "fastapi", marker = "extra == 'web'", specifier = ">=0.168,<1" },
@@ -205,7 +211,7 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.14,<2" },
     { name = "numpy", marker = "extra == 'trajectory'", specifier = ">=2.0,<3" },
     { name = "numpy", marker = "extra == 'video'", specifier = ">=2.0,<3" },
-    { name = "nvidia-ml-py", marker = "extra == 'models'", specifier = ">=12,<14" },
+    { name = "nvidia-ml-py", marker = "extra == 'nvml'", specifier = ">=12,<14" },
     { name = "pandas", marker = "extra == 'analytics'", specifier = ">=2.2,<3" },
     { name = "protobuf", marker = "extra == 'models'", specifier = ">=7.35.1,<8" },
     { name = "pyarrow", marker = "extra == 'analytics'", specifier = ">=18" },
@@ -219,7 +225,7 @@ requires-dist = [
     { name = "typer", marker = "extra == 'cli'", specifier = ">=0.15,<1" },
     { name = "uvicorn", marker = "extra == 'web'", specifier = ">=0.34,<1" },
 ]
-provides-extras = ["trajectory", "video", "analytics", "metadata", "web", "models", "model-dev", "cli", "m0", "dev"]
+provides-extras = ["trajectory", "video", "analytics", "metadata", "nvml", "web", "models", "model-dev", "cli", "m0", "dev"]
 
 [[package]]
 name = "fastapi"

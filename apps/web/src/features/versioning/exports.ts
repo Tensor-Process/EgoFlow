@@ -1,3 +1,4 @@
+import { systemMessage, msg, setText, setHtml, setAttr } from '../../shared/format.js';
 import { requestJson } from '../../shared/api.js';
 import { esc, type Workspace } from './model.js';
 import type { Info, Field, Preview, Receipt, Spec, Unit } from './export-view.js';
@@ -14,11 +15,13 @@ export async function openExports(
   const info = await requestJson<Info>(api + '?schema_version=2', { signal: w.signal });
   if (w.signal.aborted) return;
   if (!info.targets?.length)
-    throw new Error('当前工作台服务尚未加载新版导出功能，请重启服务后刷新页面。');
+    throw new Error(msg('当前工作台服务尚未加载新版导出功能，请重启服务后刷新页面。'));
   // A running server may still have the previous static routes after a frontend rebuild.
   const { action, fields, historyRows, icon, layout, report, size } =
     await import('./export-view.js').catch((cause) => {
-      throw new Error('导出界面加载失败，请刷新页面。若仍然失败，请重启工作台服务。', { cause });
+      throw new Error(msg('导出界面加载失败，请刷新页面。若仍然失败，请重启工作台服务。'), {
+        cause,
+      });
     });
   if (w.signal.aborted) return;
   show('', layout(w, info, id), true);
@@ -52,30 +55,40 @@ export async function openExports(
   function choices() {
     const f = format();
     const required = new Set([...f.required, ...(unit() === 'segment' ? f.segment_required : [])]);
-    find('#required').textContent =
+    setText(
+      find('#required'),
       required.size === keys.length
-        ? '此格式需包含全部内容'
-        : [...required].map((k) => fields[k]).join('、') + '必选';
-    find('#options').innerHTML = keys
-      .map((k) => {
-        const locked = required.has(k);
-        return `<label><input type="checkbox" name="${k}" ${locked || (preferences.get(k) ?? true) ? 'checked' : ''} ${locked ? 'disabled' : ''}>${fields[k]}</label>`;
-      })
-      .join('');
+        ? msg('此格式需包含全部内容')
+        : [...required].map((k) => fields[k]).join(msg('、')) + msg('必选'),
+    );
+    setHtml(
+      find('#options'),
+      keys
+        .map((k) => {
+          const locked = required.has(k);
+          return `<label><input type="checkbox" name="${k}" ${locked || (preferences.get(k) ?? true) ? 'checked' : ''} ${locked ? 'disabled' : ''}>${fields[k]}</label>`;
+        })
+        .join(''),
+    );
   }
   function refresh() {
     const p = ready?.plan;
     send.disabled = busy || !p || !!p.blocked || (parent() && !checked('consent'));
-    send.innerHTML = busy
-      ? '正在生成并校验…'
-      : icon('file-earmark-zip') + '生成训练包' + (p && !p.blocked ? ` · ${p.records} 条` : '');
+    setHtml(
+      send,
+      busy
+        ? msg('正在生成并校验…')
+        : icon('file-earmark-zip') +
+            msg('生成训练包') +
+            (p && !p.blocked ? ` · ${p.records} ${msg('条')}` : ''),
+    );
     find('#jump').hidden =
       !panel.hidden || (!p?.blocked && error.hidden && find('[data-consent]').hidden);
   }
   function showPanel(title: string, html: string) {
     settings.hidden = find('#actions').hidden = true;
     panel.hidden = find('#back').hidden = false;
-    panel.innerHTML = `<h3 tabindex="-1">${title}</h3>${html}`;
+    setHtml(panel, `<h3 tabindex="-1">${title}</h3>${html}`);
     panel.scrollTop = 0;
     find('#panel h3').focus();
     refresh();
@@ -87,9 +100,9 @@ export async function openExports(
     find('[name=formatId]:checked').focus({ preventScroll: true });
   }
   function fail(e: unknown) {
-    error.textContent = message(e);
+    setText(error, message(e));
     error.hidden = false;
-    state.textContent = '需要处理';
+    setText(state, msg('需要处理'));
     state.className = 'blocked';
     refresh();
   }
@@ -99,19 +112,25 @@ export async function openExports(
       if (signal.aborted || !root.isConnected) return;
       ready = { plan, spec };
       find('[data-consent]').hidden = !parent() || !!plan.blocked;
-      output.innerHTML = report(plan, format(), spec, removed);
+      setHtml(output, report(plan, format(), spec, removed));
       if (plan.train) find('.bar .train').style.flex = String(plan.train);
       if (plan.evaluation) find('.bar .eval').style.flex = String(plan.evaluation);
       state.className = plan.blocked ? 'blocked' : '';
-      state.innerHTML = plan.blocked
-        ? icon('exclamation-triangle-fill') + '需要处理'
-        : icon('check-circle-fill') + '预检通过';
+      setHtml(
+        state,
+        plan.blocked
+          ? icon('exclamation-triangle-fill') + msg('需要处理')
+          : icon('check-circle-fill') + msg('预检通过'),
+      );
       refresh();
     } catch (e) {
       if (signal.aborted || !root.isConnected) return;
       ready = undefined;
-      output.innerHTML =
-        action('retry', '重新预检') + (removed ? '　' + action('restore', '恢复全部') : '');
+      setHtml(
+        output,
+        action('retry', msg('重新预检')) +
+          (removed ? '　' + action('restore', msg('恢复全部')) : ''),
+      );
       fail(e);
     }
   }
@@ -141,17 +160,21 @@ export async function openExports(
     find('#split').style.setProperty('--train', value + '%');
     find('#train').textContent = value + '%';
     find('#evaluation').textContent = 100 - value + '%';
-    find('#split').setAttribute('aria-valuetext', `训练集 ${value}%，评估集 ${100 - value}%`);
+    setAttr(
+      find('#split'),
+      'aria-valuetext',
+      `${msg('训练集')} ${value}${msg('%，评估集')} ${100 - value}%`,
+    );
     refresh();
     state.className = '';
-    state.textContent = '正在预检…';
+    setText(state, msg('正在预检…'));
     output.textContent = '';
     if (parent() && !input('parent').value) {
-      fail('请先选择已发布的父任务版本');
+      fail(msg('请先选择已发布的父任务版本'));
       return;
     }
     if (format().unavailable) {
-      fail(format().unavailable);
+      fail(systemMessage(format().unavailable));
       return;
     }
     const spec: Spec = {
@@ -187,26 +210,26 @@ export async function openExports(
           'egoflow/frames/…',
         ];
     showPanel(
-      '文件结构',
+      msg('文件结构'),
       `<p>${esc(f.label)} · ${esc(f.target.version)}</p>
-     <div class="table-wrap"><table><thead><tr><th>导出内容</th><th>保存位置</th></tr></thead>
+     <div class="table-wrap"><table><thead><tr><th>${msg('导出内容')}</th><th>${msg('保存位置')}</th></tr></thead>
      <tbody>${keys
        .filter(checked)
-       .map((k) => `<tr><td>${fields[k]}</td><td>${esc(f.locations[k])}</td></tr>`)
+       .map((k) => `<tr><td>${fields[k]}</td><td>${esc(systemMessage(f.locations[k]))}</td></tr>`)
        .join('')}
-     <tr><td>数据集划分</td><td>${f.partitioned ? '按实际划分生成目录，空集合省略' : 'records.jsonl 中的 split'}</td></tr>
+     <tr><td>${msg('数据集划分')}</td><td>${f.partitioned ? msg('按实际划分生成目录，空集合省略') : msg('records.jsonl 中的 split')}</td></tr>
      </tbody></table></div>
-     ${p.warnings.map((s) => `<p>${esc(s)}</p>`).join('')}<pre>${esc(paths.join('\n'))}</pre>`,
+     ${p.warnings.map((s) => `<p>${esc(systemMessage(s))}</p>`).join('')}<pre>${esc(paths.join('\n'))}</pre>`,
     );
   }
   function issues(p: Preview) {
     showPanel(
-      '处理不兼容样本',
-      `<p>排除任务会一并移除它的所有动作，其他任务的划分不变。</p>
-     <div class="table-wrap"><table><thead><tr><th>受影响的任务</th><th>原因</th></tr></thead>
-     <tbody>${p.issues.map((i) => `<tr><td>${esc(i.name)}</td><td>${esc(i.detail)}</td></tr>`).join('')}</tbody></table></div>
-     <div class="row-tools">${p.retained_ids.length ? action('exclude', `排除这 ${p.issues.length} 个任务并预检`, 'ef-button ef-primary') : ''}
-     ${format().target.id !== 'native' ? action('native', '改用 Native', 'ef-button') : ''}</div>`,
+      msg('处理不兼容样本'),
+      `<p>${msg('排除任务会一并移除它的所有动作，其他任务的划分不变。')}</p>
+     <div class="table-wrap"><table><thead><tr><th>${msg('受影响的任务')}</th><th>${msg('原因')}</th></tr></thead>
+     <tbody>${p.issues.map((i) => `<tr><td>${esc(i.name)}</td><td>${esc(systemMessage(i.detail))}</td></tr>`).join('')}</tbody></table></div>
+     <div class="row-tools">${p.retained_ids.length ? action('exclude', `${msg('排除这')} ${p.issues.length} ${msg('个任务并预检', p.issues.length)}`, 'ef-button ef-primary') : ''}
+     ${format().target.id !== 'native' ? action('native', msg('改用 Native'), 'ef-button') : ''}</div>`,
     );
   }
   find<HTMLFormElement>('#configure').onsubmit = (e) => e.preventDefault();
@@ -220,7 +243,7 @@ export async function openExports(
     if (busy) return;
     const key = (e.target as HTMLElement).closest<HTMLElement>('[data-go]')?.dataset.go;
     if (key === 'history')
-      showPanel('导出历史', '<div data-deliveries>' + historyRows(w, info, href) + '</div>');
+      showPanel(msg('导出历史'), '<div data-deliveries>' + historyRows(w, info, href) + '</div>');
     if (key === 'reset') {
       find<HTMLFormElement>('form').reset();
       preferences.clear();
@@ -271,17 +294,17 @@ export async function openExports(
     error.hidden = true;
     refresh();
     find<HTMLFieldSetElement>('fieldset').disabled = input('consent').disabled = true;
-    find('#note').textContent = '完成后可从导出历史下载';
+    setText(find('#note'), msg('完成后可从导出历史下载'));
     try {
       const d = await requestJson<Receipt>(api, { body: { ...cmd, request_id: retry.id } });
       if (!root.isConnected) return;
       info.history.unshift(d);
       retry = undefined;
       showPanel(
-        '导出完成',
-        `<div class="success" data-result>${icon('check-circle-fill')}<h3>${esc(format().label)} · ${d.records} 条记录</h3>
-      <p>训练集 ${ready.plan.train} 条，评估集 ${ready.plan.evaluation} 条</p>
-      <a class="ef-button" download href="${href(d)}">下载训练包 · ${size(d.size_bytes)}</a></div>`,
+        msg('导出完成'),
+        `<div class="success" data-result>${icon('check-circle-fill')}<h3>${esc(format().label)} · ${d.records} ${msg('条记录', d.records)}</h3>
+      <p>${msg('训练集')} ${ready.plan.train} ${msg('条，评估集')} ${ready.plan.evaluation} ${msg('条')}</p>
+      <a class="ef-button" download href="${href(d)}">${msg('下载训练包 ·')} ${size(d.size_bytes)}</a></div>`,
       );
     } catch (e) {
       if (!root.isConnected) return;
@@ -290,7 +313,7 @@ export async function openExports(
     } finally {
       busy = false;
       find<HTMLFieldSetElement>('fieldset').disabled = input('consent').disabled = false;
-      find('#note').innerHTML = '固定版本<span> · 导出不会修改源数据</span>';
+      setHtml(find('#note'), `${msg('固定版本')}<span> ${msg('· 导出不会修改源数据')}</span>`);
       refresh();
     }
   };

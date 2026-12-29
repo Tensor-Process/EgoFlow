@@ -3,23 +3,24 @@
   <p><strong>The Open-Source Data Workbench for Embodied AI.</strong></p>
   <p>Manage, annotate, clean, and review your datasets — from raw recordings to versioned training data.</p>
   <p>
-    <a href="#quick-start"><img src="assets/readme/icons/ubuntu.svg" height="26" alt="Ubuntu 22.04"></a>
+    <a href="#41-docker-compose"><img src="assets/readme/icons/docker.svg" height="26" alt="Start with Docker Compose"></a>
+    <a href="#42-native-installation"><img src="assets/readme/icons/ubuntu.svg" height="26" alt="Ubuntu 22.04"></a>
     <a href=".python-version"><img src="assets/readme/icons/python.svg" height="26" alt="Python 3.12"></a>
-    <a href="#quick-start"><img src="assets/readme/icons/local.svg" height="26" alt="Local-first"></a>
-    <a href="#quick-start"><img src="assets/readme/icons/interface.svg" height="26" alt="Web UI and Python CLI"></a>
+    <a href="#4-quick-start"><img src="assets/readme/icons/local.svg" height="26" alt="Local-first"></a>
+    <a href="#4-quick-start"><img src="assets/readme/icons/interface.svg" height="26" alt="Web UI and Python CLI"></a>
     <a href="LICENSE"><img src="assets/readme/icons/license.svg" height="26" alt="Apache 2.0"></a>
   </p>
   <p>
     English · <a href="README.zh-CN.md">简体中文</a> ·
-    <a href="#demo">Demo</a> · <a href="#features">Features</a> ·
-    <a href="#quick-start">Quick Start</a> · <a href="#supported-formats">Formats</a> ·
-    <a href="#model-zoo">Model Zoo</a> · <a href="#documentation">Documentation</a>
+    <a href="#1-demo">Demo</a> · <a href="#3-features">Features</a> ·
+    <a href="#4-quick-start">Quick Start</a> · <a href="#5-supported-formats">Formats</a> ·
+    <a href="#6-model-zoo">Model Zoo</a> · <a href="#7-documentation">Documentation</a>
   </p>
 </div>
 
 EgoFlow helps robotics researchers and dataset builders turn recordings into versioned training datasets. Check video quality, inspect 3D hand tracks, edit task instructions and action boundaries, then export a release. Processing runs locally. Your original videos and HDF5 files stay read-only.
 
-## Demo
+## 1. Demo
 
 ![EgoFlow imports a recording, tracks both hands as they remove two batteries, and exports eight reviewed actions.](assets/readme/demo-preview.webp)
 
@@ -33,7 +34,7 @@ How do you turn 12 seconds of real footage into **eight labeled actions**? Follo
 
 *The recording uses the Simplified Chinese interface with English and Chinese subtitles on screen. Loading and inference waits are shortened.*
 
-## Why EgoFlow?
+## 2. Why EgoFlow?
 
 <table>
   <tr>
@@ -58,7 +59,7 @@ How do you turn 12 seconds of real footage into **eight labeled actions**? Follo
   </tr>
 </table>
 
-## Features
+## 3. Features
 
 Select any screenshot to open it at full size.
 
@@ -93,17 +94,63 @@ Select any screenshot to open it at full size.
   </tr>
 </table>
 
-## Quick Start
+## 4. Quick Start
 
-**Ubuntu 22.04 is the only supported platform.** Other Ubuntu releases and operating systems have not been tested.
+On Ubuntu 22.04, run the commands from the repository root. The [manual annotation example](#43-practice-manual-annotation-with-the-sample-dataset) works without a GPU.
 
-**Prerequisites** · uv ≥ 0.11.13 · make · Bash · flock · Node.js with npm
+### 4.1 Docker Compose
 
-**Automatic annotation** · The demo uses EgoHand and EgoCaptioner. Each requires a **CUDA-capable NVIDIA GPU**. The base installation does not download weights. Follow the [model setup instructions](#model-zoo) to download them and configure inference.
+**Requirements** · Docker · Compose v2.30+
 
-### Install and start
+```bash
+mkdir -p models
+docker compose up --build --wait
+```
 
-Run these commands from the repository root. uv installs [Python 3.12](.python-version). Before upgrading an existing installation, stop the server and back up `.egoflow/`.
+[Open the workbench](http://127.0.0.1:8765) · Stop with `docker compose down`
+
+<details>
+<summary>Docker Hub returns 403 or times out when pulling base images</summary>
+
+If the build fails with `403 Forbidden` or times out while pulling the Node.js or Debian base image, you can switch to Amazon ECR Public.
+
+Add or update the following line in `.env` at the repository root. If you don't have a `.env` file yet, copy [`.env.example`](.env.example) to `.env` and uncomment this line.
+
+```dotenv
+EGOFLOW_DOCKER_LIBRARY=public.ecr.aws/docker/library
+```
+
+Save the file and rerun `docker compose up --build --wait`. This setting only affects this project's Node.js and Debian base images.
+
+</details>
+
+**Default mounts** · [Directory and port settings](.env.example)
+
+```yaml
+volumes:
+  - ..:/workspace/data:ro      # Parent directory, including neighboring projects
+  - ./models:/models:ro        # Model weights
+  - /proc:/host/proc:ro        # Host process information
+  - state:/workspace/.egoflow  # Persistent volume
+```
+
+**GPU annotation (optional)**
+
+Download the model weights you need from the table below, then choose how to start the workbench.
+
+- With the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), set `COMPOSE_FILE=compose.yaml:compose.nvidia.yaml` in `.env` and run the startup commands above.
+- On a single-GPU Ubuntu x86_64 host without the toolkit, create the models directory and run [`./compose-direct.sh`](compose-direct.sh). If Docker requires sudo, run `./compose-direct.sh --sudo`.
+
+The script detects the host driver version, checks the matching driver library and runs `docker compose up --build --wait` on each launch. You can omit `COMPOSE_FILE` and `EGOFLOW_DRIVER_VERSION` from `.env`. The script keeps your other settings and leaves `.env` unchanged.
+
+| Model | CUDA | Download weights |
+| --- | --- | --- |
+| EgoHand · Hand annotation | 13.2 | `python3 deploy/egohand/download_models.py` |
+| EgoCaptioner · Semantic annotation | 12.8 | `python3 deploy/egocaptioner/download_models.py` |
+
+### 4.2 Native installation
+
+**Requirements** · uv ≥ 0.11.13 · make · Bash · flock · Node.js with npm
 
 ```bash
 make sync EXTRAS='video trajectory web'
@@ -111,18 +158,20 @@ make db-upgrade
 ./start.sh
 ```
 
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Run `./stop.sh` to stop the server.
+[Open the workbench](http://127.0.0.1:8765) · Stop with `./stop.sh` · [Set up GPU annotation](#61-enable-ai-annotation-on-an-nvidia-gpu)
 
-### Practice manual annotation with the sample dataset
+Before upgrading, stop the server and back up `.egoflow/`.
 
-> 💡 The [nine-second tray transfer sample](examples/demo/transfer/) includes synthetic hand tracks. You can complete the steps below on a CPU because you label the actions by hand and skip model inference.
+### 4.3 Practice manual annotation with the sample dataset
 
-1. **Import** — Create an EgoDex dataset in **数据管理** and select [`examples/demo/transfer/`](examples/demo/transfer/).
+> 💡 The [nine-second tray transfer sample](examples/demo/transfer/) includes synthetic hand tracks. You can label the actions by hand without downloading model weights.
+
+1. **Import** — Create an EgoDex dataset in **数据管理** and select [`examples/demo/transfer/`](examples/demo/transfer/) (`/workspace/data/EgoFlow/examples/demo/transfer` with the default Docker setup).
 2. **Clean** — In **数据清洗**, create a task using the import snapshot and the main branch.
 3. **Label manually** — In **浏览样本**, label the three actions on the timeline as “Lift the case” (0–3 s), “Move it to tray B” (3–6 s) and “Set it down” (6–9 s). Save your edits.
 4. **Export** — Publish the latest snapshot in **版本历史**. Choose **训练导出 → EgoFlow Native → 单个动作**, verify the three records in the preview and click **生成训练包**.
 
-## Supported Formats
+## 5. Supported Formats
 
 | Format | Import | Export | What to check |
 | --- | :---: | :---: | --- |
@@ -133,9 +182,9 @@ Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Run `./stop.sh` to stop the
 
 [unsupported]: assets/readme/icons/unsupported.svg "Unsupported"
 
-For LeRobot export without model inference, stop the server, run `make sync EXTRAS='video trajectory analytics web'` and restart. Keep `models` in the list if you use local workers.
+For LeRobot export on a native installation, stop the server, run `make sync EXTRAS='video trajectory analytics web'` and restart. Keep `models` in the list if you use local workers.
 
-## Model Zoo
+## 6. Model Zoo
 
 Both workers use separate Python environments on Ubuntu 22.04 with NVIDIA CUDA. Measured peaks below come from individual runs on an **RTX 4090 D**. They vary with settings and input size.
 
@@ -146,9 +195,9 @@ Both workers use separate Python environments on Ubuntu 22.04 with NVIDIA CUDA. 
 
 The tested configurations reserve 10 GiB and 21 GiB respectively, plus a 512 MiB safety margin per worker. Measure your own workload before increasing batch sizes. The [Quick Start sample](examples/demo/transfer/) uses synthetic tracks, manual action labels and identity matrices for joint rotations, so it cannot measure inference performance.
 
-### Enable AI annotation on an NVIDIA GPU
+### 6.1 Enable AI annotation on an NVIDIA GPU
 
-Stop the server before changing dependencies. Enable model support, then install only the workers you need.
+For Docker, follow the [quick start](#41-docker-compose) to prepare model files. The steps below apply to native installations. Stop the server before installing the workers you need.
 
 ```bash
 ./stop.sh
@@ -160,16 +209,16 @@ make sync EXTRAS='video trajectory analytics web models'
 
 Restart with `./start.sh` and create a task in **数据标注**. Inspect predictions before releasing them. Closing the browser leaves tasks running. After a server restart, resume paused tasks from their task lists.
 
-## Documentation
+## 7. Documentation
 
 | Getting started | Working with data | Extending EgoFlow |
 | --- | --- | --- |
-| [Installation](#quick-start) | [Cleaning thresholds](examples/quality/cleaning.json) | [Application services](egoflow/application/) |
-| [Demo files](examples/demo/transfer/) | [Manual annotation](#practice-manual-annotation-with-the-sample-dataset) | [Dataset connectors](egoflow/connectors/) |
-| [Model setup](#model-zoo) | [Export requirements](#supported-formats) | [Processing operators](egoflow/operators/) |
+| [Docker Compose](#41-docker-compose) · [Native installation](#42-native-installation) | [Cleaning thresholds](examples/quality/cleaning.json) | [Application services](egoflow/application/) |
+| [Demo files](examples/demo/transfer/) | [Manual annotation](#43-practice-manual-annotation-with-the-sample-dataset) | [Dataset connectors](egoflow/connectors/) |
+| [Model setup](#6-model-zoo) | [Export requirements](#5-supported-formats) | [Processing operators](egoflow/operators/) |
 | [Local API reference](http://127.0.0.1:8765/docs) | [EgoCaptioner prompts](workers/egocaptioner/README.md) | [Export adapters](egoflow/infrastructure/exports/) |
 
-The API reference is available while the workbench is running. For startup errors, check `.egoflow/logs/workbench.log` and run `make db-status`. For videos the browser cannot decode, install FFmpeg with `libx264` for preview conversion.
+The API reference is available while the workbench is running. For Docker startup errors, run `docker compose logs`. For native installations, check `.egoflow/logs/workbench.log` and run `make db-status`. For videos the browser cannot decode, install FFmpeg with `libx264` for preview conversion.
 
 <details>
 <summary>Clean a directory from the Python CLI</summary>
@@ -188,7 +237,7 @@ Repeat `work` with the same ID to resume. The [example policy](examples/quality/
 
 </details>
 
-## Contributing
+## 8. Contributing
 
 For issues, include the input format, reproduction steps and expected and actual results. Use synthetic examples when recordings are private. For pull requests, describe the workflow you changed and add a regression test. A new format adapter should include a small input and a test that reads back the exported fields.
 
@@ -197,7 +246,7 @@ make check
 npm --prefix apps/web run check
 ```
 
-## Citation
+## 9. Citation
 
 If you use EgoFlow in research, cite the software version you ran. Include the release or commit identifier in your experiment notes.
 
@@ -210,10 +259,10 @@ If you use EgoFlow in research, cite the software version you ran. Include the r
 }
 ```
 
-## Acknowledgements
+## 10. Acknowledgements
 
 Thanks to [Apple EgoDex](https://github.com/apple-aiml-research/ml-egodex) and [Hugging Face LeRobot](https://github.com/huggingface/lerobot) for their dataset tools, and to [NVIDIA IsaacCapture](https://github.com/NVIDIA/IsaacCapture) and [EgoCaptioner](https://github.com/cactusqq/EgoCaptioner) for the models and inference work behind the integrations.
 
-## License
+## 11. License
 
 EgoFlow’s original code is available under [Apache 2.0](LICENSE). The EgoHand v1 weights use OpenMDW 1.1 and the EgoCaptioner checkpoint uses Apache 2.0. Other components and datasets retain their own terms. See the [EgoHand third-party notices](workers/egohand/src/egoflow_egohand_worker/upstream/THIRD_PARTY_LICENSES.md) and [EgoCaptioner source record](workers/egocaptioner/src/egoflow_egocaptioner_worker/upstream/manifest.json).

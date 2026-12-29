@@ -976,3 +976,10 @@ html:has(.tl[open]) {
   cursor: pointer;
   color: var(--ef-bluetext);
 }
+
+html:lang(en) #egoflow-app .tl .tl-actions {
+  gap: 5px;
+  & button {
+    padding-inline: 5px;
+  }
+}

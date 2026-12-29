@@ -1,4 +1,4 @@
-"""Run one loopback Uvicorn process for the server-owned task scheduler."""
+"""Run one Uvicorn process for the server-owned task scheduler."""
 
 import socket
 from collections.abc import Callable
@@ -24,12 +24,13 @@ def serve(
     port: int,
     *,
     static_root: Path,
+    bind_host: str = "127.0.0.1",
     picker_factory: Callable[[Path], DirectoryPicker] = create_directory_picker,
 ) -> None:
     app = create_app(settings, static_root, picker_factory=picker_factory)
     config = uvicorn.Config(
         app,
-        host="127.0.0.1",
+        host=bind_host,
         port=port,
         workers=1,
         access_log=False,
@@ -40,5 +41,5 @@ def serve(
     # An explicitly bound socket preserves port=0 for embedded callers and tests.
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
         listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        listener.bind(("127.0.0.1", port))
+        listener.bind((bind_host, port))
         WorkbenchServer(config).run(sockets=[listener])

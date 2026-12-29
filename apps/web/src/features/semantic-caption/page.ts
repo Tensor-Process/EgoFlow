@@ -3,7 +3,7 @@ import type { History } from '../versioning/model.js';
 import { inputKey, inputLabel, snapshotInputs } from '../../shared/tasks.js';
 import { chooseTarget, taskTarget } from '../versioning/task-target.js';
 import { openDialog, replaceContent, withBusyButton } from '../../shared/dom.js';
-import { formatNumber as num } from '../../shared/format.js';
+import { systemMessage, msg, setText, formatNumber as num } from '../../shared/format.js';
 import { PageLifecycle } from '../../shared/lifecycle.js';
 import { captionModes, createState, defaultMode, previewTarget } from './state.js';
 import { createTemplates } from './templates.js';
@@ -22,7 +22,7 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
     const target = root.querySelector<HTMLElement>('#sct-error');
     if (target) {
       target.hidden = false;
-      target.textContent = error instanceof Error ? error.message : String(error);
+      setText(target, error instanceof Error ? error.message : String(error));
     }
   }
   function later(token: number, callback: () => Promise<void>) {
@@ -67,7 +67,7 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
     const busy = root.querySelector<HTMLElement>('#sct-busy');
     if (busy) {
       busy.hidden = state.capacity.available;
-      busy.textContent = state.capacity.reason || '已有语义任务进行中';
+      setText(busy, systemMessage(state.capacity.reason) || msg('已有语义任务进行中'));
     }
   }
   async function refreshCapacity(token: number) {
@@ -108,11 +108,11 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
       replaceContent(
         root,
         templates.heading(
-          '语义标注预览',
+          msg('语义标注预览'),
           task.status === 'running'
-            ? '正在生成标注，首条样本完成后会自动打开候选预览。'
-            : '此任务尚未提交结果快照。',
-          templates.button('返回任务列表', 'back'),
+            ? msg('正在生成标注，首条样本完成后会自动打开候选预览。')
+            : msg('此任务尚未提交结果快照。'),
+          templates.button(msg('返回任务列表'), 'back'),
         ),
       );
       if (task.status === 'running') later(token, () => preview(token, identifier));
@@ -131,9 +131,9 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
       replaceContent(
         root,
         templates.heading(
-          '语义标注预览',
-          '此任务暂无可预览的已完成样本。',
-          templates.button('返回任务列表', 'back'),
+          msg('语义标注预览'),
+          msg('此任务暂无可预览的已完成样本。'),
+          templates.button(msg('返回任务列表'), 'back'),
         ),
       );
       return;
@@ -164,7 +164,7 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
     lifecycle.start();
     const token = state.epoch;
     state.lastList = '';
-    replaceContent(root, templates.heading('语义标注', '正在读取任务…'));
+    replaceContent(root, templates.heading(msg('语义标注'), msg('正在读取任务…')));
     try {
       if (view === 'create') {
         state.sourceId = '';
@@ -174,9 +174,9 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
         replaceContent(
           root,
           templates.heading(
-            '语义标注预览',
-            '正在读取任务…',
-            templates.button('返回任务列表', 'back'),
+            msg('语义标注预览'),
+            msg('正在读取任务…'),
+            templates.button(msg('返回任务列表'), 'back'),
           ),
         );
         await preview(token, taskId);
@@ -257,12 +257,14 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
       const v = state.versions.find((v) => inputKey(v) === field.value && v.selectable);
       state.sourceId = v?.id ?? '';
       state.requestKey = crypto.randomUUID();
-      root.querySelector('#sct-source-value')!.textContent = v
-        ? `${v.name} / ${inputLabel(v)}`
-        : '请选择数据集 / 快照';
-      root.querySelector('#sct-count')!.textContent = v
-        ? `已选择 ${num(v.sample_count)} 条样本`
-        : '';
+      setText(
+        root.querySelector('#sct-source-value')!,
+        v ? `${v.name} / ${inputLabel(v)}` : msg('请选择数据集 / 快照'),
+      );
+      setText(
+        root.querySelector('#sct-count')!,
+        v ? `${msg('已选择')} ${num(v.sample_count)} ${msg('条样本', v.sample_count)}` : '',
+      );
       chooseTarget(
         root,
         '#sct-snapshot',
@@ -277,7 +279,7 @@ export function createSemanticCaptionPage(root: HTMLElement, modal: HTMLDialogEl
     if (field.name === 'sct-mode') {
       state.mode = field.value as CaptionMode;
       state.requestKey = crypto.randomUUID();
-      root.querySelector('#sct-mode-note')!.textContent = captionModes[state.mode].note;
+      setText(root.querySelector('#sct-mode-note')!, captionModes[state.mode].note);
     }
     if (field.id === 'sct-language') {
       state.language = field.value;

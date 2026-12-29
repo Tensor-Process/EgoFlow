@@ -1,3 +1,4 @@
+import { msg, t, setText, setHtml, setAttr } from '../../shared/format.js';
 import { icon } from '../datasets/player.js';
 import { createAxis } from './axis.js';
 import {
@@ -35,7 +36,7 @@ export function createEditor(
     locked = false,
     contextEnded = false;
   function report(message: string, error = false) {
-    status.textContent = message;
+    setText(status, message);
     status.classList.toggle('tl-error', error);
   }
   function refresh() {
@@ -43,8 +44,8 @@ export function createEditor(
     const dirty = !!draft.operations().length;
     save.disabled = !dirty;
     find('[data-act=undo]').hidden = !dirty;
-    report(dirty ? '有未保存的修改' : '');
-    overview.textContent = draft.description || '任务指令待补标';
+    report(dirty ? msg('有未保存的修改') : '');
+    setText(overview, draft.description || msg('任务指令待补标'));
   }
   function mode() {
     for (const name of ['loop', 'context']) {
@@ -57,7 +58,7 @@ export function createEditor(
   }
   function draw() {
     const index = selected ? draft.segments.indexOf(selected) : -1;
-    panel.innerHTML = editorView(selected, index, draft.segments.length, gap, canEdit);
+    setHtml(panel, editorView(selected, index, draft.segments.length, gap, canEdit));
     find<HTMLButtonElement>('[data-act=before]').disabled = selected
       ? index === 0
       : !draft.segments.some((s) => s.end_us <= time);
@@ -127,7 +128,7 @@ export function createEditor(
     { seek, select, drag: changeTime, pause: player.pause },
     signal,
   );
-  overview.textContent = draft.description || '任务指令待补标';
+  setText(overview, draft.description || msg('任务指令待补标'));
   overviewField.value = draft.description;
   time = Math.min(time, base.duration_us);
   follow(true);
@@ -137,7 +138,7 @@ export function createEditor(
   overviewField.oninput = () => {
     draft.description = overviewField.value;
     refresh();
-    find('.tl-whole').textContent = draft.description || '任务指令待补标';
+    setText(find('.tl-whole'), draft.description || msg('任务指令待补标'));
   };
 
   panel.addEventListener(
@@ -214,8 +215,9 @@ export function createEditor(
       overview.hidden = editing;
       overviewField.hidden = !editing;
       const button = find('[data-act=overview]');
-      button.title = editing ? '收起任务指令编辑' : '编辑任务指令';
-      button.setAttribute('aria-label', button.title);
+      const label = editing ? msg('收起任务指令编辑') : msg('编辑任务指令');
+      setAttr(button, 'title', label);
+      setAttr(button, 'aria-label', label);
       button.innerHTML = icon(editing ? 'check2' : 'pencil');
       if (editing) overviewField.focus();
     }
@@ -246,7 +248,7 @@ export function createEditor(
       player.pause();
       seek(time + (name === 'rewind' ? -1 : 1) * 1e6);
     }
-    if (name === 'delete' && canEdit && confirm('删除当前动作？保存修订后生效。')) {
+    if (name === 'delete' && canEdit && confirm(t('删除当前动作？保存修订后生效。'))) {
       player.pause();
       unlock();
       const start = selected.start_us;

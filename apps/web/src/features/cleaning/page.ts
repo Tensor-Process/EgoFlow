@@ -1,7 +1,15 @@
 import { inputKey, inputLabel, snapshotInputs } from '../../shared/tasks.js';
 import { chooseTarget, taskTarget } from '../versioning/task-target.js';
 import { pickerKeyboard, replaceContent, withBusyButton, openDialog } from '../../shared/dom.js';
-import { escapeHtml as esc, formatNumber as num } from '../../shared/format.js';
+import {
+  systemMessage,
+  msg,
+  setText,
+  setHtml,
+  setAttr,
+  escapeHtml as esc,
+  formatNumber as num,
+} from '../../shared/format.js';
 import { PageLifecycle } from '../../shared/lifecycle.js';
 import { createState } from './state.js';
 import { createTemplates } from './templates.js';
@@ -21,12 +29,12 @@ export function createCleaningPage(root: HTMLElement, modal: HTMLDialogElement) 
     const box = root.querySelector<HTMLElement>('#ct-error');
     if (box) {
       box.hidden = false;
-      box.textContent = message;
+      setText(box, message);
     } else
       replaceContent(
         root,
         `<p role="alert">${esc(message)}</p>
-      ${templates.button('重新加载', 'reload')}`,
+      ${templates.button(msg('重新加载'), 'reload')}`,
       );
   }
   function later(token: number, callback: () => Promise<void>) {
@@ -77,7 +85,7 @@ export function createCleaningPage(root: HTMLElement, modal: HTMLDialogElement) 
     const hint = root.querySelector<HTMLElement>('#ct-busy');
     if (hint) {
       hint.hidden = state.capacity.available;
-      hint.textContent = state.capacity.reason || '已有清洗任务进行中';
+      setText(hint, systemMessage(state.capacity.reason) || msg('已有清洗任务进行中'));
     }
   }
   async function create(token: number) {
@@ -112,7 +120,7 @@ export function createCleaningPage(root: HTMLElement, modal: HTMLDialogElement) 
     state.creating = isCreate;
     const token = state.epoch;
     state.lastList = '';
-    replaceContent(root, '<p class="ct-muted" role="status">正在读取清洗任务…</p>');
+    replaceContent(root, `<p class="ct-muted" role="status">${msg('正在读取清洗任务…')}</p>`);
     try {
       if (state.creating) {
         state.sourceId = '';
@@ -132,7 +140,7 @@ export function createCleaningPage(root: HTMLElement, modal: HTMLDialogElement) 
       const picker = root.querySelector('#ct-picker')!;
       const cascade = picker.querySelector('.ct-cascade')!;
       const temp = document.createElement('div');
-      temp.innerHTML = templates.renderPicker();
+      setHtml(temp, templates.renderPicker());
       cascade.replaceWith(temp.querySelector('.ct-cascade')!);
     }
   });
@@ -227,12 +235,15 @@ export function createCleaningPage(root: HTMLElement, modal: HTMLDialogElement) 
       );
       const toggle = root.querySelector<HTMLButtonElement>('#ct-source-toggle')!;
       const label = `${v.name} / ${inputLabel(v)}`;
-      toggle.querySelector('#ct-source-value')!.textContent = label;
-      toggle.title = label;
+      setText(toggle.querySelector('#ct-source-value')!, label);
+      setAttr(toggle, 'title', label);
       toggle.setAttribute('aria-expanded', 'false');
       root.querySelector<HTMLElement>('#ct-picker')!.hidden = true;
       toggle.focus();
-      root.querySelector('#ct-inputnote')!.textContent = `已选择 ${num(v.sample_count)} 条样本`;
+      setText(
+        root.querySelector('#ct-inputnote')!,
+        `${msg('已选择')} ${num(v.sample_count)} ${msg('条样本', v.sample_count)}`,
+      );
       updateSubmit();
       return;
     }

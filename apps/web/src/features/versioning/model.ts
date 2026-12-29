@@ -1,7 +1,14 @@
 import { icon } from '../datasets/player.js';
 import type { EpisodeStats } from '../../shared/episode-stats.js';
 import type { EgoDexSummary } from '../datasets/types.js';
-import { branchLabel, escapeHtml, snapshotCode } from '../../shared/format.js';
+import {
+  systemMessage,
+  localDate,
+  msg,
+  branchLabel,
+  escapeHtml,
+  snapshotCode,
+} from '../../shared/format.js';
 import { requestJson } from '../../shared/api.js';
 export const esc = escapeHtml;
 export type Branch = {
@@ -146,24 +153,31 @@ export type Plan = {
   result_id: string | null;
 };
 export const labels: Record<string, string> = {
-  added: '新增样本',
-  removed: '移除样本',
-  hand: '手部标注',
-  semantic: '语义标注',
-  segments: '动作区间',
-  calibration: '标定',
-  camera_pair: '骨骼与标定',
-  sample: '样本',
-  samples: '仅合并样本',
-  annotations: '仅合并标注',
-  full: '完整合并',
-  union: '并集',
-  intersection: '交集',
-  target_only: '仅目标独有',
-  source_only: '仅来源独有',
+  added: msg('新增样本'),
+  removed: msg('移除样本'),
+  hand: msg('手部标注'),
+  semantic: msg('语义标注'),
+  segments: msg('动作区间'),
+  calibration: msg('标定'),
+  camera_pair: msg('骨骼与标定'),
+  sample: msg('样本'),
+  samples: msg('仅合并样本'),
+  annotations: msg('仅合并标注'),
+  full: msg('完整合并'),
+  union: msg('并集'),
+  intersection: msg('交集'),
+  target_only: msg('仅目标独有'),
+  source_only: msg('仅来源独有'),
 };
+// Only machine-issued operations have predictable summary text. Free-form
+// commit messages on edits, merges, restores and releases stay verbatim.
+export function snapshotMessage(s: Snapshot) {
+  return ['import', 'cleaning', 'semantic', 'hand', 'inherit'].includes(s.operation)
+    ? systemMessage(s.message)
+    : s.message;
+}
 export const code = (s: Snapshot) => snapshotCode(s.snapshot_no);
-export const date = (value: string) => new Date(value).toLocaleString('zh-CN', { hour12: false });
+export const date = (value: string) => localDate(value, true);
 export const branchName = (b: Branch) => esc(branchLabel(b.name));
 export const target = (b: Branch) => ({
   branch_id: b.id,
@@ -182,16 +196,20 @@ function picker(symbol: string, label: string, select: string) {
 }
 
 export function branchSelect(w: Workspace, compact = false) {
-  const select = `<select aria-label="当前分支" data-branch>${w.branchOptions()}</select>`;
+  const select = `<select aria-label="${msg('当前分支')}" data-branch>${w.branchOptions()}</select>`;
   return compact
-    ? picker('diagram-2', branchName(w.branch) + ' · 最新 ' + w.label(w.branch.head_id), select)
+    ? picker(
+        'diagram-2',
+        branchName(w.branch) + ` ${msg('· 最新')} ` + w.label(w.branch.head_id),
+        select,
+      )
     : select;
 }
 
 export function snapshotSelect(w: Workspace, compact = false) {
   const s = w.selected;
-  const select = `<select aria-label="浏览快照" data-snapshot>${w.snapshots(s.id)}</select>`;
-  return compact ? picker('layers', code(s) + ' · ' + esc(s.message), select) : select;
+  const select = `<select aria-label="${msg('浏览快照')}" data-snapshot>${w.snapshots(s.id)}</select>`;
+  return compact ? picker('layers', code(s) + ' · ' + esc(snapshotMessage(s)), select) : select;
 }
 
 const options = (list: { id: string; label: string }[], selected: string) =>
@@ -221,7 +239,7 @@ export class Workspace {
   }
   get(id: string) {
     const s = this.data.snapshots.find((s) => s.id === id);
-    if (!s) throw new Error('找不到快照');
+    if (!s) throw new Error(msg('找不到快照'));
     return s;
   }
   label(id: string) {
@@ -240,7 +258,7 @@ export class Workspace {
         label:
           code(s) +
           ' · ' +
-          esc(s.message) +
+          esc(snapshotMessage(s)) +
           this.branches
             .filter((b) => b.head_id === s.id)
             .map((b) => ' · ' + branchName(b))
@@ -253,7 +271,7 @@ export class Workspace {
     return options(
       this.branches.map((b) => ({
         id: b.id,
-        label: branchName(b) + ' · 最新 ' + this.label(b.head_id),
+        label: branchName(b) + ` ${msg('· 最新')} ` + this.label(b.head_id),
       })),
       this.branch.id,
     );

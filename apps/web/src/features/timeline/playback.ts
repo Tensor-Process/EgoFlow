@@ -1,3 +1,4 @@
+import { msg, setAttr } from '../../shared/format.js';
 import { createPlayer } from '../datasets/player.js';
 import { attachHands } from '../datasets/hand-overlay.js';
 import { clock, type Episode, type Interval } from './model.js';
@@ -36,7 +37,7 @@ export function playback(
       native ? 'egodex' : 'egohand',
       signal,
     );
-  else toggle.closest('label')!.title = '此快照没有手部标注';
+  else setAttr(toggle.closest('label')!, 'title', msg('此快照没有手部标注'));
   let cue: { mode: 'loop' | 'context'; range: Interval } | undefined;
   let frame = 0;
   let requested = 0;

@@ -1,3 +1,4 @@
+import { msg } from '../../shared/format.js';
 import { Workspace, branchName, button, esc, target, type Delta, type Plan } from './model.js';
 import { mergeBody } from './merge.js';
 
@@ -14,7 +15,7 @@ export async function openCommand(
       /* HTML */ `<form data-command="${cmd}" data-id="${id}" class="stack">
         ${fields}
         <div class="end">
-          ${button('取消', 'close')}<button class="ef-button ef-primary">${label}</button>
+          ${button(msg('取消'), 'close')}<button class="ef-button ef-primary">${label}</button>
         </div>
       </form>`,
     );
@@ -26,62 +27,62 @@ export async function openCommand(
     /></label>`;
   const pick = () =>
     /* HTML */ `<label
-      >选择快照<select name="snapshot_id">
+      >${msg('选择快照')}<select name="snapshot_id">
         ${w.snapshots(id)}
       </select></label
     >`;
   const message = (value: string) =>
     /* HTML */ `<label
-      >提交说明<input required name="message" maxlength="512" value="${esc(value)}"
+      >${msg('提交说明')}<input required name="message" maxlength="512" value="${esc(value)}"
     /></label>`;
   switch (cmd) {
     case 'branch':
-      form('新建分支', cmd, id, pick() + input('分支名称'), '创建分支');
+      form(msg('新建分支'), cmd, id, pick() + input(msg('分支名称')), msg('创建分支'));
       break;
     case 'rename':
-      form('重命名分支', cmd, id, input('分支名称', b!.name), '保存');
+      form(msg('重命名分支'), cmd, id, input(msg('分支名称'), b!.name), msg('保存'));
       break;
     case 'archive':
       form(
-        b!.archived ? '启用分支' : '归档分支',
+        b!.archived ? msg('启用分支') : msg('归档分支'),
         cmd,
         id,
-        '<p>' + branchName(b!) + ' 的快照将全部保留。</p>',
-        '确认',
+        '<p>' + branchName(b!) + ` ${msg('的快照将全部保留。')}</p>`,
+        msg('确认'),
       );
       break;
     case 'release-export':
     case 'release':
       form(
-        cmd === 'release-export' ? '发布后选择导出粒度' : '发布版本',
+        cmd === 'release-export' ? msg('发布后选择导出粒度') : msg('发布版本', 1),
         cmd,
         id,
         pick() +
-          input('版本名称') +
-          '<label>发布说明<textarea name="message" maxlength="512"></textarea></label><small>发布后不可更改指向的快照。</small>',
-        cmd === 'release-export' ? '发布并继续' : '确认发布',
+          input(msg('版本名称')) +
+          `<label>${msg('发布说明')}<textarea name="message" maxlength="512"></textarea></label><small>${msg('发布后不可更改指向的快照。')}</small>`,
+        cmd === 'release-export' ? msg('发布并继续') : msg('确认发布'),
       );
       break;
     case 'restore': {
       const changes = await w.request<Delta[]>(`/comparisons?left=${w.branch.head_id}&right=${id}`);
       form(
-        '恢复历史快照',
+        msg('恢复历史快照'),
         cmd,
         id,
-        /* HTML */ `<p>将${branchName(w.branch)}恢复至 ${w.label(id)} 的内容。涉及 ${changes.length} 条样本，所有中间快照仍可查看。</p>` +
-          message('恢复至 ' + w.label(id)),
-        '生成新快照',
+        /* HTML */ `<p>${msg('将')}${branchName(w.branch)}${msg('恢复至')} ${w.label(id)} ${msg('的内容。涉及')} ${changes.length} ${msg('条样本，所有中间快照仍可查看。')}</p>` +
+          message(`${msg('恢复到')} ` + w.label(id)),
+        msg('生成新快照'),
       );
       break;
     }
     case 'edit':
       form(
-        '提交语义修订',
+        msg('提交语义修订'),
         cmd,
         id,
-        /* HTML */ `<p>${branchName(w.branch)} · ${w.label(w.branch.head_id)}，共 ${editCount} 条修改</p>` +
-          message('人工修订语义描述'),
-        '提交快照',
+        /* HTML */ `<p>${branchName(w.branch)} · ${w.label(w.branch.head_id)}${msg('，共')} ${editCount} ${msg('条修改', editCount)}</p>` +
+          message(msg('人工修订语义描述')),
+        msg('提交快照'),
       );
       break;
   }

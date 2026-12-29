@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="26" viewBox="0 0 84 26">
+  <rect width="84" height="26" rx="6" fill="#202c40"/>
+  <g fill="#59c6ff">
+    <path d="M14 5h2.4v2.2H14zM11 8h2.4v2.2H11zM14 8h2.4v2.2H14zM8 11h2.4v2.2H8zM11 11h2.4v2.2H11zM14 11h2.4v2.2H14zM17 11h2.4v2.2H17z"/>
+    <path d="M6.5 14h12c1.1 0 2-.2 2.8-.8-.7-1.1-.7-2.3-.3-3.5 1.3.5 2.1 1.4 2.4 2.6 1-.2 2-.1 3 .4-.5 1.4-1.9 2.2-3.7 2.2-1.8 4-5.1 6-9.3 6-4.3 0-6.6-2.4-6.9-6.9Z"/>
+  </g>
+  <text x="32" y="17.5" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" fill="#fff">Docker</text>
+</svg>

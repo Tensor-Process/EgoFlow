@@ -162,6 +162,7 @@ import sys
 from pathlib import Path
 from urllib.request import ProxyHandler, build_opener
 
+import pynvml
 from egoflow.core.storage_config import LocalStorageConfig
 from egoflow.entrypoints.http.app import create_app
 
@@ -190,6 +191,9 @@ try:
         assert response.read() == b'installed workbench'
     with opener.open(base + '/api/datasets', timeout=10) as response:
         assert json.load(response) == {'datasets': []}
+    with opener.open(base + '/api/model-status', timeout=10) as response:
+        status = json.load(response)
+        assert 'gpus' in status and 'telemetry_error' in status
 finally:
     process.terminate()
     process.communicate(timeout=15)

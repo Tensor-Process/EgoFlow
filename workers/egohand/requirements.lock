@@ -165,6 +165,8 @@ nvidia-cufile==1.17.1.22
     # via
     #   -c /tmp/egohand-tested-constraints.txt
     #   cuda-toolkit
+nvidia-curand==10.4.2.66
+    # via egoflow-egohand-worker (workers/egohand/pyproject.toml)
 nvidia-cusolver==12.2.0.11
     # via
     #   -c /tmp/egohand-tested-constraints.txt

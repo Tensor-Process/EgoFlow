@@ -1,5 +1,14 @@
 import { ApiError, requestJson } from '../../shared/api.js';
-import { branchLabel, escapeHtml as esc, snapshotCode } from '../../shared/format.js';
+import {
+  msg,
+  t,
+  setAttr,
+  setHtml,
+  setText,
+  branchLabel,
+  escapeHtml as esc,
+  snapshotCode,
+} from '../../shared/format.js';
 import {
   isDerived,
   episodeCount,
@@ -15,7 +24,7 @@ import { shell, workspace } from './view.js';
 
 export type CandidateIndex = {
   taskId: string;
-  partial: string;
+  partial: 'paused' | 'terminated' | '';
   members: Pick<Item, 'item_id' | 'normalization_id'>[];
 };
 type PreviewOptions = {
@@ -40,8 +49,8 @@ export function openTimeline(options: PreviewOptions) {
   let route = location.href;
   const dialog = document.createElement('dialog');
   dialog.className = 'tl';
-  dialog.setAttribute('aria-label', '语义标注预览');
-  dialog.innerHTML = shell(!!candidates);
+  setAttr(dialog, 'aria-label', msg('语义标注预览'));
+  setHtml(dialog, shell(!!candidates));
   document.getElementById('egoflow-app')!.append(dialog);
   const find = <T extends HTMLElement = HTMLElement>(selector: string) =>
     dialog.querySelector<T>(selector)!;
@@ -83,31 +92,42 @@ export function openTimeline(options: PreviewOptions) {
     if (signal.aborted) return;
     const message = error instanceof Error ? error.message : String(error);
     if (popup.open) {
-      find('.tl-pop [role=alert]').textContent = message;
+      setText(find('.tl-pop [role=alert]'), message);
     } else if (editor) {
       const hint =
         error instanceof ApiError && error.status === 409
-          ? '。修改仍保留在本页，可从当前快照新建分支。'
+          ? msg('。修改仍保留在本页，可从当前快照新建分支。')
           : '';
       editor.report(message + hint, true);
       if (hint && !dialog.querySelector('[data-act=fork]')) {
         const fork = document.createElement('button');
-        fork.textContent = '新建分支';
+        setText(fork, msg('新建分支'));
         fork.dataset.act = 'fork';
         find('.tl-panel footer').append(fork);
       }
     } else {
-      body.innerHTML = `<div class="tl-empty" role="alert">${esc(message)} <button data-act="retry">重试</button></div>`;
+      setHtml(
+        body,
+        `<div class="tl-empty" role="alert">${esc(message)} <button data-act="retry">${msg('重试')}</button></div>`,
+      );
     }
   }
   function header() {
     const b = branch();
-    find('.tl-location').textContent =
+    setText(
+      find('.tl-location'),
       history.name +
-      (candidates?.partial ? '　/　部分结果' : candidates ? '　/　候选预览' : '　/　语义标注预览');
-    find('.tl-version').textContent =
-      (candidates ? '候选 · 输入 ' : b ? branchLabel(b.name) + ' / ' : '') +
-      snapshotCode(snap()!.snapshot_no);
+        (candidates?.partial
+          ? `　${msg('/　部分结果')}`
+          : candidates
+            ? `　${msg('/　候选预览')}`
+            : `　${msg('/　语义标注预览')}`),
+    );
+    setText(
+      find('.tl-version'),
+      (candidates ? `${msg('候选 · 输入')} ` : b ? branchLabel(b.name) + ' / ' : '') +
+        snapshotCode(snap()!.snapshot_no),
+    );
     find('.tl-name span').textContent = index + 1 + ' / ' + count();
   }
   async function load(next: number, time = 0, notice = ''): Promise<void> {
@@ -116,10 +136,10 @@ export function openTimeline(options: PreviewOptions) {
     const scope = session.signal;
     editor = undefined;
     retry = undefined;
-    body.innerHTML = '<div class="tl-empty" role="status">正在读取时间轴…</div>';
+    setHtml(body, `<div class="tl-empty" role="status">${msg('正在读取时间轴…')}</div>`);
     find('.tl-name strong').textContent = '';
     const snapshot = snap();
-    if (!snapshot || !count()) throw new Error('该快照没有可预览的样本');
+    if (!snapshot || !count()) throw new Error(msg('该快照没有可预览的样本'));
     index = Math.min(Math.max(next, 0), count() - 1);
     const pathFor = (snapshotId: string) => api + '/snapshots/' + encodeURIComponent(snapshotId);
     let item: Pick<Item, 'item_id' | 'normalization_id' | 'projected_segments' | 'snapshot_id'>;
@@ -131,7 +151,7 @@ export function openTimeline(options: PreviewOptions) {
       if (index >= page.total && page.total) return load(page.total - 1);
       item = page.items[0];
     }
-    if (!item) throw new Error('找不到该快照成员');
+    if (!item) throw new Error(msg('找不到该快照成员'));
     header();
     const source = item.snapshot_id ?? sid;
     const path = pathFor(source) + '/samples/' + encodeURIComponent(item.item_id);
@@ -139,21 +159,27 @@ export function openTimeline(options: PreviewOptions) {
     const ep = await requestJson<Episode>(path + '/timeline' + query, { signal: scope });
     if (scope.aborted) return;
     if (ep.item_id !== item.item_id || ep.snapshot_id !== source)
-      throw new Error('快照与当前成员不匹配');
+      throw new Error(msg('快照与当前成员不匹配'));
     if (item.projected_segments) {
       ep.segments = item.projected_segments;
       ep.segment_set_id = null;
-      find('.tl-version').title =
-        '完整视频、手部和标定来自 ' +
-        snapshotCode(history.snapshots.find((s) => s.id === source)!.snapshot_no);
-    } else find('.tl-version').title = '';
+      setAttr(
+        find('.tl-version'),
+        'title',
+        `${msg('完整视频、手部和标定来自')} ` +
+          snapshotCode(history.snapshots.find((s) => s.id === source)!.snapshot_no),
+      );
+    } else setAttr(find('.tl-version'), 'title', '');
     find('.tl-name strong').textContent = ep.sample_name;
     find('.tl-name strong').title = ep.sample_name;
     const editable = projected() || !!branch();
-    const candidateNotice = candidates?.partial
-      ? `任务${candidates.partial} · 部分结果只读`
-      : '模型候选 · 只读，尚未提交快照';
-    body.innerHTML = workspace(editable, candidates ? candidateNotice : undefined);
+    const candidateNotice =
+      candidates?.partial === 'paused'
+        ? msg('任务已暂停 · 部分结果只读')
+        : candidates?.partial === 'terminated'
+          ? msg('任务已终止 · 部分结果只读')
+          : msg('模型候选 · 只读，尚未提交快照');
+    setHtml(body, workspace(editable, candidates ? candidateNotice : undefined));
     editor = createEditor(
       dialog,
       ep,
@@ -175,20 +201,20 @@ export function openTimeline(options: PreviewOptions) {
   function promptEpisodeBranch(next?: () => Promise<void>) {
     editor?.draft.validate();
     afterFork = next;
-    const proposed = '区间标注-' + snapshotCode(snap()!.snapshot_no);
+    const proposed = t('区间标注-') + snapshotCode(snap()!.snapshot_no);
     let name = proposed;
     for (let i = 2; history.branches.some((b) => b.name === name); i++) name = proposed + '-' + i;
     pop(
-      '保存为 Episode 分支',
-      `<p>将完整视频、长程任务和当前快照的动作区间保存到新分支。原分支和切片保持不变。</p>
-      <label>新分支名称<input maxlength="80" value="${esc(name)}" required autofocus></label>
-      <div><button data-act="cancel">取消</button><button class="tl-primary" data-act="save-episodes">创建分支并保存</button></div>`,
+      msg('保存为 Episode 分支'),
+      `<p>${msg('将完整视频、长程任务和当前快照的动作区间保存到新分支。原分支和切片保持不变。')}</p>
+      <label>${msg('新分支名称')}<input maxlength="80" value="${esc(name)}" required autofocus></label>
+      <div><button data-act="cancel">${msg('取消')}</button><button class="tl-primary" data-act="save-episodes">${msg('创建分支并保存')}</button></div>`,
     );
   }
   async function saveEpisodes() {
     if (!editor) return;
     const name = find<HTMLInputElement>('.tl-pop input').value.trim();
-    if (!name) throw new Error('请填写分支名称');
+    if (!name) throw new Error(msg('请填写分支名称'));
     const { draft, time } = editor;
     const command = { name, item_id: draft.base.item_id, operations: draft.operations() };
     const signature = JSON.stringify(command);
@@ -207,7 +233,7 @@ export function openTimeline(options: PreviewOptions) {
     sid = result.head_id;
     projectedCount = undefined;
     popup.close();
-    await load(index, time, '已保存到 ' + snapshotCode(snap()!.snapshot_no));
+    await load(index, time, `${msg('已保存到')} ` + snapshotCode(snap()!.snapshot_no));
     if (!signal.aborted) await afterFork?.();
     afterFork = undefined;
   }
@@ -218,7 +244,7 @@ export function openTimeline(options: PreviewOptions) {
     const { draft } = active;
     draft.validate();
     const dest = branch();
-    if (!dest) throw new Error('历史快照只读，请先新建分支');
+    if (!dest) throw new Error(msg('历史快照只读，请先新建分支'));
     const command = {
       branch_id: dest.id,
       revision: dest.revision,
@@ -230,7 +256,7 @@ export function openTimeline(options: PreviewOptions) {
     };
     const signature = JSON.stringify(command);
     if (retry?.signature !== signature) retry = { signature, id: crypto.randomUUID() };
-    active.report('正在保存…');
+    active.report(msg('正在保存…'));
     const result = await requestJson<Receipt>(api + '/annotation-edits', {
       body: { ...command, request_id: retry.id },
     });
@@ -242,12 +268,14 @@ export function openTimeline(options: PreviewOptions) {
     await load(
       index,
       active.time,
-      result.changed ? '已保存到 ' + snapshotCode(snap()!.snapshot_no) : '内容无变化',
+      result.changed
+        ? `${msg('已保存到')} ` + snapshotCode(snap()!.snapshot_no)
+        : msg('内容无变化'),
     );
   }
   function pop(title: string, content: string) {
     editor?.pause();
-    popup.innerHTML = `<h2>${title}</h2>${content}<p role="alert"></p>`;
+    setHtml(popup, `<h2>${title}</h2>${content}<p role="alert"></p>`);
     popup.showModal();
   }
   let proceed: (() => Promise<void>) | undefined;
@@ -255,8 +283,8 @@ export function openTimeline(options: PreviewOptions) {
     if (!editor?.dirty) return next();
     proceed = next;
     pop(
-      '有未保存的标注修订',
-      '<p>切换前可以将修改保存到新快照。</p><div><button data-act="cancel">取消</button><button data-act="discard">放弃修改</button><button data-act="save-go" class="tl-primary">保存并继续</button></div>',
+      msg('有未保存的标注修订'),
+      `<p>${msg('切换前可以将修改保存到新快照。')}</p><div><button data-act="cancel">${msg('取消')}</button><button data-act="discard">${msg('放弃修改')}</button><button data-act="save-go" class="tl-primary">${msg('保存并继续')}</button></div>`,
     );
   }
   async function splitPreview() {
@@ -269,7 +297,7 @@ export function openTimeline(options: PreviewOptions) {
         openSplit(popup, api, history, editor.draft.base, branch(), signal);
     });
     if (editor.dirty && popup.open)
-      find('.tl-pop [data-act=discard]').textContent = '放弃修改并使用已保存版本';
+      setText(find('.tl-pop [data-act=discard]'), msg('放弃修改并使用已保存版本'));
   }
   async function action(name: string) {
     switch (name) {
@@ -281,7 +309,7 @@ export function openTimeline(options: PreviewOptions) {
       case 'retry':
         return load(index);
       case 'undo':
-        if (confirm('放弃本条样本的所有未保存修改？')) return load(index, editor?.time);
+        if (confirm(t('放弃本条样本的所有未保存修改？'))) return load(index, editor?.time);
         return;
       case 'save':
         if (projected()) return promptEpisodeBranch();
@@ -292,13 +320,13 @@ export function openTimeline(options: PreviewOptions) {
         return splitPreview();
       case 'fork':
         pop(
-          '从当前快照新建分支',
-          '<label>新分支名称<input required maxlength="80" autofocus></label><div><button data-act="cancel">取消</button><button class="tl-primary" data-act="create-branch">新建分支</button></div>',
+          msg('从当前快照新建分支'),
+          `<label>${msg('新分支名称')}<input required maxlength="80" autofocus></label><div><button data-act="cancel">${msg('取消')}</button><button class="tl-primary" data-act="create-branch">${msg('新建分支')}</button></div>`,
         );
         return;
       case 'create-branch': {
         const name = find<HTMLInputElement>('.tl-pop input').value.trim();
-        if (!name) throw new Error('请填写分支名称');
+        if (!name) throw new Error(msg('请填写分支名称'));
         const result = await requestJson<{ id: string }>(api + '/branches', {
           body: { snapshot_id: sid, name },
         });
@@ -310,10 +338,10 @@ export function openTimeline(options: PreviewOptions) {
         if (editor?.dirty) {
           header();
           find('[data-act=fork]').remove();
-          editor.report('已新建分支，请保存修订');
+          editor.report(msg('已新建分支，请保存修订'));
           return;
         }
-        return load(index, editor?.time, '已新建分支');
+        return load(index, editor?.time, msg('已新建分支'));
       }
       case 'cancel':
         popup.close();
@@ -379,7 +407,7 @@ export function openTimeline(options: PreviewOptions) {
     'hashchange',
     (e) => {
       if (leaving || (!busy && !editor?.dirty)) return;
-      if (!busy && confirm('尚有未保存的标注修订，确认放弃并离开？')) return;
+      if (!busy && confirm(t('尚有未保存的标注修订，确认放弃并离开？'))) return;
       e.stopImmediatePropagation();
       window.history.replaceState(null, '', route);
     },

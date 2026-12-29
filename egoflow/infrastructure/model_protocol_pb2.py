@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n+egoflow/infrastructure/model_protocol.proto\x12\x10\x65goflow.model.v1\"\x0f\n\rHealthRequest\"{\n\x0bHealthReply\x12\x10\n\x08model_id\x18\x01 \x01(\t\x12\x16\n\x0emodel_revision\x18\x02 \x01(\t\x12\x19\n\x11model_instance_id\x18\x03 \x01(\t\x12\x1a\n\x12server_instance_id\x18\x04 \x01(\t\x12\x0b\n\x03pid\x18\x05 \x01(\x03\"Q\n\x0cInferRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\x19\n\x11model_instance_id\x18\x02 \x01(\t\x12\x12\n\ninput_json\x18\x03 \x01(\t\">\n\nInferReply\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\x1c\n\x14result_manifest_path\x18\x02 \x01(\t2\x9e\x01\n\x0bModelWorker\x12H\n\x06Health\x12\x1f.egoflow.model.v1.HealthRequest\x1a\x1d.egoflow.model.v1.HealthReply\x12\x45\n\x05Infer\x12\x1e.egoflow.model.v1.InferRequest\x1a\x1c.egoflow.model.v1.InferReplyb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n+egoflow/infrastructure/model_protocol.proto\x12\x10\x65goflow.model.v1\"\x0f\n\rHealthRequest\"\xac\x01\n\x0bHealthReply\x12\x10\n\x08model_id\x18\x01 \x01(\t\x12\x16\n\x0emodel_revision\x18\x02 \x01(\t\x12\x19\n\x11model_instance_id\x18\x03 \x01(\t\x12\x1a\n\x12server_instance_id\x18\x04 \x01(\t\x12\x0b\n\x03pid\x18\x05 \x01(\x03\x12\x1d\n\x15resident_tensor_bytes\x18\x06 \x01(\x04\x12\x10\n\x08host_pid\x18\x07 \x01(\x03\"Q\n\x0cInferRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\x19\n\x11model_instance_id\x18\x02 \x01(\t\x12\x12\n\ninput_json\x18\x03 \x01(\t\">\n\nInferReply\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\x1c\n\x14result_manifest_path\x18\x02 \x01(\t2\x9e\x01\n\x0bModelWorker\x12H\n\x06Health\x12\x1f.egoflow.model.v1.HealthRequest\x1a\x1d.egoflow.model.v1.HealthReply\x12\x45\n\x05Infer\x12\x1e.egoflow.model.v1.InferRequest\x1a\x1c.egoflow.model.v1.InferReplyb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -33,12 +33,12 @@ if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_HEALTHREQUEST']._serialized_start=65
   _globals['_HEALTHREQUEST']._serialized_end=80
-  _globals['_HEALTHREPLY']._serialized_start=82
-  _globals['_HEALTHREPLY']._serialized_end=205
-  _globals['_INFERREQUEST']._serialized_start=207
-  _globals['_INFERREQUEST']._serialized_end=288
-  _globals['_INFERREPLY']._serialized_start=290
-  _globals['_INFERREPLY']._serialized_end=352
-  _globals['_MODELWORKER']._serialized_start=355
-  _globals['_MODELWORKER']._serialized_end=513
+  _globals['_HEALTHREPLY']._serialized_start=83
+  _globals['_HEALTHREPLY']._serialized_end=255
+  _globals['_INFERREQUEST']._serialized_start=257
+  _globals['_INFERREQUEST']._serialized_end=338
+  _globals['_INFERREPLY']._serialized_start=340
+  _globals['_INFERREPLY']._serialized_end=402
+  _globals['_MODELWORKER']._serialized_start=405
+  _globals['_MODELWORKER']._serialized_end=563
 # @@protoc_insertion_point(module_scope)

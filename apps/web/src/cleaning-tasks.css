@@ -1272,3 +1272,16 @@
     }
   }
 }
+
+html:lang(en)
+  #egoflow-app
+  .ef-task-list
+  .ct-rowactions
+  .ef-button:is([data-clean='details'], [data-hand='details'], [data-caption='details']) {
+  padding-inline: 8px;
+}
+@container tasks (width >= 716px) {
+  html:lang(en) #egoflow-app .ef-task-list .ct-table th:last-child {
+    width: max(12%, 112px + 2 * var(--gutter));
+  }
+}

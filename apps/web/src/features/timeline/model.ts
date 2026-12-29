@@ -1,3 +1,4 @@
+import { msg } from '../../shared/format.js';
 // All editable coordinates are integer microseconds on the episode-local clock.
 export type Interval = { start_us: number; end_us: number };
 export type Edge = keyof Interval;
@@ -45,12 +46,12 @@ export function clock(us: number, precision = 3) {
 }
 export function parseTime(text: string) {
   const match = /^(?:(\d+):([0-5]?\d)|(\d+))(?:\.(\d{1,6}))?$/.exec(text.trim());
-  if (!match) throw new Error('请输入分:秒.毫秒，或直接输入秒数');
+  if (!match) throw new Error(msg('请输入分:秒.毫秒，或直接输入秒数'));
   const [, minutes, seconds, total, fraction] = match;
   const us =
     (total ? Number(total) : Number(minutes) * 60 + Number(seconds)) * 1e6 +
     Number((fraction ?? '').padEnd(6, '0'));
-  if (!Number.isSafeInteger(us)) throw new Error('时间超出有效范围');
+  if (!Number.isSafeInteger(us)) throw new Error(msg('时间超出有效范围'));
   return us;
 }
 export const contains = (s: Interval, time: number) => s.start_us <= time && time < s.end_us;
@@ -103,9 +104,9 @@ export class Draft {
   adjust(s: Segment, range: Interval) {
     const { start_us: a, end_us: b } = range;
     if (a < 0 || b > this.base.duration_us || a >= b)
-      throw new Error('起点必须早于终点，且不能超出长程任务');
+      throw new Error(msg('起点必须早于终点，且不能超出长程任务'));
     if (this.segments.some((x) => x !== s && x.track === s.track && x.start_us < b && x.end_us > a))
-      throw new Error('与同一轨道的动作重叠，请先调整相邻边界');
+      throw new Error(msg('与同一轨道的动作重叠，请先调整相邻边界'));
     s.start_us = a;
     s.end_us = b;
     this.segments.sort(order);
@@ -137,8 +138,8 @@ export class Draft {
     return ops;
   }
   validate() {
-    if (this.base.description && !this.description.trim()) throw new Error('任务指令不能为空');
+    if (this.base.description && !this.description.trim()) throw new Error(msg('任务指令不能为空'));
     const empty = this.segments.findIndex((s) => !s.description.trim());
-    if (empty >= 0) throw new Error('请填写第 ' + (empty + 1) + ' 个动作的描述');
+    if (empty >= 0) throw new Error(`${msg('请填写第')} ${empty + 1} ${msg('个动作的描述')}`);
   }
 }

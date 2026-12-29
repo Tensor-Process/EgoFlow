@@ -1,3 +1,4 @@
+import { msg, t, setHtml, setText } from '../../shared/format.js';
 import { ApiError, requestJson } from '../../shared/api.js';
 import {
   branchName,
@@ -36,14 +37,14 @@ type Plan = {
   overlap_us: number;
 };
 const reasons: Record<string, string> = {
-  other_track: '其他轨道',
-  rejected: '已拒绝',
-  needs_review: '待复核',
-  not_approved: '未通过',
-  no_description: '无有效描述',
-  out_of_range: '越界',
-  no_frame: '区间内无帧',
-  unchecked: '未勾选',
+  other_track: msg('其他轨道'),
+  rejected: msg('已拒绝'),
+  needs_review: msg('待复核'),
+  not_approved: msg('未通过'),
+  no_description: msg('无有效描述'),
+  out_of_range: msg('越界'),
+  no_frame: msg('区间内无帧'),
+  unchecked: msg('未勾选'),
 };
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
@@ -61,15 +62,17 @@ export function openSplit(
   const url = (snapshot: string, id?: string) =>
     `#/datasets/${history.id}/samples?` +
     new URLSearchParams({ snapshot, ...(id ? { branch: id } : {}) });
-  const proposed = '动作-' + base;
+  const proposed = t('动作-') + base;
   let name = proposed;
   for (let n = 2; history.branches.some((b) => b.name === name); n++) name = proposed + '-' + n;
   popup.classList.add('tl-split');
-  popup.innerHTML = `<h2>拆分为独立样本</h2>
-    <p>${base}　${esc(ep.sample_name)} · 方案 ${esc(ep.segment_set_id?.slice(0, 8) || '未标注')}</p>
+  setHtml(
+    popup,
+    `<h2>${msg('拆分为独立样本')}</h2>
+    <p>${base}　${esc(ep.sample_name)} ${msg('· 方案')} ${esc(ep.segment_set_id?.slice(0, 8) || msg('未标注'))}</p>
     ${
       derived.length
-        ? `<details><summary>查看派生快照 · ${derived.length}</summary>${derived
+        ? `<details><summary>${msg('查看派生快照 ·')} ${derived.length}</summary>${derived
             .map((s) => {
               const head = history.branches.find((b) => !b.archived && b.head_id === s.id);
               return link(
@@ -77,7 +80,7 @@ export function openSplit(
                 code(s) +
                   ' · ' +
                   s.sample_count +
-                  ' 个动作' +
+                  ` ${msg('个动作', s.sample_count)}` +
                   (head ? ' · ' + branchName(head) : ''),
               );
             })
@@ -85,22 +88,23 @@ export function openSplit(
         : ''
     }
     <section class="tl-filters">
-      <label>拆分范围<select name="scope"><option value="one">当前 Episode</option>
-        <option value="some">勾选 Episode</option><option value="all">全部 Episode</option></select></label>
-      <label>纳入动作<select name="review"><option value="default">排除待复核与已拒绝</option>
-        <option value="approved">仅已通过</option><option value="all">包括待复核</option></select></label>
-      <label>动作轨道<select name="track"><option value="">全部轨道</option></select></label>
+      <label>${msg('拆分范围')}<select name="scope"><option value="one">${msg('当前 Episode')}</option>
+        <option value="some">${msg('勾选 Episode')}</option><option value="all">${msg('全部 Episode')}</option></select></label>
+      <label>${msg('纳入动作')}<select name="review"><option value="default">${msg('排除待复核与已拒绝')}</option>
+        <option value="approved">${msg('仅已通过')}</option><option value="all">${msg('包括待复核')}</option></select></label>
+      <label>${msg('动作轨道')}<select name="track"><option value="">${msg('全部轨道')}</option></select></label>
     </section>
     <section class="tl-choices" hidden></section>
     <section class="tl-summary" aria-live="polite"><strong class="tl-estimate"></strong><p></p><small></small></section>
-    <ol aria-label="选择动作"></ol>
+    <ol aria-label="${msg('选择动作')}"></ol>
     <section class="tl-filters">
-      <label>输出位置<select name="dest"><option value="fork">新建分支并提交快照</option>
-        ${branch ? `<option value="current">提交到当前分支 · ${branchName(branch)}</option>` : ''}</select></label>
-      <label>新分支名称<input name="fork" maxlength="80" value="${esc(name)}"></label>
+      <label>${msg('输出位置')}<select name="dest"><option value="fork">${msg('新建分支并提交快照')}</option>
+        ${branch ? `<option value="current">${msg('提交到当前分支 ·')} ${branchName(branch)}</option>` : ''}</select></label>
+      <label>${msg('新分支名称')}<input name="fork" maxlength="80" value="${esc(name)}"></label>
     </section>
     <small class="tl-effect"></small><p role="alert"></p>
-    <div><button data-act="cancel">返回预览</button><button class="tl-primary" data-confirm disabled>确认拆分</button></div>`;
+    <div><button data-act="cancel">${msg('返回预览')}</button><button class="tl-primary" data-confirm disabled>${msg('确认拆分')}</button></div>`,
+  );
   const find = <T extends HTMLElement = HTMLElement>(q: string) => popup.querySelector<T>(q)!;
   const select = (name: string) => find<HTMLSelectElement>(`select[name=${name}]`);
   const scope = select('scope'),
@@ -124,12 +128,22 @@ export function openSplit(
   function refresh() {
     const create = dest.value === 'fork';
     fork.parentElement!.hidden = !create;
-    find('.tl-effect').textContent = create
-      ? '只引用源视频。原分支和父快照保持不变。'
-      : '当前分支将切换为动作样本。原 Episode 仍保留在历史快照中。';
+    setText(
+      find('.tl-effect'),
+      create
+        ? msg('只引用源视频。原分支和父快照保持不变。')
+        : msg('当前分支将切换为动作样本。原 Episode 仍保留在历史快照中。'),
+    );
     const count = ready?.plan.actions.length || 0;
     confirm.disabled = writing || !count || (create && !fork.value.trim());
-    confirm.textContent = writing ? '正在提交…' : count ? `创建 ${count} 个动作样本` : '确认拆分';
+    setText(
+      confirm,
+      writing
+        ? msg('正在提交…')
+        : count
+          ? `${msg('创建')} ${count} ${msg('个动作样本', count)}`
+          : msg('确认拆分'),
+    );
   }
   async function estimate(recheck = false) {
     pending?.abort();
@@ -144,7 +158,7 @@ export function openSplit(
       scope.value === 'some' ? checked(choices, true) : scope.value === 'one' ? [ep.item_id] : null;
     if (!recheck) list.replaceChildren();
     if (ids && !ids.length && choices.childElementCount) {
-      summary.textContent = '请至少勾选一个 Episode';
+      setText(summary, msg('请至少勾选一个 Episode'));
       return;
     }
     const selection = {
@@ -154,7 +168,7 @@ export function openSplit(
       track: track.value || null,
       excluded_revisions: checked(list, false),
     };
-    summary.textContent = '正在核对动作与视频帧…';
+    setText(summary, msg('正在核对动作与视频帧…'));
     try {
       const plan = await requestJson<Plan>(api + '/segment-splits/preview', {
         body: selection,
@@ -162,41 +176,55 @@ export function openSplit(
       });
       if (req.aborted || signal.aborted) return;
       if (!choices.childElementCount)
-        choices.innerHTML = plan.episodes
-          .map(
-            (e) =>
-              `<label><input type="checkbox" value="${esc(e.item_id)}" ${ep.item_id === e.item_id ? 'checked' : ''}>${esc(e.name)} · ${e.count} 个动作 · ${esc(e.segment_set_id?.slice(0, 8) || '无区间')}</label>`,
-          )
-          .join('');
+        setHtml(
+          choices,
+          plan.episodes
+            .map(
+              (e) =>
+                `<label><input type="checkbox" value="${esc(e.item_id)}" ${ep.item_id === e.item_id ? 'checked' : ''}>${esc(e.name)} · ${e.count} ${msg('个动作 ·', e.count)} ${esc(e.segment_set_id?.slice(0, 8) || msg('无区间'))}</label>`,
+            )
+            .join(''),
+        );
       if (!recheck) {
-        track.innerHTML =
-          '<option value="">全部轨道</option>' +
-          plan.tracks.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+        setHtml(
+          track,
+          `<option value="">${msg('全部轨道')}</option>` +
+            plan.tracks.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join(''),
+        );
         track.value = selection.track || '';
         const names = new Map(plan.episodes.map((e) => [e.item_id, e.name]));
-        list.innerHTML = plan.actions
-          .map(
-            (a) => `<li><label><input type="checkbox" value="${esc(a.revision_id)}" checked>
-          <span>${esc(a.description)}<small>${esc(names.get(a.item_id) || '')} · ${esc(a.track)} · ${clock(a.start_us)} – ${clock(a.end_us)} · ${a.stop_frame - a.first_frame} 帧</small></span></label></li>`,
-          )
-          .join('');
+        setHtml(
+          list,
+          plan.actions
+            .map(
+              (a) => `<li><label><input type="checkbox" value="${esc(a.revision_id)}" checked>
+          <span>${esc(a.description)}<small>${esc(names.get(a.item_id) || '')} · ${esc(a.track)} · ${clock(a.start_us)} – ${clock(a.end_us)} · ${a.stop_frame - a.first_frame} ${msg('帧', a.stop_frame - a.first_frame)}</small></span></label></li>`,
+            )
+            .join(''),
+        );
       }
       const count = plan.actions.length;
       const excluded = Object.entries(plan.excluded).map(([key, n]) => reasons[key] + ' ' + n);
-      summary.textContent = count
-        ? `预计 ${count} 条独立样本，来自 ${plan.parents} 个 Episode`
-        : '没有可拆分的动作，请检查区间和筛选条件';
-      find('.tl-summary p').textContent =
-        `手部 ${plan.hands}　标定 ${plan.calibrations}　传感器数据 ${plan.auxiliary}　缺口 ${clock(plan.gap_us, 2)}　重叠 ${clock(plan.overlap_us, 2)}`;
-      find('.tl-summary small').textContent = [`无可用动作的任务 ${plan.empty}`, ...excluded].join(
-        '　',
+      setText(
+        summary,
+        count
+          ? `${msg('预计')} ${count} ${msg('条独立样本，来自')} ${plan.parents} ${msg('个 Episode', plan.parents)}`
+          : msg('没有可拆分的动作，请检查区间和筛选条件'),
+      );
+      setText(
+        find('.tl-summary p'),
+        `${msg('手部')} ${plan.hands}　${msg('标定')} ${plan.calibrations}　${msg('传感器数据')} ${plan.auxiliary}　${msg('缺口')} ${clock(plan.gap_us, 2)}　${msg('重叠')} ${clock(plan.overlap_us, 2)}`,
+      );
+      setText(
+        find('.tl-summary small'),
+        [`${msg('无可用动作的任务')} ${plan.empty}`, ...excluded].join('　'),
       );
       ready = { plan, selection };
       refresh();
     } catch (err) {
       if (!req.aborted) {
-        summary.textContent = '预估失败，请重新选择范围或筛选条件';
-        error.textContent = message(err);
+        setText(summary, msg('预估失败，请重新选择范围或筛选条件'));
+        setText(error, message(err));
       }
     }
   }
@@ -230,11 +258,13 @@ export function openSplit(
       popup.close();
       location.hash = url(result.snapshot_id, result.branch_id);
     } catch (err) {
-      error.textContent =
+      setText(
+        error,
         message(err) +
-        (err instanceof ApiError && err.code === 'HEAD_MOVED'
-          ? '。可从本次预览的快照新建分支。'
-          : '');
+          (err instanceof ApiError && err.code === 'HEAD_MOVED'
+            ? msg('。可从本次预览的快照新建分支。')
+            : ''),
+      );
     } finally {
       popup.inert = false;
       writing = false;

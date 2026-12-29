@@ -12,6 +12,10 @@ message HealthReply {
   string model_instance_id = 3;
   string server_instance_id = 4;
   int64 pid = 5;
+  // Live tensor storage after warmup. Used for admission only if NVML cannot match the PID.
+  uint64 resident_tensor_bytes = 6;
+  // PID in the host namespace for NVML only. Zero means unavailable.
+  int64 host_pid = 7;
 }
 message InferRequest {
   string request_id = 1;

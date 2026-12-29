@@ -15,6 +15,12 @@ class GpuMemory:
     index: int | None = None
     utilization_percent: int | None = None
 
+    def process_bytes(self, host_pid: int | None) -> int | None:
+        # A container PID may belong to an unrelated process on the host.
+        if host_pid is None or self.process_memory is None:
+            return None
+        return self.process_memory.get(host_pid)
+
 
 class NvmlGpuProbe:
     def __init__(self) -> None:

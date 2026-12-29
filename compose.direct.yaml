@@ -1,0 +1,37 @@
+# Same GPU image, for a single NVIDIA card on Ubuntu x86_64 without the toolkit.
+x-driver-file: &driver-file
+  type: bind
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  egoflow:
+    devices:
+      - /dev/nvidiactl:/dev/nvidiactl:rw
+      - /dev/nvidia0:/dev/nvidia0:rw
+      - /dev/nvidia-uvm:/dev/nvidia-uvm:rw
+    environment:
+      LD_LIBRARY_PATH: /opt/nvidia
+    volumes:
+      - <<: *driver-file
+        source: /usr/bin/nvidia-smi
+        target: /usr/bin/nvidia-smi
+      - <<: *driver-file
+        source: /usr/lib/x86_64-linux-gnu/libnvidia-ml.so.1
+        target: /opt/nvidia/libnvidia-ml.so.1
+      - <<: *driver-file
+        source: /usr/lib/x86_64-linux-gnu/libcuda.so.1
+        target: /opt/nvidia/libcuda.so.1
+      - <<: *driver-file
+        source: /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.1
+        target: /opt/nvidia/libnvidia-ptxjitcompiler.so.1
+      - <<: *driver-file
+        source: /usr/lib/x86_64-linux-gnu/libnvidia-nvvm.so.4
+        target: /opt/nvidia/libnvidia-nvvm.so.4
+      - <<: *driver-file
+        source: /usr/lib/x86_64-linux-gnu/libnvidia-nvvm70.so.4
+        target: /opt/nvidia/libnvidia-nvvm70.so.4
+      - <<: *driver-file
+        source: /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.${EGOFLOW_DRIVER_VERSION:?Run ./compose-direct.sh to detect the NVIDIA driver version or set EGOFLOW_DRIVER_VERSION}
+        target: /opt/nvidia/libnvidia-gpucomp.so.${EGOFLOW_DRIVER_VERSION}

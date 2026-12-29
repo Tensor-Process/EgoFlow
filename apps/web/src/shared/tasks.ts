@@ -1,4 +1,4 @@
-import { branchLabel, snapshotCode } from './format.js';
+import { msg, branchLabel, snapshotCode } from './format.js';
 
 export type TaskSnapshot = {
   snapshot_id: string;
@@ -9,16 +9,16 @@ export type TaskSnapshot = {
 
 export function sampleVersion(page: { task_snapshot?: TaskSnapshot | null }, version: number) {
   const task = page.task_snapshot;
-  if (!task) return '样本集 V' + version;
+  if (!task) return msg('样本集 V') + version;
   const branch = branchLabel(task.branch_name);
   const code = snapshotCode(task.snapshot_no);
   switch (task.state) {
     case 'pending':
-      return `目标 ${branch} / 输入 ${code}`;
+      return `${msg('目标')} ${branch} ${msg('/ 输入')} ${code}`;
     case 'detached':
-      return `独立快照 ${code}（未合入${branch}）`;
+      return `${msg('独立快照')} ${code}${msg('（未合入')}${branch}${msg('）')}`;
     case 'unchanged':
-      return `${branch} / ${code}（无变更）`;
+      return `${branch} / ${code}${msg('（无变更）')}`;
     case 'committed':
       return `${branch} / ${code}`;
   }
@@ -39,10 +39,11 @@ export type TaskHistory = {
 export function taskSnapshotLabel(h: TaskHistory, side: 'input' | 'result') {
   const branch = branchLabel(h.branch_name);
   if (side === 'input') return `${h.dataset_name} / ${snapshotCode(h.input_no)}`;
-  if (h.result_no == null) return `目标分支 · ${branch}`;
+  if (h.result_no == null) return `${msg('目标分支 ·')} ${branch}`;
   const code = snapshotCode(h.result_no);
-  if (h.state === 'detached') return `独立快照 ${code}（未合入${branch}）`;
-  if (h.state === 'unchanged') return `${branch} · 沿用 ${code}（内容无变化）`;
+  if (h.state === 'detached')
+    return `${msg('独立快照')} ${code}${msg('（未合入')}${branch}${msg('）')}`;
+  if (h.state === 'unchanged') return `${branch} ${msg('· 沿用')} ${code}${msg('（内容无变化）')}`;
   return `${branch} / ${code}`;
 }
 export type TaskAction = 'details' | 'pause' | 'terminate' | 'resume';
@@ -102,13 +103,13 @@ export const inputKey = (v: VersionOption) => v.targets?.[0]?.snapshot_id ?? v.i
 
 export function inputLabel(v: VersionOption) {
   const first = v.targets?.[0];
-  if (!first) return '原始样本集';
+  if (!first) return msg('原始样本集');
   const branches = v.targets!.flatMap((t) => (t.name ? [branchLabel(t.name)] : []));
-  return `${branches.join('、') || '历史快照'} · ${snapshotCode(first.snapshot_no)}`;
+  return `${branches.join(msg('、')) || msg('历史快照')} · ${snapshotCode(first.snapshot_no)}`;
 }
 export const taskLabels: Record<TaskAction, string> = {
-  details: '查看详情',
-  pause: '暂停任务',
-  terminate: '终止任务',
-  resume: '重启',
+  details: msg('查看详情'),
+  pause: msg('暂停任务'),
+  terminate: msg('终止任务'),
+  resume: msg('重启'),
 };

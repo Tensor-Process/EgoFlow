@@ -1,14 +1,15 @@
 include Makefile requirements.txt start.sh stop.sh
-include .python-version uv.lock
+include .python-version uv.lock .env.example
+include Dockerfile .dockerignore compose.yaml compose.nvidia.yaml compose.direct.yaml deploy/docker/serve.py
+recursive-include deploy/local *.py *.service *.timer *.md
 recursive-include scripts *.py
 include README.zh-CN.md
 recursive-include assets/readme *.jpg *.png *.webp *.mp4 *.srt *.svg
 include examples/demo/transfer/0.mp4 examples/demo/transfer/0.hdf5
-include workers/egocaptioner/README.md
-include workers/egohand/README.md workers/egohand/LICENSE
-include workers/egohand/src/egoflow_egohand_worker/upstream/LICENSE.txt
-include workers/egohand/src/egoflow_egohand_worker/upstream/THIRD_PARTY_LICENSES.md
-include workers/egocaptioner/src/egoflow_egocaptioner_worker/upstream/manifest.json
+include workers/*/README.md workers/*/LICENSE workers/*/MANIFEST.in workers/*/pyproject.toml
+include workers/*/requirements.lock workers/egohand/requirements-dinov3.txt
+recursive-include workers/egohand/src *.py *.proto *.json *.txt *.md
+recursive-include workers/egocaptioner/src *.py *.json *.md LICENSE
 prune docs
 exclude design-qa.md
 include apps/main.py

@@ -1,3 +1,4 @@
+import { msg, t, setHtml, setText, setAttr } from '../../shared/format.js';
 import { applyToParent } from './actions.js';
 import { openExports } from './exports.js';
 import { icon } from '../datasets/player.js';
@@ -51,14 +52,14 @@ export function createVersionPage(root: HTMLElement) {
     active = new AbortController();
     const { signal } = active;
     const query = new URLSearchParams(location.hash.split('?')[1]);
-    root.innerHTML = '<p>正在读取版本历史…</p>';
+    setHtml(root, `<p>${msg('正在读取版本历史…')}</p>`);
     try {
       const data = await requestJson<History>(
         '/api/datasets/' + encodeURIComponent(dataset) + '/history',
         { signal },
       );
       if (signal.aborted) return;
-      if (!data.snapshots.length) throw new Error('数据集尚未完成导入');
+      if (!data.snapshots.length) throw new Error(msg('数据集尚未完成导入'));
       const w = new Workspace(data, signal, query);
       if (view === 'timeline') {
         root.innerHTML = '';
@@ -80,10 +81,13 @@ export function createVersionPage(root: HTMLElement) {
       await mount(w, view, root, () => render(dataset, view));
     } catch (e) {
       if (!signal.aborted)
-        root.innerHTML = /* HTML */ `<div class="vm">
-          <p role="alert">${esc(e instanceof Error ? e.message : e)}</p>
-          ${link('#/datasets', '返回数据管理')}
-        </div>`;
+        setHtml(
+          root,
+          /* HTML */ `<div class="vm">
+            <p role="alert">${esc(e instanceof Error ? e.message : e)}</p>
+            ${link('#/datasets', msg('返回数据管理'))}
+          </div>`,
+        );
     }
   }
   return { render, stop };
@@ -93,10 +97,10 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
   const { signal, query } = w;
   const manage = w.selected.action_count && query.get('manage') === 'actions';
   const tabs: Record<string, [string, string, ((w: Workspace) => string)?]> = {
-    samples: ['样本浏览', 'play-btn', manage ? undefined : episodeActions],
-    history: ['版本历史', 'clock', historyActions],
-    branches: ['分支管理', 'diagram-2', branchActions],
-    releases: ['发布版本', 'box', releaseActions],
+    samples: [msg('样本浏览'), 'play-btn', manage ? undefined : episodeActions],
+    history: [msg('版本历史'), 'clock', historyActions],
+    branches: [msg('分支管理'), 'diagram-2', branchActions],
+    releases: [msg('发布版本'), 'box', releaseActions],
   };
   const tabActions = tabs[view]?.[2];
   const active = tabs[view] ? view : 'history';
@@ -106,21 +110,28 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
         `<a class="tab ${active === key ? 'active' : ''}" href="${esc(w.url(key))}" ${active === key ? 'aria-current="page"' : ''}>${tabActions ? icon(symbol) : ''}${name}</a>`,
     )
     .join('');
-  root.innerHTML = /* HTML */ `<div class="vm ${tabActions ? 'episode-browser' : ''}">
-    <div class="bt mb">
-      <div class="row">
-        ${link('#/datasets', tabActions ? icon('arrow-left') + '数据管理' : '← 数据管理')} /
-        <h1>${esc(w.data.name)}</h1>
+  setHtml(
+    root,
+    /* HTML */ `<div class="vm ${tabActions ? 'episode-browser' : ''}">
+      <div class="bt mb">
+        <div class="row">
+          ${link(
+            '#/datasets',
+            tabActions ? icon('arrow-left') + msg('数据管理') : msg('← 数据管理'),
+          )}
+          /
+          <h1>${esc(w.data.name)}</h1>
+        </div>
+        ${tabActions
+          ? ''
+          : `<div class="row">${branchSelect(w)}${view === 'samples' ? snapshotSelect(w) : ''}</div>`}
       </div>
-      ${tabActions
-        ? ''
-        : `<div class="row">${branchSelect(w)}${view === 'samples' ? snapshotSelect(w) : ''}</div>`}
-    </div>
-    <div class="tabs">${navigation} ${tabActions?.(w) ?? ''}</div>
-    <p class="error" role="alert" hidden></p>
-    <div data-body></div>
-    <dialog class="vm" aria-label="版本操作"></dialog>
-  </div>`;
+      <div class="tabs">${navigation} ${tabActions?.(w) ?? ''}</div>
+      <p class="error" role="alert" hidden></p>
+      <div data-body></div>
+      <dialog class="vm" aria-label="${msg('版本操作')}"></dialog>
+    </div>`,
+  );
   const body = root.querySelector<HTMLElement>('[data-body]')!;
   const dialog = root.querySelector('dialog')!;
   const edits = new Map<string, string>();
@@ -147,7 +158,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
     { signal },
   );
   const changed = () => {
-    if (edits.size) return confirm('尚有未提交的语义修订，确定放弃吗？');
+    if (edits.size) return confirm(t('尚有未提交的语义修订，确定放弃吗？'));
     return true;
   };
   const close = () => {
@@ -174,7 +185,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
     if (signal.aborted) return;
     const error = (dialog.open ? dialog : root).querySelector<HTMLElement>('.error')!;
     error.hidden = false;
-    error.textContent = e instanceof Error ? e.message : String(e);
+    setText(error, e instanceof Error ? e.message : String(e));
     error.scrollIntoView({ block: 'nearest' });
   }
   function show(title: string, content: string, wide = false) {
@@ -182,24 +193,30 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
     modalMedia?.abort();
     modalMedia = new AbortController();
     dialog.classList.toggle('wide', wide);
-    dialog.setAttribute('aria-label', title ? '版本操作' : '训练导出');
-    dialog.innerHTML = title
-      ? /* HTML */ `<div class="bt mb">
-            <h2>${title}</h2>
-            ${button('关闭', 'close')}
-          </div>
-          <p class="error" role="alert" hidden></p>
-          ${content}`
-      : content;
+    setAttr(dialog, 'aria-label', title ? msg('版本操作') : msg('训练导出'));
+    setHtml(
+      dialog,
+      title
+        ? /* HTML */ `<div class="bt mb">
+              <h2>${title}</h2>
+              ${button(msg('关闭'), 'close')}
+            </div>
+            <p class="error" role="alert" hidden></p>
+            ${content}`
+        : content,
+    );
     if (!dialog.open) dialog.showModal();
     attachMedia(dialog, modalMedia.signal);
   }
   function drawSamples() {
     animation?.abort();
     animation = new AbortController();
-    body.innerHTML = manage
-      ? actionView(w, items, selected, page, edits)
-      : episodeView(w, episodes, page, pageSize);
+    setHtml(
+      body,
+      manage
+        ? actionView(w, items, selected, page, edits)
+        : episodeView(w, episodes, page, pageSize),
+    );
     attachMedia(body, animation.signal);
   }
   async function loadSamples(withinPage = 0): Promise<void> {
@@ -232,10 +249,13 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
         request_id: crypto.randomUUID(),
       });
       if (id === estimateId)
-        slot.innerHTML =
-          estimate(p) + (p.base_id ? '<small>共同祖先 ' + w.label(p.base_id) + '</small>' : '');
+        setHtml(
+          slot,
+          estimate(p) +
+            (p.base_id ? `<small>${msg('共同祖先')} ` + w.label(p.base_id) + '</small>' : ''),
+        );
     } catch (e) {
-      if (id === estimateId) slot.textContent = e instanceof Error ? e.message : '无法预览';
+      if (id === estimateId) setText(slot, e instanceof Error ? e.message : msg('无法预览'));
     }
   }
   function go(next: string, params: Record<string, string> = {}) {
@@ -253,7 +273,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
         await openExports(w, id, dialog, show);
         break;
       case 'inspect':
-        show('快照详情', inspector(w, w.get(id)));
+        show(msg('快照详情'), inspector(w, w.get(id)));
         break;
       case 'branch':
       case 'rename':
@@ -267,7 +287,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
       case 'remove-action':
       case 'apply-parent': {
         if (!selected?.action_id) return;
-        if (edits.size) throw new Error('请先提交或撤销本页的语义修订');
+        if (edits.size) throw new Error(msg('请先提交或撤销本页的语义修订'));
         if (cmd === 'apply-parent') {
           const result = await applyToParent(
             w,
@@ -275,7 +295,9 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
             body.querySelector<HTMLSelectElement>('[data-parent]')!.value,
           );
           if (result) go('timeline', result);
-        } else if (confirm('在当前分支生成新快照并移除此动作？原快照、视频和父任务区间将保留。')) {
+        } else if (
+          confirm(t('在当前分支生成新快照并移除此动作？原快照、视频和父任务区间将保留。'))
+        ) {
           const result = await w.request<{ snapshot_id: string }>('/remove-actions', {
             ...target(w.branch),
             request_id: crypto.randomUUID(),
@@ -306,7 +328,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
         break;
       }
       case 'filter':
-        body.innerHTML = diffView(w, left, right, deltas, id);
+        setHtml(body, diffView(w, left, right, deltas, id));
         break;
       case 'refresh-diff':
         go('diff', {
@@ -319,14 +341,14 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
           b = plan?.spec.source_id || right;
         const [before, after] = await Promise.all([w.byStream(a, id), w.byStream(b, id)]);
         show(
-          '样本差异 · 同步回放',
+          msg('样本差异 · 同步回放'),
           /* HTML */ `<div class="two">
             <div>
-              <h2>${plan ? '目标 ' : ''}${w.label(a)}</h2>
+              <h2>${plan ? `${msg('目标')} ` : ''}${w.label(a)}</h2>
               ${media(w, w.get(a), before)}
             </div>
             <div>
-              <h2>${plan ? '来源 ' : ''}${w.label(b)}</h2>
+              <h2>${plan ? `${msg('来源')} ` : ''}${w.label(b)}</h2>
               ${media(w, w.get(b), after)}
             </div>
           </div>`,
@@ -344,7 +366,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
           revision: plan.revision,
           choices,
         });
-        body.innerHTML = mergeView(w, 1, plan);
+        setHtml(body, mergeView(w, 1, plan));
         break;
       }
       case 'cancel-plan':
@@ -353,7 +375,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
         break;
       case 'next-step':
       case 'back':
-        body.innerHTML = mergeView(w, cmd === 'back' ? 1 : 2, plan);
+        setHtml(body, mergeView(w, cmd === 'back' ? 1 : 2, plan));
         break;
       case 'merge':
       case 'history':
@@ -400,7 +422,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
       else edits.set(key, el.value);
       const submit = body.querySelector<HTMLButtonElement>('[data-vm=edit]')!;
       submit.disabled = !edits.size || Array.from(edits.values()).some((x) => !x.trim());
-      submit.textContent = '提交修订 · ' + edits.size;
+      setText(submit, `${msg('提交修订 ·')} ` + edits.size);
     },
     { signal },
   );
@@ -443,16 +465,16 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
       break;
     }
     case 'branches':
-      body.innerHTML = branches(w);
+      setHtml(body, branches(w));
       break;
     case 'releases':
-      body.innerHTML = releases(w);
+      setHtml(body, releases(w));
       break;
     case 'diff':
       deltas = await w.request<Delta[]>(
         `/comparisons?left=${encodeURIComponent(left)}&right=${encodeURIComponent(right)}`,
       );
-      body.innerHTML = diffView(w, left, right, deltas, 'all');
+      setHtml(body, diffView(w, left, right, deltas, 'all'));
       break;
     case 'merge': {
       if (query.has('plan'))
@@ -461,7 +483,7 @@ async function mount(w: Workspace, view: string, root: HTMLElement, reload: () =
         go('history');
         return;
       }
-      body.innerHTML = mergeView(w, plan ? 1 : 0, plan);
+      setHtml(body, mergeView(w, plan ? 1 : 0, plan));
       if (!plan) await showEstimate();
       break;
     }

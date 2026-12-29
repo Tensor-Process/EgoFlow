@@ -2,7 +2,15 @@ import { openDialog, pickerKeyboard, replaceContent, withBusyButton } from '../.
 import { cancelDirectoryPicker, pickDatasetDirectory } from '../../directory-picker.js';
 import type { GalleryRoute } from '../../router.js';
 import { ApiError } from '../../shared/api.js';
-import { escapeHtml as escapeText, formatNumber as number } from '../../shared/format.js';
+import {
+  systemMessage,
+  appendText,
+  msg,
+  t,
+  setText,
+  escapeHtml as escapeText,
+  formatNumber as number,
+} from '../../shared/format.js';
 import { PageLifecycle } from '../../shared/lifecycle.js';
 import type { HandTask } from '../hand-annotation/types.js';
 import { openPreview, samplesPath } from './preview.js';
@@ -35,9 +43,9 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
   function report(error: unknown) {
     if (!state.active || !lifecycle.accepts(error)) return;
     showDialog(
-      '操作未完成',
+      msg('操作未完成'),
       /* HTML */ `<p>${escapeText(error instanceof Error ? error.message : error)}</p>`,
-      templates.button('知道了', 'close'),
+      templates.button(msg('知道了'), 'close'),
     );
   }
   function schedule(callback: () => Promise<void>) {
@@ -48,10 +56,12 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
   }
   function showRename(id: string, name: string) {
     showDialog(
-      '重命名数据集',
+      msg('重命名数据集'),
       /* HTML */ `<form id="dataset-rename-form" data-id="${escapeText(id)}">
         <div class="ef-field">
-          <label for="dataset-rename-name">数据集名称<span class="ef-required">*</span></label>
+          <label for="dataset-rename-name"
+            >${msg('数据集名称')}<span class="ef-required">*</span></label
+          >
           <div class="ef-inputbox">
             <input
               id="dataset-rename-name"
@@ -66,8 +76,8 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
           <p id="dataset-rename-error" class="ef-formerror" role="alert" hidden></p>
         </div>
       </form>`,
-      templates.button('取消', 'close') +
-        '<button type="submit" form="dataset-rename-form" class="ef-button ef-primary">保存</button>',
+      templates.button(msg('取消'), 'close') +
+        `<button type="submit" form="dataset-rename-form" class="ef-button ef-primary">${msg('保存')}</button>`,
     );
     const input = document.getElementById('dataset-rename-name') as HTMLInputElement;
     input.focus();
@@ -76,9 +86,9 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
   function creationFailed(error: unknown) {
     if (error instanceof ApiError && error.code === 'DATASET_NAME_EXISTS') {
       showDialog(
-        '数据集名称已存在',
-        '<p>已有同名数据集，请重新命名后再创建并导入。</p>',
-        templates.button('重新命名', 'edit-draft-name', true),
+        msg('数据集名称已存在'),
+        `<p>${msg('已有同名数据集，请重新命名后再创建并导入。')}</p>`,
+        templates.button(msg('重新命名'), 'edit-draft-name', true),
       );
     } else report(error);
   }
@@ -147,21 +157,24 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
       notices.add(v.id + v.import_status);
       if (finished)
         showDialog(
-          '导入成功',
-          /* HTML */ `<p>数据已完成检查并成功导入。</p>
+          msg('导入成功'),
+          /* HTML */ `<p>${msg('数据已完成检查并成功导入。')}</p>
             <div class="ef-dialogdetail">
-              ${escapeText(v.name)} · 主分支 · C001 · ${number(v.total_count)} 条数据
+              ${escapeText(v.name)} ${msg('· 主分支 · C001 ·')} ${number(v.total_count)}
+              ${msg('条数据', v.total_count)}
             </div>`,
-          templates.button('返回数据管理 →', 'import-complete', true),
+          templates.button(msg('返回数据管理 →'), 'import-complete', true),
         );
       else
         showDialog(
-          v.format_type === 'raw_video' ? '视频导入失败' : 'EgoDex 导入失败',
+          v.format_type === 'raw_video' ? msg('视频导入失败') : msg('EgoDex 导入失败'),
           /* HTML */ `<p>
-            ${escapeText(v.error_detail || '所选文件夹未通过检查，请检查后重新选择。')}
+            ${escapeText(
+              systemMessage(v.error_detail) || msg('所选文件夹未通过检查，请检查后重新选择。'),
+            )}
           </p>`,
-          templates.button('取消', 'close') +
-            templates.button('重新选择文件夹', 'choose-folder', true),
+          templates.button(msg('取消'), 'close') +
+            templates.button(msg('重新选择文件夹'), 'choose-folder', true),
         );
     }
   }
@@ -208,7 +221,7 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
         if (original && img.getAttribute('src') !== original) {
           img.src = original;
           const note = img.closest('article')?.querySelector('.ef-samplestate span');
-          if (note) note.append(' · 叠加图暂不可用');
+          if (note) appendText(note, ` ${msg('· 叠加图暂不可用')}`);
         } else {
           img.hidden = true;
           const placeholder = img.parentElement?.querySelector<HTMLElement>('.ef-imageplaceholder');
@@ -254,7 +267,7 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
         basic();
         return;
       }
-      replaceContent(root, '<p class="ef-helper" role="status">正在读取数据…</p>');
+      replaceContent(root, `<p class="ef-helper" role="status">${msg('正在读取数据…')}</p>`);
       if (route.view === 'import') await configure(route.datasetId, token);
       else if (route.view === 'details') await details(route.datasetId, token);
       else await list(token);
@@ -263,9 +276,9 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
         replaceContent(
           root,
           templates.title(
-            '读取失败',
-            '请检查服务连接后重试。',
-            templates.button('重新加载', 'retry'),
+            msg('读取失败'),
+            msg('请检查服务连接后重试。'),
+            templates.button(msg('重新加载'), 'retry'),
           ),
         );
         report(error);
@@ -302,13 +315,15 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
       }
       if (b.dataset.deleteDataset) {
         showDialog(
-          '删除数据集？',
+          msg('删除数据集？'),
           /* HTML */ `<p>
-            将永久删除「${escapeText(b.dataset.name)}」的全部版本、样本关联及清洗和标注任务记录。
-            原始视频和标注文件会保留。此操作无法撤销。
+            ${msg('将永久删除「')}${escapeText(b.dataset.name)}${msg(
+              '」的全部版本、样本关联及清洗和标注任务记录。',
+            )}
+            ${msg('原始视频和标注文件会保留。此操作无法撤销。')}
           </p>`,
-          templates.button('取消', 'close') +
-            templates.button('确认删除', `delete:${b.dataset.deleteDataset}`, true),
+          templates.button(msg('取消'), 'close') +
+            templates.button(msg('确认删除'), `delete:${b.dataset.deleteDataset}`, true),
         );
         return;
       }
@@ -361,7 +376,7 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
       if (action.startsWith('delete:')) {
         await withBusyButton(b, async () => {
           dialog.querySelector<HTMLButtonElement>('[data-action="close"]')!.disabled = true;
-          b.textContent = '删除中…';
+          setText(b, msg('删除中…'));
           await request('/api/datasets/' + action.slice(7) + '/delete', {
             confirm: 'delete_all_versions',
           });
@@ -419,7 +434,7 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
     const token = state.generation;
     const input = document.getElementById('dataset-name') as HTMLInputElement;
     if (!input.value.trim()) {
-      input.setCustomValidity('请填写数据集名称');
+      input.setCustomValidity(t('请填写数据集名称'));
       input.reportValidity();
       input.setCustomValidity('');
       return;
@@ -458,7 +473,7 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
     const token = state.generation;
     const input = document.getElementById('dataset-rename-name') as HTMLInputElement;
     if (!input.value.trim()) {
-      input.setCustomValidity('请填写数据集名称');
+      input.setCustomValidity(t('请填写数据集名称'));
       input.reportValidity();
       input.setCustomValidity('');
       return;
@@ -477,7 +492,7 @@ export function createGalleryPage(root: HTMLElement, dialog: HTMLDialogElement) 
       .catch((error) => {
         if (!form.isConnected || !stillCurrent(token)) return;
         const message = document.getElementById('dataset-rename-error')!;
-        message.textContent = error instanceof Error ? error.message : String(error);
+        setText(message, error instanceof Error ? error.message : String(error));
         message.hidden = false;
         input.focus();
         input.select();

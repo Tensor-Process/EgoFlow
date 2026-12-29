@@ -1,5 +1,5 @@
 import { requestJson } from '../../shared/api.js';
-import { escapeHtml as esc } from '../../shared/format.js';
+import { msg, setAttr, setHtml, setText, escapeHtml as esc } from '../../shared/format.js';
 import { handPreviewPanel, previewHandSource, previewPanel } from './annotations.js';
 import { sampleVersion } from '../../shared/tasks.js';
 import { attachHands } from './hand-overlay.js';
@@ -26,7 +26,7 @@ function filmstrip(page: SamplePage) {
     .map(
       (s, i) => `<button data-index="${i}" title="${esc(s.sample_name)}">
     <span class="ep-thumb">
-      ${s.display_url ? `<img src="${esc(s.display_url)}" alt="">` : '暂无缩略图'}
+      ${s.display_url ? `<img src="${esc(s.display_url)}" alt="">` : msg('暂无缩略图')}
       <span class="ep-current">${icon('bar-chart-fill')}</span>
     </span>
     <span class="ef-mono">${esc(s.sample_name)}</span>
@@ -37,42 +37,42 @@ function filmstrip(page: SamplePage) {
 
 function layout() {
   return `<header class="ep-header">
-    <button class="ep-back">${icon('arrow-left')}返回列表</button>
+    <button class="ep-back">${icon('arrow-left')}${msg('返回列表')}</button>
     <span class="ep-version"></span>
     <div class="ep-title" aria-live="polite"><span class="ef-mono"></span><small></small></div>
   </header>
   <div class="ep-stage">
-    <button class="ep-prev" aria-label="上一个样本">${icon('chevron-left')}</button>
+    <button class="ep-prev" aria-label="${msg('上一个样本')}">${icon('chevron-left')}</button>
     ${playerMarkup}
-    <button class="ep-next" aria-label="下一个样本">${icon('chevron-right')}</button>
+    <button class="ep-next" aria-label="${msg('下一个样本')}">${icon('chevron-right')}</button>
     <span role="alert" hidden></span>
   </div>
-  <aside aria-label="样本标注"></aside>
-  <nav aria-label="预览样本列表"></nav>`;
+  <aside aria-label="${msg('样本标注')}"></aside>
+  <nav aria-label="${msg('预览样本列表')}"></nav>`;
 }
 
 function handLayout(dataset: string, partial = false) {
   return `<header class="tl-header">
-    <div><button class="ep-back">${icon('arrow-left')}返回样本浏览</button>
-      <span class="tl-location" title="${esc(dataset)}">${esc(dataset)}　/　${partial ? '手部标注部分结果 · 只读' : '手部标注预览'}</span></div>
+    <div><button class="ep-back">${icon('arrow-left')}${msg('返回样本浏览')}</button>
+      <span class="tl-location" title="${esc(dataset)}">${esc(dataset)}　/　${partial ? msg('手部标注部分结果 · 只读') : msg('手部标注预览')}</span></div>
     <div class="tl-name" aria-live="polite">
-      <button class="ep-prev" aria-label="上一个样本">${icon('chevron-left')}</button>
+      <button class="ep-prev" aria-label="${msg('上一个样本')}">${icon('chevron-left')}</button>
       <strong></strong><span></span>
-      <button class="ep-next" aria-label="下一个样本">${icon('chevron-right')}</button>
+      <button class="ep-next" aria-label="${msg('下一个样本')}">${icon('chevron-right')}</button>
     </div>
     <div class="tl-tools"><span class="ep-version tl-version"></span></div>
   </header>
   <div class="ep-stage">
-    ${playerView('显示骨架')}
+    ${playerView(msg('显示骨架'))}
     <span data-hand-status role="status" hidden></span>
     <span role="alert" hidden></span>
   </div>
-  <aside aria-label="样本标注"></aside>
+  <aside aria-label="${msg('样本标注')}"></aside>
   <section class="ep-samples">
-    <h2>${icon('film')}样本列表</h2>
-    <button class="ep-left" aria-label="向左滚动样本列表">${icon('chevron-left')}</button>
-    <nav aria-label="预览样本列表"></nav>
-    <button class="ep-right" aria-label="向右滚动样本列表">${icon('chevron-right')}</button>
+    <h2>${icon('film')}${msg('样本列表')}</h2>
+    <button class="ep-left" aria-label="${msg('向左滚动样本列表')}">${icon('chevron-left')}</button>
+    <nav aria-label="${msg('预览样本列表')}"></nav>
+    <button class="ep-right" aria-label="${msg('向右滚动样本列表')}">${icon('chevron-right')}</button>
   </section>`;
 }
 
@@ -107,8 +107,8 @@ export function openPreview(
   const dialog = document.createElement('dialog');
   const hand = Boolean(scope.handTaskId);
   dialog.className = hand ? 'ef-preview ep-hand' : 'ef-preview';
-  dialog.setAttribute('aria-label', hand ? '手部标注预览' : '样本视频预览');
-  dialog.innerHTML = hand ? handLayout(version.name, scope.currentRoute.completedOnly) : layout();
+  setAttr(dialog, 'aria-label', hand ? msg('手部标注预览') : msg('样本视频预览'));
+  setHtml(dialog, hand ? handLayout(version.name, scope.currentRoute.completedOnly) : layout());
   const breadcrumb = dialog.querySelector<HTMLElement>('.ep-version')!;
   const panel = dialog.querySelector('aside')!;
   const rail = dialog.querySelector('nav')!;
@@ -135,8 +135,8 @@ export function openPreview(
     index = i;
     const sample = page.items[index];
     const snapshot = sampleVersion(page, version.version_no);
-    breadcrumb.title = `${version.name} / ${snapshot}`;
-    breadcrumb.textContent = hand ? snapshot : breadcrumb.title;
+    setAttr(breadcrumb, 'title', `${version.name} / ${snapshot}`);
+    setText(breadcrumb, hand ? snapshot : `${version.name} / ${snapshot}`);
     const base = `/api/datasets/${page.dataset_id}/versions/${page.dataset_version}/samples/${encodeURIComponent(sample.sample_id)}`;
     const ordinal = (history.length - 1) * PAGE_SIZE + index + 1;
     name.title = sample.sample_name;
@@ -156,7 +156,7 @@ export function openPreview(
     revealSelected();
     const source = previewHandSource(sample);
     if (toggle) {
-      panel.innerHTML = handPreviewPanel(sample, position);
+      setHtml(panel, handPreviewPanel(sample, position));
       toggle.checked = Boolean(source) && showHands;
       toggle.disabled = !source;
       stage.querySelector<HTMLElement>('[data-hand-status]')!.hidden = true;
@@ -166,13 +166,16 @@ export function openPreview(
           () => {
             const seconds = player.video.duration;
             if (Number.isFinite(seconds) && seconds > 0)
-              panel.querySelector('[data-duration]')!.textContent = seconds.toFixed(2) + ' 秒';
+              setText(
+                panel.querySelector('[data-duration]')!,
+                seconds.toFixed(2) + ` ${msg('秒')}`,
+              );
           },
           { signal: current.signal },
         );
       }
     } else {
-      panel.innerHTML = previewPanel(sample, showHands);
+      setHtml(panel, previewPanel(sample, showHands));
     }
     panel.scrollTop = 0;
     // Paging removes old thumbnails, and at either end the clicked button
@@ -199,15 +202,15 @@ export function openPreview(
         signal: session.signal,
       });
       if (session.signal.aborted) return;
-      if (!result.items.length) throw new Error('样本列表已更新');
+      if (!result.items.length) throw new Error(msg('样本列表已更新'));
       if (step === 1) history.push(cursor);
       else history.pop();
       page = result;
-      rail.innerHTML = filmstrip(page);
+      setHtml(rail, filmstrip(page));
       select(step === 1 ? 0 : page.items.length - 1);
     } catch {
       if (!session.signal.aborted) {
-        alert.textContent = '读取样本失败，请重试。';
+        setText(alert, msg('读取样本失败，请重试。'));
         alert.hidden = false;
       }
     } finally {
@@ -254,7 +257,7 @@ export function openPreview(
       player.togglePlayback();
     }
   };
-  rail.innerHTML = filmstrip(page);
+  setHtml(rail, filmstrip(page));
   window.addEventListener('resize', revealSelected, { signal: session.signal });
   document.getElementById('egoflow-app')!.append(dialog);
   dialog.showModal();

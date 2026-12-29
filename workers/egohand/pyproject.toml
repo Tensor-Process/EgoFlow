@@ -24,6 +24,7 @@ inference = [
   "imageio==2.34.1", "safetensors==0.7.0", "trimesh==4.11.3", "warp-lang==1.11.1",
   "rtree==1.4.1", "py-soma-x==0.3.0", "huggingface-hub==2.6.0",
   "timm==1.0.31", "onnxruntime-gpu==1.28.0", "nvidia-cudnn-cu13==9.26.0.51",
+  "nvidia-curand==10.4.2.66",
 ]
 test = ["pytest>=8.3,<9", "build>=1.2,<2"]
 tools = ["grpcio-tools==1.86.0"]

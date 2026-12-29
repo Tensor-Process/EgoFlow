@@ -1,3 +1,4 @@
+import { systemMessage, msg } from './format.js';
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -33,7 +34,9 @@ export async function requestJson<T>(path: string, options: JsonRequestOptions =
   const value = await response.json();
   if (!response.ok) {
     throw new ApiError(
-      value.error || errorMessage || `请求失败 (${response.status})`,
+      systemMessage(value.error, value.code) ||
+        errorMessage ||
+        `${msg('请求失败 (')}${response.status})`,
       value.code || '',
       response.status,
     );

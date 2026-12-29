@@ -2082,3 +2082,117 @@
     min-width: 44px;
   }
 }
+
+html[data-language-pending] #egoflow-app {
+  visibility: hidden;
+}
+#egoflow-app .ef-sidebar {
+  display: flex;
+  flex-direction: column;
+  & > * {
+    flex-shrink: 0;
+  }
+  & #sidebar-nav {
+    margin-bottom: 22px;
+  }
+  & .ef-language {
+    margin-top: auto;
+    border-top: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    padding-top: 12px;
+    gap: 2px;
+  }
+  & :is(#language-toggle, .ef-language-mode) {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    &:hover {
+      color: #fff;
+      background: #222830;
+    }
+    &:focus-visible,
+    &:focus-within {
+      outline: 2px solid var(--ef-bluetext);
+      outline-offset: -2px;
+    }
+  }
+  & #language-toggle {
+    flex: 1;
+    font: inherit;
+    gap: 12px;
+    padding: 0 12px;
+    & svg {
+      stroke-width: 1.6;
+    }
+  }
+  & .ef-language-mode {
+    position: relative;
+    width: 36px;
+    justify-content: center;
+    & svg {
+      width: 16px;
+    }
+    & select {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      opacity: 0;
+      width: 100%;
+    }
+  }
+}
+#egoflow-app .ef-compact .ef-language {
+  flex-direction: column;
+  & #language-toggle {
+    flex: none;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+  }
+  & .ef-language-mode {
+    width: 100%;
+    height: 26px;
+  }
+}
+
+/* Longer English navigation labels and task headings need room to wrap. */
+html:lang(en) #egoflow-app .ef-window {
+  --sidebar-width: min(258px, 100vw);
+  &:not(.ef-compact) .ef-sidebar #annotation-subnav .ef-subnav {
+    gap: 10px;
+    padding-right: 5px;
+  }
+}
+#egoflow-app .ef-sidebar .ef-language #language-mode {
+  min-width: 0;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  html:lang(en) #egoflow-app .ef-window .ef-heading {
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+    & h1 {
+      white-space: normal;
+      text-wrap: balance;
+    }
+    & button {
+      width: auto;
+      align-self: flex-start;
+    }
+  }
+}
+@container dataset-setup (max-width: 310px) {
+  html:lang(en) #egoflow-app .ef-dataset-setup .ef-content .ef-steps {
+    flex-wrap: wrap;
+    & .ef-stepline {
+      display: none;
+    }
+  }
+}

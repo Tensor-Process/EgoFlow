@@ -1,3 +1,4 @@
+import { msg } from '../../shared/format.js';
 import type { Capacity, Preview, VersionOption } from './types.js';
 export type State = {
   epoch: number;
@@ -26,7 +27,7 @@ export function createState(): State {
     pageSize: 10,
     creating: false,
     submitting: false,
-    capacity: { available: false, active_task_id: null, reason: '正在检查执行器' },
+    capacity: { available: false, active_task_id: null, reason: msg('正在检查执行器') },
     versions: [],
     sourceId: '',
     selectedDataset: '',

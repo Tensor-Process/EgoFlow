@@ -1,6 +1,6 @@
 import { requestJson } from '../../shared/api.js';
 import { icon } from '../datasets/player.js';
-import { escapeHtml as esc } from '../../shared/format.js';
+import { msg, setText, setHtml, setAttr, escapeHtml as esc } from '../../shared/format.js';
 import { clock, pad, type Draft, type Edge, type Segment, type Thumb } from './model.js';
 
 type AxisEvents = {
@@ -66,17 +66,22 @@ export function createAxis(
     );
     if (!tracks.length) tracks.push('main');
     const missing = draft.gaps;
-    gapButton.textContent = missing.length ? missing.length + ' 处待补标' : '已完整覆盖';
+    setText(
+      gapButton,
+      missing.length ? missing.length + ` ${msg('处待补标', missing.length)}` : msg('已完整覆盖'),
+    );
     gapButton.disabled = !missing.length;
-    find('.tl-labels').innerHTML =
-      `<div></div><div>${icon('film')}视频</div><div>${icon('layers')}Episode</div>` +
-      tracks
-        .map(
-          (t) =>
-            `<div title="${esc(t)}">${icon('list-ul')}<span>${tracks.length === 1 && t === 'main' ? 'Segment' : esc(t === 'main' ? 'Segment' : t)}</span></div>`,
-        )
-        .join('');
-    find('.tl-whole').textContent = draft.description || '任务指令待补标';
+    setHtml(
+      find('.tl-labels'),
+      `<div></div><div>${icon('film')}${msg('视频')}</div><div>${icon('layers')}Episode</div>` +
+        tracks
+          .map(
+            (t) =>
+              `<div title="${esc(t)}">${icon('list-ul')}<span>${tracks.length === 1 && t === 'main' ? 'Segment' : esc(t === 'main' ? 'Segment' : t)}</span></div>`,
+          )
+          .join(''),
+    );
+    setText(find('.tl-whole'), draft.description || msg('任务指令待补标'));
     nodes.clear();
     rows.replaceChildren();
     const lanes = new Map(
@@ -91,8 +96,12 @@ export function createAxis(
       const button = document.createElement('button');
       button.className = 'tl-gap';
       button.dataset.gap = String(gap.start_us);
-      button.textContent = '待补标';
-      button.title = '待补标 ' + clock(gap.start_us) + ' – ' + clock(gap.end_us);
+      setText(button, msg('待补标'));
+      setAttr(
+        button,
+        'title',
+        `${msg('待补标')} ` + clock(gap.start_us) + ' – ' + clock(gap.end_us),
+      );
       position(button, gap.start_us / duration, (gap.end_us - gap.start_us) / duration);
       lanes.get(tracks[0])!.append(button);
     }
@@ -101,15 +110,18 @@ export function createAxis(
       button.className = 'tl-segment';
       button.dataset.segment = s.segment_id;
       button.setAttribute('aria-pressed', String(selected === s.segment_id));
-      const label = pad(i + 1) + '  ' + (s.description || '未填写描述');
-      button.title = label + ' · ' + clock(s.start_us) + ' – ' + clock(s.end_us);
-      button.innerHTML =
+      const label = pad(i + 1) + '  ' + (s.description || msg('未填写描述'));
+      const title = label + ' · ' + clock(s.start_us) + ' – ' + clock(s.end_us);
+      setAttr(button, 'title', title);
+      setHtml(
+        button,
         `<strong>${pad(i + 1)}<span></span></strong><small>${boundary(s.start_us)} – ${boundary(s.end_us)}</small>` +
-        (canEdit
-          ? '<span data-handle="start_us" title="拖动起点"></span><span data-handle="end_us" title="拖动终点"></span>'
-          : '');
-      button.querySelector('strong span')!.textContent = '  ' + (s.description || '未填写描述');
-      button.setAttribute('aria-label', button.title);
+          (canEdit
+            ? `<span data-handle="start_us" title="${msg('拖动起点')}"></span><span data-handle="end_us" title="${msg('拖动终点')}"></span>`
+            : ''),
+      );
+      setText(button.querySelector('strong span')!, '  ' + (s.description || msg('未填写描述')));
+      setAttr(button, 'aria-label', title);
       if (s.review_state === 'needs_review') button.classList.add('tl-review-needed');
       if (s.review_state === 'rejected') button.classList.add('tl-rejected');
       position(button, s.start_us / duration, (s.end_us - s.start_us) / duration);
@@ -181,12 +193,12 @@ export function createAxis(
       const images = await Promise.all(data.map(thumbnail));
       if (request.signal.aborted) return;
       film.replaceChildren(...images);
-      if (!images.length) film.textContent = '此范围内无可用帧';
+      if (!images.length) setText(film, msg('此范围内无可用帧'));
       position(film, start / duration, (end - start) / duration);
       lastFilm = query;
     } catch {
       if (!request.signal.aborted) {
-        film.textContent = '缩略图暂不可用，仍可点击时间轴定位';
+        setText(film, msg('缩略图暂不可用，仍可点击时间轴定位'));
         position(film, start / duration, (end - start) / duration);
         lastFilm = '';
       }

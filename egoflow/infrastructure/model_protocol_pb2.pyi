@@ -9,18 +9,22 @@ class HealthRequest(_message.Message):
     def __init__(self) -> None: ...
 
 class HealthReply(_message.Message):
-    __slots__ = ("model_id", "model_revision", "model_instance_id", "server_instance_id", "pid")
+    __slots__ = ("model_id", "model_revision", "model_instance_id", "server_instance_id", "pid", "resident_tensor_bytes", "host_pid")
     MODEL_ID_FIELD_NUMBER: _ClassVar[int]
     MODEL_REVISION_FIELD_NUMBER: _ClassVar[int]
     MODEL_INSTANCE_ID_FIELD_NUMBER: _ClassVar[int]
     SERVER_INSTANCE_ID_FIELD_NUMBER: _ClassVar[int]
     PID_FIELD_NUMBER: _ClassVar[int]
+    RESIDENT_TENSOR_BYTES_FIELD_NUMBER: _ClassVar[int]
+    HOST_PID_FIELD_NUMBER: _ClassVar[int]
     model_id: str
     model_revision: str
     model_instance_id: str
     server_instance_id: str
     pid: int
-    def __init__(self, model_id: _Optional[str] = ..., model_revision: _Optional[str] = ..., model_instance_id: _Optional[str] = ..., server_instance_id: _Optional[str] = ..., pid: _Optional[int] = ...) -> None: ...
+    resident_tensor_bytes: int
+    host_pid: int
+    def __init__(self, model_id: _Optional[str] = ..., model_revision: _Optional[str] = ..., model_instance_id: _Optional[str] = ..., server_instance_id: _Optional[str] = ..., pid: _Optional[int] = ..., resident_tensor_bytes: _Optional[int] = ..., host_pid: _Optional[int] = ...) -> None: ...
 
 class InferRequest(_message.Message):
     __slots__ = ("request_id", "model_instance_id", "input_json")
